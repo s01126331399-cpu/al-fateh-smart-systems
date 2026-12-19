@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg?v=5">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <header class="site-header">
@@ -21,7 +21,7 @@
   <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
   <nav id="mainNav">
     <a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="#products">المنتجات</a>
-    <a href="#projects">أعمالنا</a><a href="#about">عن الشركة</a><a href="#contact">تواصل معنا</a>
+    <a href="#projects">أعمالنا</a><a href="#about">عن الشركة</a><a href="#tracking">تتبع الطلب</a><a href="#contact">تواصل معنا</a>
   </nav>
   <a class="header-cta" href="https://wa.me/201011050361" target="_blank" rel="noopener">اطلب استشارة <span>↗</span></a>
 </header>
@@ -89,10 +89,12 @@
 <form id="quoteForm" class="quote-form"><label>الاسم<input name="name" required placeholder="اسمك بالكامل"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label><label>الخدمة المطلوبة<select name="service"><option>منزل ذكي</option><option>كاميرات مراقبة</option><option>إنتركم</option><option>شبكات وواي فاي</option><option>أقفال ذكية وتحكم دخول</option><option>أنظمة صوت</option><option>أخرى</option></select></label><label>تفاصيل إضافية<textarea name="details" rows="3" placeholder="احكيلنا باختصار عن احتياجك..."></textarea></label><button class="btn btn-primary" type="submit">إرسال الطلب عبر واتساب ←</button><small>بالضغط على إرسال سيتم فتح واتساب برسالة تحتوي على بيانات طلبك.</small></form>
 </div></section>
 </main>
+
+<section class="tracking-section" id="tracking"><div class="tracking-wrap"><div><span class="kicker">ORDER TRACKING</span><h2>تابع طلبك <em>مع الفتح.</em></h2><p>اكتب رقم الطلب ورقم الموبايل المسجل، وسنرسل استفسارك لفريق المتابعة على واتساب.</p></div><form id="trackingForm" class="tracking-form"><label>رقم الطلب<input name="orderId" required placeholder="مثال: AF-10025"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label><button class="btn btn-primary" type="submit">استعلام عن حالة الطلب ←</button><small>التحديث المباشر للحالة سيُتاح بعد ربط قاعدة بيانات الطلبات. حاليًا يتم إرسال الاستعلام إلى خدمة العملاء.</small></form></div></section>
 <footer><a class="brand footer-brand" href="#home"><span class="brand-mark"><img src="assets/logo-mark.svg?v=5" alt=""></span><span><b>شركة الفتح</b><small>للأنظمة الذكية · AL-FATEH</small></span></a><p>حياتك أسهل وبيتك أمان.</p><span>© <span id="year"></span> Al-Fateh Smart Systems. جميع الحقوق محفوظة.</span></footer>
 
 <a class="floating-wa" href="https://wa.me/201011050361" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉</a>
 <div class="cart-dock" id="cartDock"><button id="openCart">سلة الطلبات <b id="cartCount">0</b></button></div>
 <div class="modal-backdrop" id="cartModal" aria-hidden="true"><div class="cart-modal checkout-modal"><button class="modal-close" id="closeCart">×</button><h3>سلة المشتريات</h3><div id="cartItems"></div><form id="checkoutForm" class="checkout-form"><h4>بيانات التوصيل</h4><label>الاسم بالكامل<input name="customer" required autocomplete="name"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>المحافظة والمنطقة<input name="area" required placeholder="مثال: القاهرة - مدينة نصر"></label><label>العنوان بالتفصيل<textarea name="address" required rows="2" autocomplete="street-address"></textarea></label><label>ملاحظات إضافية<textarea name="notes" rows="2"></textarea></label><h4>طريقة الدفع</h4><label class="payment-option"><input type="radio" name="payment" value="الدفع عند الاستلام" checked> الدفع عند الاستلام</label><label class="payment-option"><input type="radio" name="payment" value="تحويل بنكي (يتم إرسال التفاصيل بعد الطلب)"> تحويل بنكي</label><label class="payment-option"><input type="radio" name="payment" value="محفظة إلكترونية (يتم إرسال التفاصيل بعد الطلب)"> محفظة إلكترونية</label><label class="payment-option payment-disabled"><input type="radio" disabled> بطاقة بنكية / فوري — قريبًا بعد تفعيل بوابة الدفع</label><p class="checkout-note">سيتم إرسال الطلب إلى الشركة عبر واتساب لتسجيله. لا يتم تحصيل أي مبلغ إلكترونيًا في هذه المرحلة.</p><button class="btn btn-primary full" type="submit">إتمام الطلب وإرساله ←</button></form></div></div>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 </body></html>
