@@ -171,3 +171,5 @@ footer{border-top:1px solid #e4edf8}
 .support-submit{border:0;border-radius:10px;padding:12px;background:#082b70;color:#fff;font:800 12px "Cairo";cursor:pointer}
 .support-disclaimer{display:block;text-align:right;color:#8291a5;font-size:9px;line-height:1.9;margin-top:13px}
 @media(max-width:760px){.support-float{left:12px;bottom:15px;padding:10px 13px;font-size:11px}.support-dialog{padding:24px 19px}}
+
+.instapay-link{display:inline-block;justify-self:center;text-decoration:none;border-radius:9px;padding:9px 15px;background:#087fc2;color:#fff;font:800 11px "Cairo",sans-serif}
