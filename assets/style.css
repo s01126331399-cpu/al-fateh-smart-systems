@@ -130,3 +130,14 @@ h1{color:#082b70}h1 span,.section-heading em,.project-copy em,.about-copy em,.co
 .cart-dock button{background:#082b70}.cart-dock b{background:#61d0f0;color:#082b70}
 footer{border-top:1px solid #e4edf8}
 @media(max-width:760px){.hero{background:linear-gradient(160deg,#f7fbff,#e8f5ff)}.site-header nav{background:#fff}}
+
+.checkout-modal{max-height:88vh;overflow:auto;width:min(560px,94vw)}
+.checkout-form{display:grid;gap:12px;margin-top:18px}
+.checkout-form h4{margin:12px 0 0;color:#082b70}
+.checkout-form>label:not(.payment-option){display:grid;gap:6px;font-weight:700;color:#173d78}
+.checkout-form input:not([type=radio]),.checkout-form textarea{width:100%;font:inherit;border:1px solid #d7e3f2;border-radius:10px;padding:11px;background:#fff}
+.checkout-form input:focus,.checkout-form textarea:focus{outline:2px solid #9bdcf6;border-color:#08a9e8}
+.payment-option{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #dce8f6;border-radius:10px;font-weight:600}
+.payment-option input{accent-color:#078fce}
+.payment-disabled{opacity:.55;background:#f5f8fc}
+.checkout-note{font-size:12px;line-height:1.8;color:#637895;background:#f2f7ff;border-radius:10px;padding:10px}
