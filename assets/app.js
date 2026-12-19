@@ -81,3 +81,14 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventD
 document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`طلب عرض سعر جديد من الموقع\nالاسم: ${d.get("name")}\nالموبايل: ${d.get("phone")}\nالخدمة: ${d.get("service")}\nالتفاصيل: ${d.get("details")||"لا توجد"}`;window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank")});
 document.getElementById("trackingForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg="استعلام عن حالة طلب من موقع الفتح\nرقم الطلب: "+d.get("orderId")+"\nرقم الموبايل: "+d.get("phone")+"\nيرجى إفادتي بآخر حالة للطلب.";window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank","noopener")});
 document.getElementById("menuToggle").onclick=()=>document.getElementById("mainNav").classList.toggle("open");document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>document.getElementById("mainNav").classList.remove("open"));document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+
+
+/* Optional support contribution via InstaPay */
+const supportModal=document.getElementById("supportModal");
+const supportOpen=document.getElementById("supportFloat");
+function closeSupport(){supportModal.classList.remove("open");supportModal.setAttribute("aria-hidden","true")}
+supportOpen.addEventListener("click",()=>{supportModal.classList.add("open");supportModal.setAttribute("aria-hidden","false");document.getElementById("supportAmount").focus()});
+document.getElementById("closeSupport").addEventListener("click",closeSupport);
+supportModal.addEventListener("click",e=>{if(e.target===supportModal)closeSupport()});
+document.getElementById("copyInsta").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("01011050361");document.getElementById("copyInsta").textContent="تم النسخ ✓"}catch{alert("رقم إنستاباي: 01011050361")}});
+document.getElementById("supportForm").addEventListener("submit",e=>{e.preventDefault();const amount=Number(document.getElementById("supportAmount").value);if(!Number.isFinite(amount)||amount<1){alert("من فضلك اكتب مبلغًا صحيحًا.");return}const msg="إبلاغ بخصوص مساهمة اختيارية لدعم تطوير موقع الفتح%0Aالمبلغ: "+encodeURIComponent(amount+" جنيه")+"%0Aرقم التحويل عبر InstaPay: 01011050361%0Aيرجى مراجعة وصول التحويل وتأكيده.";window.open("https://wa.me/201011050361?text="+msg,"_blank","noopener")});
