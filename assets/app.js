@@ -1,0 +1,22 @@
+const PRODUCTS=[
+ {id:1,name:"كاميرا مراقبة شبكية",cat:"cctv",label:"كاميرات مراقبة",desc:"حلول مراقبة للمنازل والمنشآت بجودة مناسبة لاحتياجك.",symbol:"◉"},
+ {id:2,name:"طقم كاميرات مراقبة",cat:"cctv",label:"أنظمة أمان",desc:"تجميعة متكاملة حسب عدد النقاط ومساحة المكان.",symbol:"▣"},
+ {id:3,name:"وحدة تحكم منزل ذكي",cat:"smart",label:"منزل ذكي",desc:"تحكم مركزي في الأجهزة والسيناريوهات الذكية.",symbol:"⌂"},
+ {id:4,name:"مفتاح إضاءة ذكي",cat:"smart",label:"منزل ذكي",desc:"تحكم مرن في الإضاءة من التطبيق أو المفاتيح.",symbol:"◈"},
+ {id:5,name:"قفل باب ذكي",cat:"lock",label:"أقفال ذكية",desc:"حلول دخول بالبصمة أو الرقم السري أو وسائل متعددة.",symbol:"▤"},
+ {id:6,name:"جرس إنتركم مرئي",cat:"cctv",label:"إنتركم",desc:"تواصل مرئي وصوتي وتنظيم دخول الزوار.",symbol:"▣"},
+ {id:7,name:"نقطة وصول Wi‑Fi",cat:"network",label:"شبكات",desc:"تغطية لاسلكية أفضل للمنازل والمكاتب والمنشآت.",symbol:"⌁"},
+ {id:8,name:"سويتش شبكة",cat:"network",label:"شبكات",desc:"ربط الأجهزة وتوسيع الشبكة حسب متطلبات المشروع.",symbol:"⌗"}
+];
+let cart=[];let activeFilter="all";
+const grid=document.getElementById("productsGrid");
+function renderProducts(){const q=document.getElementById("productSearch").value.trim().toLowerCase();const items=PRODUCTS.filter(p=>(activeFilter==="all"||p.cat===activeFilter)&&(`${p.name} ${p.label} ${p.desc}`).toLowerCase().includes(q));grid.innerHTML=items.map(p=>`<article class="product-card"><div class="product-art"><span class="product-tag">${p.label}</span><span class="symbol">${p.symbol}</span></div><div class="product-info"><small>AL-FATEH SMART SOLUTIONS</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-actions"><span>اطلب السعر</span><button class="add-btn" data-add="${p.id}">أضف للطلب +</button></div></div></article>`).join("")||'<p>لا توجد نتائج مطابقة.</p>';}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+document.getElementById("productSearch").addEventListener("input",renderProducts);
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const p=PRODUCTS.find(x=>x.id===Number(b.dataset.add));const found=cart.find(x=>x.id===p.id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();b.textContent="تمت الإضافة ✓";setTimeout(()=>b.textContent="أضف للطلب +",1000)});
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><span>${x.name} × ${x.qty}</span><button data-remove="${x.id}">حذف</button></div>`).join(""):'<div class="empty-cart">لسه ما ضفتش منتجات لقائمة طلبك.</div>'}
+document.getElementById("cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;cart=cart.filter(x=>x.id!==Number(b.dataset.remove));updateCart()});
+const modal=document.getElementById("cartModal");document.getElementById("openCart").onclick=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false")};function closeCart(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}document.getElementById("closeCart").onclick=closeCart;modal.addEventListener("click",e=>{if(e.target===modal)closeCart()});
+document.getElementById("sendCart").onclick=()=>{if(!cart.length){alert("أضف منتجًا واحدًا على الأقل.");return}window.open(`https://wa.me/201126331399?text=${encodeURIComponent("مرحبًا، أريد الاستفسار عن المنتجات التالية:\n"+cart.map(x=>`- ${x.name} (الكمية: ${x.qty})`).join("\n"))}`,"_blank");};
+document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`طلب عرض سعر جديد من الموقع\nالاسم: ${d.get("name")}\nالموبايل: ${d.get("phone")}\nالخدمة: ${d.get("service")}\nالتفاصيل: ${d.get("details")||"لا توجد"}`;window.open("https://wa.me/201126331399?text="+encodeURIComponent(msg),"_blank")});
+document.getElementById("menuToggle").onclick=()=>document.getElementById("mainNav").classList.toggle("open");document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>document.getElementById("mainNav").classList.remove("open"));document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
