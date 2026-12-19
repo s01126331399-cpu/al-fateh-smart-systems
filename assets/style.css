@@ -173,3 +173,14 @@ footer{border-top:1px solid #e4edf8}
 @media(max-width:760px){.support-float{left:12px;bottom:15px;padding:10px 13px;font-size:11px}.support-dialog{padding:24px 19px}}
 
 .instapay-link{display:inline-block;justify-self:center;text-decoration:none;border-radius:9px;padding:9px 15px;background:#087fc2;color:#fff;font:800 11px "Cairo",sans-serif}
+
+/* Product photos and visible transfer details */
+.product-image{position:relative;overflow:hidden;padding:8px;box-sizing:border-box}
+.product-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.image-caption{position:absolute;bottom:4px;right:0;left:0;text-align:center;font-size:8px;color:#7288a3;background:#ffffffd9;padding:2px}
+.detail-photo{width:100%;height:100%;max-height:230px;object-fit:contain}
+.cart-transfer,.payment-transfer{display:grid;gap:9px;margin:14px 0;padding:15px;border:1px solid #b9dced;border-radius:12px;background:#f1f9ff;text-align:center;color:#082b70}
+.cart-transfer strong,.payment-transfer strong{font-size:21px;letter-spacing:1px}
+.cart-transfer button,.payment-transfer button{justify-self:center;border:1px solid #a8cbe5;background:#fff;color:#087cb9;border-radius:8px;padding:7px 14px;font:700 11px Cairo;cursor:pointer}
+.cart-transfer a,.payment-transfer a{color:#087fc2;font-weight:800;text-decoration:none;font-size:12px}
+.payment-transfer small{font-size:10px;color:#637895;line-height:1.8}
