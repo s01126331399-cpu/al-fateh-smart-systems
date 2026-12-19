@@ -2,7 +2,9 @@
 (() => {
  const $=id=>document.getElementById(id); let db=null, user=null, suppliers=[], products=[];
  const msg=(id,text,bad=false)=>{const el=$(id);el.textContent=text;el.classList.toggle('danger',bad)};
- const cfg=()=>({url:localStorage.getItem('alfath_supabase_url')||'',key:localStorage.getItem('alfath_supabase_anon')||''});
+ const DEFAULT_SUPABASE_URL='https://cbbmwisiggxgjwjdmxdx.supabase.co';
+ const DEFAULT_SUPABASE_KEY='sb_publishable_FJnkGd8Wks87qXgOtPR-4A_r60qFi4G';
+ const cfg=()=>({url:localStorage.getItem('alfath_supabase_url')||DEFAULT_SUPABASE_URL,key:localStorage.getItem('alfath_supabase_anon')||DEFAULT_SUPABASE_KEY});
  function init(){const c=cfg();$('projectUrl').value=c.url;$('anonKey').value=c.key;
   if(c.url&&c.key&&window.supabase){db=window.supabase.createClient(c.url,c.key);$('setupMsg').textContent='بيانات الاتصال محفوظة. سجّل دخولك بالأسفل.';$('authCard').classList.remove('hidden');}}
  $('saveConfig').onclick=()=>{const url=$('projectUrl').value.trim().replace(/\/$/,'');const key=$('anonKey').value.trim();if(!/^https:\/\/[\w.-]+\.supabase\.co$/.test(url)||!key){msg('setupMsg','تحقق من Project URL و anon key.',true);return;}localStorage.setItem('alfath_supabase_url',url);localStorage.setItem('alfath_supabase_anon',key);init();};
