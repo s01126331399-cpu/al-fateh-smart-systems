@@ -21,3 +21,67 @@ h1 span,.section-heading em,.project-copy em,.about-copy em,.contact-wrap em{col
 .quote-form input:focus,.quote-form textarea:focus,.quote-form select:focus{border-color:#39b9d8}
 .cart-dock button{background:#29245f}.cart-dock b{background:#70d4e7;color:#29245f}
 @media(max-width:760px){.brand-mark{width:43px;height:43px}.brand b{font-size:17px}.brand small{font-size:8px}}
+
+
+/* Refined responsive identity and spacing */
+:root{--navy:#29245f;--cyan:#36b9d7;--mint:#8be0ed;--ink:#242447;--paper:#f7f8fc;--line:#e8e9f1}
+.site-header{height:88px;padding-inline:6%;box-shadow:0 5px 24px #24245f08}
+.brand{gap:13px;min-width:205px}
+.brand-mark{width:54px;height:54px;flex:0 0 54px;border:0;border-radius:15px;padding:0;background:transparent;overflow:hidden}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.brand b{font-size:20px;line-height:1.35;white-space:nowrap}
+.brand small{font-size:9px;line-height:1.6;letter-spacing:.15px;white-space:nowrap}
+.site-header nav{gap:clamp(13px,1.8vw,25px);font-size:13px}
+.header-cta{border-radius:12px;padding:13px 20px;white-space:nowrap}
+.hero{min-height:650px;padding-top:112px;padding-bottom:90px}
+.hero-copy{max-width:650px}
+h1{line-height:1.32;letter-spacing:-1.4px}
+.hero-copy>p{font-size:15px;line-height:2.15}
+.hero-art{left:6%;transform:translateY(-48%) scale(.94)}
+.device-card{transform:rotate(-3deg);border-radius:27px}
+.section{padding-top:108px;padding-bottom:108px}
+.section-heading{margin-bottom:48px}
+.section-heading h2,.project-copy h2,.about-copy h2{letter-spacing:-.6px}
+.service-grid{gap:18px}
+.service-card{border-radius:18px;padding:31px;min-height:252px}
+.service-card:hover{transform:translateY(-6px)}
+.product-section{background:#f6f7fb}
+.product-inner{padding-top:100px;padding-bottom:100px}
+.shop-toolbar{margin-bottom:30px}
+.filter{border-radius:999px;padding:9px 17px}
+.search-box{border-radius:999px;padding-inline:16px}
+.product-card{border-radius:17px;box-shadow:0 5px 22px #20204d08}
+.product-art{height:175px}
+.product-info{padding:19px}
+.product-info h3{font-size:14px;line-height:1.7}
+.project-band{padding-top:105px;padding-bottom:105px}
+.project-frame{border-radius:19px}
+.about-mark img{width:min(100%,310px);border-radius:28px}
+.contact-section{background:linear-gradient(135deg,#f2f6fb,#f8f9fd)}
+.quote-form{border:1px solid #e9edf4;border-radius:20px;padding:30px;box-shadow:0 18px 55px #29245f0c}
+.quote-form input,.quote-form select,.quote-form textarea{border-radius:10px;padding:12px 13px}
+.btn{border-radius:12px}
+footer{border-top:1px solid #eef0f5}
+.footer-brand .brand-mark{width:45px;height:45px;flex-basis:45px}
+@media(max-width:1000px){
+ .site-header{padding-inline:4%}.brand{min-width:auto}.site-header nav{gap:11px;font-size:12px}
+ .brand-mark{width:47px;height:47px;flex-basis:47px}.brand b{font-size:18px}
+ .hero-art{left:1%;transform:translateY(-48%) scale(.82)}
+}
+@media(max-width:760px){
+ .site-header{height:72px;padding-inline:5%}.site-header nav{top:72px}
+ .brand{gap:9px}.brand-mark{width:44px;height:44px;flex-basis:44px;border-radius:12px}
+ .brand b{font-size:17px}.brand small{font-size:8px}
+ .header-cta{margin-right:auto;margin-left:12px}
+ .hero{min-height:790px;padding:65px 7% 370px}
+ .hero-art{left:50%;transform:translateX(-50%) scale(.76)}
+ .section{padding:76px 7%}.service-card{border-radius:15px}
+ .product-inner{padding-top:76px;padding-bottom:76px}
+ .project-band{padding:76px 7%}.contact-section{padding:72px 7%}
+}
+@media(max-width:420px){
+ .brand-mark{width:40px;height:40px;flex-basis:40px}
+ .brand b{font-size:16px}.brand small{font-size:7px}
+ .header-cta{font-size:10px;padding:8px 10px}
+ .hero{padding-bottom:350px}.hero-art{transform:translateX(-50%) scale(.69)}
+}
