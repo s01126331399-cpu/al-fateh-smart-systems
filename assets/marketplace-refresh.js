@@ -65,6 +65,13 @@
       });
     });
 
+    document.querySelectorAll('[data-market-open-cart]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const cartButton = document.getElementById('openCart');
+        if (cartButton) cartButton.click();
+      });
+    });
+
     // Keep the desktop quick search aligned with the original catalogue search.
     const clearButton = document.getElementById('clearProductSearch');
     if (clearButton) {
