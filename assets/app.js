@@ -76,22 +76,165 @@ function normalizeSearchText(value){
   .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي")
   .replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
   .replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
-  .toLocaleLowerCase("ar").trim();
+  .toLocaleLowerCase("ar")
+  .replace(/[^\p{L}\p{N}\s]/gu," ")
+  .replace(/\s+/g," ").trim();
+}
+const SEARCH_WORD_ALIASES={
+ "كامره":"كاميرا","كاميرات":"كاميرا","مراقبه":"مراقبة",
+ "هيكفيجن":"hikvision","هايكفيجن":"hikvision","هايك":"hikvision","هيك":"hikvision",
+ "دناكي":"dnake","دنكي":"dnake","دوركيت":"doorkit","ايمو":"imou",
+ "انتركوم":"انتركم","انتيركم":"انتركم","جرس":"doorbell",
+ "سمارت":"smart","ذكيه":"ذكية","اقفال":"قفل","أقفال":"قفل"
+};
+const CATEGORY_SEARCH_TERMS={
+ cctv:"كاميرا كاميرات كامره مراقبة مراقبه سي سي تي في cctv ip camera cameras surveillance hikvision imou",
+ recorders:"dvr nvr جهاز تسجيل مسجل مسجلات تسجيل recorder hard disk",
+ lock:"قفل اقفال أقفال قفل ذكي ابواب أبواب باب smart lock doorlock dnake doorkit",
+ smart:"منزل ذكي بيت ذكي تحكم ذكي مفاتيح مفتاح إضاءة اضاءة ستائر tuya zigbee smart home",
+ intercom:"انتركم انتركوم جرس باب doorbell video door phone intercom",
+ network:"شبكات شبكة واي فاي wifi router راوتر network",
+ accessory:"حساس حساسات حساس باب حساس دخان sensor sensors ريموت remote بوابة hub اكسسوار اكسسوارات"
+};
+const BRAND_SEARCH_ALIASES={
+ Hikvision:"هيكفيجن هايكفيجن هايك فيجن hik vision",
+ DNAKE:"دناكي دنكي",
+ Doorkit:"دوركيت door kit",
+ Imou:"ايمو",
+ "Smart Home Solutions":"سمارت هوم سوليوشنز smart home solutions"
+};
+const PRODUCT_SEARCH_DATA=PRODUCTS.map(p=>{
+ const fields=[
+  normalizeSearchText(p.name),normalizeSearchText(p.model),normalizeSearchText(p.brand),
+  normalizeSearchText(p.label),normalizeSearchText(p.desc),normalizeSearchText((p.specs||[]).join(" ")),
+  normalizeSearchText(BRAND_SEARCH_ALIASES[p.brand]||""),
+  normalizeSearchText(CATEGORY_SEARCH_TERMS[p.cat]||"")
+ ].filter(Boolean);
+ const words=[...new Set(fields.join(" ").split(" ").filter(Boolean))];
+ return {fields,words};
+});
+function expandSearchTokens(query){
+ const raw=normalizeSearchText(query).split(" ").filter(Boolean),expanded=[];
+ raw.forEach(token=>{const alias=SEARCH_WORD_ALIASES[token];if(alias)expanded.push(...alias.split(" "));else expanded.push(token)});
+ return [...new Set(expanded)];
+}
+function editDistance(a,b){
+ if(Math.abs(a.length-b.length)>1)return 2;
+ let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const row=[i];let min=row[0];
+  for(let j=1;j<=b.length;j++){
+   const v=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+   row[j]=v;if(v<min)min=v;
+  }
+  if(min>1)return 2;
+  prev=row;
+ }
+ return prev[b.length];
+}
+function searchProductScore(productIndex,query){
+ const q=normalizeSearchText(query);if(!q)return 0;
+ const data=PRODUCT_SEARCH_DATA[productIndex],tokens=expandSearchTokens(q);
+ if(!tokens.length)return 0;
+ let score=data.fields.some(field=>field===q)?150:(data.fields.some(field=>field.includes(q))?95:0);
+ const matched=tokens.map(token=>{
+  let best=0;
+  data.fields.forEach((field,index)=>{
+   const fieldTokens=field.split(" ");
+   if(fieldTokens.includes(token))best=Math.max(best,index===0?72:index===1?78:index===2?68:54);
+   else if(fieldTokens.some(word=>word.startsWith(token)))best=Math.max(best,42);
+   else if(field.includes(token))best=Math.max(best,32);
+   if(token.length>=4&&!/^\d+$/.test(token)){
+    fieldTokens.forEach(word=>{if(word.length>=4&&editDistance(token,word)===1)best=Math.max(best,24)});
+   }
+  });
+  return best;
+ });
+ if(matched.some(v=>v===0))return 0;
+ score+=matched.reduce((sum,v)=>sum+v,0);
+ if(tokens.length>1)score+=12;
+ return score;
+}
+function getSmartSearchResults(query,limit=6){
+ const q=normalizeSearchText(query);if(!q)return [];
+ return PRODUCTS.map((p,index)=>({p,score:searchProductScore(index,q)}))
+  .filter(x=>x.score>0&&(activeFilter==="all"||x.p.cat===activeFilter))
+  .sort((a,b)=>b.score-a.score||a.p.id-b.p.id).slice(0,limit);
+}
+function renderSearchSuggestions(){
+ const input=document.getElementById("productSearch"),panel=document.getElementById("searchSuggestions"),helper=document.getElementById("searchHelper");
+ const query=input.value.trim();searchActiveIndex=-1;
+ if(!query){panel.hidden=true;panel.innerHTML="";input.setAttribute("aria-expanded","false");helper.textContent="جرّب اسم المنتج أو الموديل أو الماركة، حتى لو كتبت جزءًا منه.";return}
+ const allResults=getSmartSearchResults(query,PRODUCTS.length),results=allResults.slice(0,6);
+ helper.textContent=results.length?"وجدنا "+allResults.length+" نتيجة قريبة — اختار منتجًا للانتقال إلى تفاصيله.":"مش لاقيين تطابقًا مباشرًا. جرّب اسم الماركة أو جزءًا من رقم الموديل.";
+ if(results.length){
+  panel.innerHTML=results.map(({p})=>{
+   const symbol=p.cat==="lock"?"▤":p.cat==="cctv"?"◉":p.cat==="recorders"?"▣":p.cat==="intercom"?"⌂":"◈";
+   return '<button type="button" class="search-suggestion" role="option" aria-selected="false" id="search-option-'+p.id+'" data-search-pick="'+p.id+'"><span class="suggestion-thumb">'+symbol+'</span><span class="suggestion-copy"><strong>'+p.name+'</strong><small>'+p.brand+' · '+p.model+' · '+p.label+'</small></span><span class="suggestion-price">'+(p.price?money(p.price):"اطلب السعر")+'</span></button>';
+  }).join("");
+ }else{
+  const quick=[["cctv","الكاميرات"],["recorders","أجهزة التسجيل"],["lock","الأقفال"],["smart","المنزل الذكي"],["intercom","الإنتركم"],["accessory","الحساسات"]];
+  panel.innerHTML='<div class="search-no-match">مفيش نتيجة مطابقة للكلمة دي.</div><div class="search-quick-title">جرّب تصفح قسم</div><div class="search-quick-filters">'+quick.map(x=>'<button type="button" data-search-filter="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
+ }
+ panel.hidden=false;input.setAttribute("aria-expanded","true");
+}
+let searchActiveIndex=-1;
+function setSearchActive(index){
+ const panel=document.getElementById("searchSuggestions"),options=[...panel.querySelectorAll("[data-search-pick]")];
+ if(!options.length)return;
+ searchActiveIndex=(index+options.length)%options.length;
+ options.forEach((option,i)=>{const active=i===searchActiveIndex;option.classList.toggle("is-active",active);option.setAttribute("aria-selected",String(active))});
+ options[searchActiveIndex].scrollIntoView({block:"nearest"});
+ document.getElementById("productSearch").setAttribute("aria-activedescendant",options[searchActiveIndex].id);
+}
+function chooseSmartSuggestion(id){
+ const p=PRODUCTS.find(item=>item.id===Number(id));if(!p)return;
+ const input=document.getElementById("productSearch"),panel=document.getElementById("searchSuggestions");
+ input.value=p.name;renderProducts();panel.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
+ const detail=grid.querySelector('[data-detail="'+p.id+'"]');if(detail)detail.click();
 }
 function renderProducts(){
- const q=normalizeSearchText(document.getElementById("productSearch").value);
- let items=PRODUCTS.filter(p=>(activeFilter==="all"||p.cat===activeFilter)&&normalizeSearchText(`${p.name} ${p.model} ${p.brand} ${p.label} ${p.desc}`).includes(q));
+ const query=document.getElementById("productSearch").value.trim(),hasQuery=Boolean(normalizeSearchText(query));
+ let ranked=PRODUCTS.map((p,index)=>({p,score:hasQuery?searchProductScore(index,query):0}))
+  .filter(x=>(activeFilter==="all"||x.p.cat===activeFilter)&&(!hasQuery||x.score>0));
  const sort=document.getElementById("productSort").value;
- if(sort==="price-low")items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
- if(sort==="price-high")items.sort((a,b)=>(b.price??-1)-(a.price??-1));
- if(sort==="name")items.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
- document.getElementById("productCount").textContent=items.length+" منتج";
- grid.innerHTML=items.map(p=>`<article class="product-card amazon-card"><div class="product-image-area"><span class="product-tag">${p.label}</span><button class="favorite-btn ${favorites.includes(p.id)?"is-fav":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${favorites.includes(p.id)?"♥":"♡"}</button><div class="product-image product-${p.cat}">${productPhoto(p)}</div></div><div class="product-info"><small class="product-brand">${p.brand} · موديل ${p.model}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-source-note"><span aria-hidden="true">✓</span><small>صورة الموديل من كتالوج المورد</small></div><div class="product-price">${p.price?money(p.price):'<b class="quote-price">اطلب السعر</b>'}</div><div class="product-actions"><button class="detail-btn" data-detail="${p.id}">التفاصيل</button><button class="add-btn" data-add="${p.id}">أضف للسلة +</button></div></div></article>`).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى.</div>';
+ if(sort==="price-low")ranked.sort((a,b)=>(a.p.price??Infinity)-(b.p.price??Infinity)||b.score-a.score);
+ else if(sort==="price-high")ranked.sort((a,b)=>(b.p.price??-1)-(a.p.price??-1)||b.score-a.score);
+ else if(sort==="name")ranked.sort((a,b)=>a.p.name.localeCompare(b.p.name,"ar"));
+ else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
+ const items=ranked.map(x=>x.p);
+ document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":PRODUCTS.length+" منتج";
+ grid.innerHTML=items.map(p=>`<article class="product-card amazon-card"><div class="product-image-area"><span class="product-tag">${p.label}</span><button class="favorite-btn ${favorites.includes(p.id)?"is-fav":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${favorites.includes(p.id)?"♥":"♡"}</button><div class="product-image product-${p.cat}">${productPhoto(p)}</div></div><div class="product-info"><small class="product-brand">${p.brand} · موديل ${p.model}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-source-note"><span aria-hidden="true">✓</span><small>صورة الموديل من كتالوج المورد</small></div><div class="product-price">${p.price?money(p.price):'<b class="quote-price">اطلب السعر</b>'}</div><div class="product-actions"><button class="detail-btn" data-detail="${p.id}">التفاصيل</button><button class="add-btn" data-add="${p.id}">أضف للسلة +</button></div></div></article>`).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
 }
-document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
-document.getElementById("productSearch").addEventListener("input",renderProducts);
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
+const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
+searchInput.addEventListener("input",()=>{renderProducts();renderSearchSuggestions()});
+searchInput.addEventListener("focus",()=>{if(searchInput.value.trim())renderSearchSuggestions()});
+searchInput.addEventListener("keydown",e=>{
+ const options=searchPanel.querySelectorAll("[data-search-pick]");
+ if(e.key==="ArrowDown"&&options.length){e.preventDefault();setSearchActive(searchActiveIndex+1)}
+ else if(e.key==="ArrowUp"&&options.length){e.preventDefault();setSearchActive(searchActiveIndex<0?options.length-1:searchActiveIndex-1)}
+ else if(e.key==="Enter"&&!searchPanel.hidden){
+  const active=searchPanel.querySelector(".search-suggestion.is-active")||options[0];
+  if(active){e.preventDefault();chooseSmartSuggestion(active.dataset.searchPick)}
+ }
+ else if(e.key==="Escape"&&!searchPanel.hidden){searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant")}
+});
+searchPanel.addEventListener("click",e=>{
+ const pick=e.target.closest("[data-search-pick]");
+ if(pick){chooseSmartSuggestion(pick.dataset.searchPick);return}
+ const filter=e.target.closest("[data-search-filter]");
+ if(filter){
+  activeFilter=filter.dataset.searchFilter;searchInput.value="";
+  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
+  searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");renderProducts();
+ }
+});
+document.addEventListener("click",e=>{
+ if(searchWrap&&!searchWrap.contains(e.target)){searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant")}
+});
 document.getElementById("clearProductSearch").addEventListener("click",()=>{
- const input=document.getElementById("productSearch");input.value="";input.focus();renderProducts();
+ searchInput.value="";searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant");searchInput.focus();renderProducts();renderSearchSuggestions();
 });
 document.getElementById("productSort").addEventListener("change",renderProducts);
 grid.addEventListener("click",e=>{

@@ -262,3 +262,34 @@ footer{border-top:1px solid #e4edf8}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Smart product search: ranked suggestions, quick filters and keyboard states */
+.smart-search-wrap{position:relative;flex:1;min-width:0;z-index:25}
+.smart-search-wrap .store-search{width:100%;box-sizing:border-box}
+.store-search .search-icon{font-size:20px;line-height:1;color:#078fce}
+.store-search .search-label{flex:0 0 auto}
+.search-helper{font-size:10px;color:#8394a7;margin:6px 4px 0;line-height:1.6}
+.search-suggestions{position:absolute;top:calc(100% + 9px);right:0;left:0;z-index:120;background:#fff;border:1px solid #d9e5ef;border-radius:15px;box-shadow:0 18px 48px #082b7020;overflow:hidden;max-height:min(440px,65vh);overflow-y:auto}
+.search-suggestions[hidden]{display:none!important}
+.search-suggestion{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 13px;border:0;border-bottom:1px solid #edf2f6;background:#fff;color:#082b70;font-family:"Cairo",sans-serif;cursor:pointer}
+.search-suggestion:last-child{border-bottom:0}
+.search-suggestion:hover,.search-suggestion.is-active{background:#f1f8fc}
+.suggestion-thumb{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#eaf5fa;color:#078fce;font-size:23px}
+.suggestion-copy{display:grid;gap:2px;min-width:0;flex:1}
+.suggestion-copy strong{font-size:11px;line-height:1.6;white-space:normal}
+.suggestion-copy small{font-size:9px;color:#7c8fa2;direction:auto;overflow-wrap:anywhere}
+.suggestion-price{font-size:10px;font-weight:900;color:#078fce;white-space:nowrap}
+.search-no-match{padding:15px 16px 7px;font-size:11px;font-weight:800;color:#5e7186}
+.search-quick-title{padding:8px 16px 5px;font-size:10px;color:#8394a7}
+.search-quick-filters{display:flex;flex-wrap:wrap;gap:7px;padding:7px 13px 14px}
+.search-quick-filters button{border:1px solid #d9e8f1;background:#f5fafc;border-radius:30px;padding:6px 10px;color:#28546f;font:700 10px "Cairo",sans-serif;cursor:pointer}
+.search-quick-filters button:hover{background:#e5f5f6;border-color:#a9dce0}
+@media(max-width:760px){
+ .store-toolbar{display:grid;gap:10px}
+ .smart-search-wrap{width:100%;min-width:0}
+ .search-suggestions{max-height:55vh}
+ .search-helper{font-size:9px}
+ .search-suggestion{padding:10px}
+ .suggestion-thumb{width:34px;height:34px;flex-basis:34px}
+ .suggestion-price{font-size:9px}
+}
