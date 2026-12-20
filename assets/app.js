@@ -97,11 +97,24 @@ function productCardHTML(p,featured=false){
 }
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
- const categories=[{id:2,filter:"lock",title:"أقفال ذكية"},{id:30,filter:"cctv",title:"كاميرات المراقبة"},{id:50,filter:"smart",title:"المنزل الذكي"},{id:38,filter:"intercom",title:"أجهزة الاتصال الداخلي"},{id:47,filter:"accessory",title:"الحساسات الذكية"},{id:35,filter:"recorders",title:"أجهزة التسجيل"}];
- host.innerHTML=categories.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return p?'<button class="market-category-card" type="button" data-market-filter="'+c.filter+'">'+productPhoto(p,"market-category-photo")+'<strong>'+c.title+'</strong><span>تسوق القسم ←</span></button>':''}).join("");
+ // Every category tile below uses one of the 34 exact-model images extracted from the supplier catalogues.
+ const categories=[
+  {id:2,filter:"lock",title:"أقفال DNAKE الذكية"},
+  {id:17,filter:"lock",title:"أقفال SHS الذكية"},
+  {id:39,filter:"smart",title:"مفاتيح لمس ذكية"},
+  {id:42,filter:"smart",title:"قواطع Wi-Fi ذكية"},
+  {id:47,filter:"accessory",title:"حساسات الأبواب"},
+  {id:50,filter:"smart",title:"لوحات التحكم الذكية"}
+ ];
+ host.innerHTML=categories.map(c=>{
+  const p=PRODUCTS.find(x=>x.id===c.id);if(!p)return "";
+  return '<button class="market-category-card" type="button" data-market-filter="'+c.filter+'" aria-label="تصفح '+c.title+'">'+productPhoto(p,"market-category-photo")+'<strong>'+c.title+'</strong><span>تسوق القسم ←</span></button>';
+ }).join("");
 }
 function renderFeaturedDeals(){
- if(!featuredGrid)return;const ids=[2,30,38,40,47];
+ if(!featuredGrid)return;
+ // Featured cards intentionally use exact-model catalogue photos, not generic category imagery.
+ const ids=[2,15,39,47,50];
  featuredGrid.innerHTML=ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&salePrice(p)!==null).map(p=>productCardHTML(p,true)).join("");
 }
 const money=n=>new Intl.NumberFormat("ar-EG").format(n)+" جنيه";
