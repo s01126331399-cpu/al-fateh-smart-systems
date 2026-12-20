@@ -305,3 +305,30 @@ footer{border-top:1px solid #e4edf8}
 .search-service>b{font-size:9px;color:#078fce;white-space:nowrap}
 .service-suggestion-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#e7f4f8;color:#087fa8;font-size:17px;font-weight:900}
 @media(max-width:760px){.search-service{padding:10px}.search-service strong{font-size:10px}}
+
+/* Show the real model photo in every smart-search product suggestion */
+.search-suggestion{min-height:76px;gap:12px}
+.search-suggestion .suggestion-thumb{
+ flex:0 0 58px;width:58px;height:58px;min-width:58px;max-width:58px;
+ display:block;box-sizing:border-box;padding:4px;border-radius:11px;
+ border:1px solid #e4edf3;background-color:#f8fafc;background-repeat:no-repeat;
+ background-position:var(--photo-x,50%) var(--photo-y,50%);overflow:hidden;
+}
+.search-suggestion .suggestion-thumb.product-photo-sprite{
+ background-image:var(--photo-image);background-size:var(--photo-size);
+}
+.search-suggestion img.suggestion-thumb.product-photo-individual{
+ display:block;width:58px;height:58px;max-width:58px;max-height:58px;
+ object-fit:contain;object-position:center;padding:4px;background:#fff;
+}
+.search-suggestion .suggestion-copy{align-self:center}
+.search-suggestion .suggestion-copy strong{font-size:11px;line-height:1.55}
+.search-suggestion .suggestion-copy small{font-size:9px;line-height:1.5}
+.search-suggestion .suggestion-price{align-self:center}
+@media(max-width:760px){
+ .search-suggestion{min-height:68px;gap:9px}
+ .search-suggestion .suggestion-thumb,
+ .search-suggestion img.suggestion-thumb.product-photo-individual{
+  flex-basis:50px;width:50px;height:50px;min-width:50px;max-width:50px;max-height:50px;
+ }
+}

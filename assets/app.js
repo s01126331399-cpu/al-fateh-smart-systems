@@ -278,8 +278,7 @@ function renderSearchSuggestions(){
  if(results.length){
   content+='<div class="search-panel-heading">منتجات مطابقة</div>';
   content+=results.map(({p})=>{
-   const symbol=p.cat==="lock"?"▤":p.cat==="cctv"?"◉":p.cat==="recorders"?"▣":p.cat==="intercom"?"⌂":"◈";
-   return '<button type="button" class="search-suggestion" role="option" aria-selected="false" id="search-option-'+p.id+'" data-search-pick="'+p.id+'"><span class="suggestion-thumb">'+symbol+'</span><span class="suggestion-copy"><strong>'+p.name+'</strong><small>'+p.brand+' · '+p.model+' · '+p.label+'</small></span><span class="suggestion-price">'+(p.price?money(p.price):"اطلب السعر")+'</span></button>';
+   return '<button type="button" class="search-suggestion" role="option" aria-selected="false" id="search-option-'+p.id+'" data-search-pick="'+p.id+'">'+productPhoto(p,"suggestion-thumb")+'<span class="suggestion-copy"><strong>'+p.name+'</strong><small>'+p.brand+' · '+p.model+' · '+p.label+'</small></span><span class="suggestion-price">'+(p.price?money(p.price):"اطلب السعر")+'</span></button>';
   }).join("");
  }
  if(services.length){
