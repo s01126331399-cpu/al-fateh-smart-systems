@@ -40,13 +40,16 @@
   <link rel="stylesheet" href="assets/visual-refresh.css?v=1">
   <link rel="stylesheet" href="assets/smart-site.css?v=1">
   <link rel="stylesheet" href="assets/product-details.css?v=3">
+  <link rel="stylesheet" href="assets/marketplace-refresh.css?v=1">
 </head>
 <body>
+<div class="market-topbar" role="note"><span><strong>AL-FATEH</strong> للأنظمة الذكية</span><span>حلول للمنازل والمنشآت — من الاختيار إلى التشغيل</span><span>خبرة منذ 2019</span></div>
 <a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="الفتح للأنظمة الذكية">
     <img class="brand-logo" src="assets/al-fateh-official-logo.webp?v=1" alt="شركة الفتح للأنظمة الذكية - Al-Fateh Smart Systems Company">
   </a>
+  <form class="market-header-search" role="search" onsubmit="return false" aria-label="البحث في المنتجات"><span class="market-search-symbol" aria-hidden="true">⌕</span><input id="headerProductSearch" type="search" placeholder="ابحث عن كاميرا، قفل ذكي، منزل ذكي..." autocomplete="off" aria-label="ابحث في منتجات الفتح"><button id="headerSearchSubmit" type="button">ابحث</button></form>
   <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false">☰</button>
   <nav id="mainNav" aria-label="القائمة الرئيسية">
     <a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="#products">المنتجات</a>
@@ -54,10 +57,12 @@
   </nav>
   <a class="header-cta" href="https://wa.me/201011050361" target="_blank" rel="noopener">اطلب استشارة <span>↗</span></a>
 </header>
+<nav class="market-category-nav" aria-label="تصفح سريع للأقسام"><a href="#products" data-market-filter="all">كل المنتجات</a><a href="#products" data-market-filter="smart">المنزل الذكي</a><a href="#products" data-market-filter="lock">الأقفال الذكية</a><a href="#products" data-market-filter="cctv">كاميرات المراقبة</a><a href="#products" data-market-filter="intercom">الإنتركم</a><a href="#products" data-market-filter="network">الشبكات والواي فاي</a><a href="#services" class="market-nav-feature">خدمات التركيب والدعم</a></nav>
 
 <main id="mainContent">
 <section class="hero hero-premium" id="home">
   <div class="hero-pattern" aria-hidden="true"></div>
+  <aside class="hero-category-panel" aria-label="الأقسام الرئيسية"><h2>تسوق حسب القسم</h2><button type="button" data-market-filter="all"><span class="market-cat-icon">▦</span> كل المنتجات <b>‹</b></button><button type="button" data-market-filter="smart"><span class="market-cat-icon">⌂</span> المنزل الذكي والإضاءة <b>‹</b></button><button type="button" data-market-filter="lock"><span class="market-cat-icon">▤</span> الأقفال الذكية <b>‹</b></button><button type="button" data-market-filter="cctv"><span class="market-cat-icon">◉</span> كاميرات المراقبة <b>‹</b></button><button type="button" data-market-filter="recorders"><span class="market-cat-icon">▣</span> أجهزة التسجيل <b>‹</b></button><button type="button" data-market-filter="intercom"><span class="market-cat-icon">▥</span> الإنتركم والجرس <b>‹</b></button><button type="button" data-market-filter="network"><span class="market-cat-icon">⌁</span> الشبكات والواي فاي <b>‹</b></button><button type="button" data-market-filter="accessory"><span class="market-cat-icon">◇</span> الحساسات والإكسسوارات <b>‹</b></button><a class="hero-category-help" href="#contact"><strong>محتار تختار إيه؟</strong><small>خلّي مهندس الفتح يساعدك في تحديد النظام الأنسب.</small><span>اسأل مهندسنا ←</span></a></aside>
   <div class="hero-copy">
     <div class="hero-kicker"><i></i> شركة الفتح للأنظمة الذكية <span>•</span> خبرة منذ 2019</div>
     <h1>بيتك في أمان،<br><em>وحياتك أسهل.</em></h1>
@@ -93,6 +98,8 @@
   <div><b>تركيب احترافي</b><small>اهتمام بالتفاصيل</small></div>
   <div><b>دعم ومتابعة</b><small>بعد التسليم</small></div>
 </section>
+
+<section class="market-shortcuts" aria-label="تصفح فئات المنتجات"><div class="market-shortcuts-head"><h2>كل اللي تحتاجه لبيتك ومنشأتك</h2><p>ابدأ من القسم المناسب واستكشف الموديلات المتاحة.</p></div><div class="market-shortcut-grid"><a class="market-shortcut" href="#products" data-market-filter="smart"><i>⌂</i><span>المنزل الذكي والإضاءة</span></a><a class="market-shortcut" href="#products" data-market-filter="lock"><i>▤</i><span>الأقفال الذكية</span></a><a class="market-shortcut" href="#products" data-market-filter="cctv"><i>◉</i><span>كاميرات المراقبة</span></a><a class="market-shortcut" href="#products" data-market-filter="intercom"><i>▥</i><span>الإنتركم والجرس</span></a><a class="market-shortcut" href="#products" data-market-filter="network"><i>⌁</i><span>الشبكات والواي فاي</span></a><a class="market-shortcut" href="#products" data-market-filter="accessory"><i>◇</i><span>الحساسات والإكسسوارات</span></a></div></section>
 
 <section class="section services" id="services">
   <div class="section-heading"><div><span class="kicker">WHAT WE DO</span><h2>أنظمة متكاملة <em>لبيتك ومنشأتك</em></h2></div><p>منظومة واحدة تجمع الأمان والراحة والتحكم الذكي وجودة الاتصال.</p></div>
@@ -145,6 +152,7 @@
 <div class="modal-backdrop" id="cartModal" aria-hidden="true"><div class="cart-modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><button class="modal-close" id="closeCart" aria-label="إغلاق سلة المشتريات">×</button><h3 id="cartTitle">سلة المشتريات</h3><div id="cartItems"></div><div id="cartSummary" class="cart-summary" aria-live="polite"></div><div class="cart-transfer"><b>رقم التحويل عبر InstaPay</b><strong dir="ltr">01011050361</strong><button type="button" class="copy-transfer">نسخ رقم التحويل</button><a href="https://ipn.eg/S/alfathsmart/instapay/58uI2H" target="_blank" rel="noopener noreferrer">فتح رابط التحويل عبر إنستاباي</a></div><form id="checkoutForm" class="checkout-form"><h4>بيانات التوصيل</h4><label>الاسم بالكامل<input name="customer" required autocomplete="name"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>المحافظة والمنطقة<input name="area" required placeholder="مثال: القاهرة - مدينة نصر"></label><label>العنوان بالتفصيل<textarea name="address" required rows="2" autocomplete="street-address"></textarea></label><label>ملاحظات إضافية<textarea name="notes" rows="2"></textarea></label><h4>طريقة الدفع</h4><label class="payment-option"><input type="radio" name="payment" value="الدفع عند الاستلام" checked> الدفع عند الاستلام</label><label class="payment-option"><input type="radio" name="payment" value="تحويل بنكي (يتم إرسال التفاصيل بعد الطلب)"> تحويل بنكي</label><label class="payment-option"><input type="radio" name="payment" value="محفظة إلكترونية (يتم إرسال التفاصيل بعد الطلب)"> محفظة إلكترونية</label><label class="payment-option"><input type="radio" name="payment" value="تحويل InstaPay إلى 01011050361"> تحويل عبر InstaPay</label><div class="payment-transfer"><b>رقم التحويل: <strong dir="ltr">01011050361</strong></b><button type="button" class="copy-transfer">نسخ الرقم</button><a href="https://ipn.eg/S/alfathsmart/instapay/58uI2H" target="_blank" rel="noopener noreferrer">فتح رابط InstaPay</a><small>يرجى إرسال صورة التحويل عبر واتساب، وسيتم تأكيد الدفع بعد مراجعة وصول المبلغ.</small></div><label class="payment-option payment-disabled"><input type="radio" disabled> بطاقة بنكية / فوري — قريبًا بعد تفعيل بوابة الدفع</label><p class="checkout-note">سيتم إرسال الطلب إلى الشركة عبر واتساب لتسجيله. لا يتم تحصيل أي مبلغ إلكترونيًا في هذه المرحلة.</p><button class="btn btn-primary full" type="submit">إتمام الطلب وإرساله ←</button></form></div></div>
 <div class="modal-backdrop product-backdrop" id="productModal" aria-hidden="true"><div class="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle"><button class="modal-close" id="closeProduct" aria-label="إغلاق تفاصيل المنتج">×</button><div id="productDetailContent"></div></div></div><div class="image-zoom-backdrop" id="imageZoomModal" aria-hidden="true"><section class="image-zoom-dialog" role="dialog" aria-modal="true" aria-label="تكبير صورة المنتج"><button type="button" class="image-zoom-close" id="closeImageZoom" aria-label="إغلاق الصورة المكبرة">×</button><div class="image-zoom-content" id="imageZoomContent"></div><div class="image-zoom-caption" id="imageZoomCaption"></div></section></div><script src="assets/product-details.js?v=1"></script>
 <script src="assets/app.js?v=28"></script>
+<script src="assets/marketplace-refresh.js?v=1" defer></script>
 
 <!-- Smart interactive guide: self-contained enhancement; existing shop/forms remain unchanged -->
 <link rel="stylesheet" href="assets/smart-experience.css?v=1">
