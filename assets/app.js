@@ -113,9 +113,17 @@ const PRODUCT_SEARCH_DATA=PRODUCTS.map(p=>{
  const words=[...new Set(fields.join(" ").split(" ").filter(Boolean))];
  return {fields,words};
 });
+const SEARCH_STOP_WORDS=new Set(["عاوز","عايز","عاوزه","عايزه","اريد","محتاج","محتاجه","من","فضلك","لو","سمحت","ابحث","عن","هات","وريني","عاوزلي","the","a","an","for","please","show","find","want"]);
 function expandSearchTokens(query){
  const raw=normalizeSearchText(query).split(" ").filter(Boolean),expanded=[];
- raw.forEach(token=>{const alias=SEARCH_WORD_ALIASES[token];if(alias)expanded.push(...alias.split(" "));else expanded.push(token)});
+ raw.forEach(original=>{
+  if(SEARCH_STOP_WORDS.has(original))return;
+  let token=original;
+  if(token.startsWith("ال")&&token.length>=5)token=token.slice(2);
+  const alias=SEARCH_WORD_ALIASES[token]||SEARCH_WORD_ALIASES[original];
+  if(alias)expanded.push(...alias.split(" "));
+  else expanded.push(token);
+ });
  return [...new Set(expanded)];
 }
 function editDistance(a,b){
