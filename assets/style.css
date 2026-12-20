@@ -293,3 +293,15 @@ footer{border-top:1px solid #e4edf8}
  .suggestion-thumb{width:34px;height:34px;flex-basis:34px}
  .suggestion-price{font-size:9px}
 }
+
+/* Extended domain vocabulary and service enquiry suggestions */
+.search-panel-heading{padding:10px 14px 6px;background:#f7fafc;color:#6c8298;font-size:10px;font-weight:900}
+.search-panel-heading.service-heading{border-top:1px solid #e9f0f5}
+.search-service{display:flex;align-items:center;gap:10px;width:100%;padding:11px 13px;border:0;border-bottom:1px solid #edf2f6;background:#fff;text-align:right;font-family:"Cairo",sans-serif;color:#082b70;cursor:pointer}
+.search-service:hover,.search-service:focus-visible{background:#eff8fb}
+.search-service>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+.search-service strong{font-size:11px}
+.search-service small{font-size:9px;color:#8495a8}
+.search-service>b{font-size:9px;color:#078fce;white-space:nowrap}
+.service-suggestion-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#e7f4f8;color:#087fa8;font-size:17px;font-weight:900}
+@media(max-width:760px){.search-service{padding:10px}.search-service strong{font-size:10px}}
