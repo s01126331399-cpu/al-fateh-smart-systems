@@ -52,19 +52,18 @@ const PRODUCTS=[
 ];
 let cart=[];try{cart=JSON.parse(localStorage.getItem("alfateh_cart")||"[]")}catch{cart=[]}
 let activeFilter="all";let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
-const PRODUCT_IMAGE_INDEX={1:0,2:1,3:2,4:3,5:4,6:5,7:6,8:7,9:8,10:9,11:10,12:11,13:12,14:13,15:14,16:15,17:16,18:17,19:18,20:19,21:20,22:21,23:22,24:23,25:24,26:25,27:26,33:27,34:28,35:29,36:30,39:31,40:32,41:33,42:34,43:35,44:36,45:37,46:38,47:39,48:40,49:41,50:42};
-const PRODUCT_SPRITE_COLS=7;
-const PRODUCT_SPRITE_ROWS=7;
+const PRODUCT_PHOTO_GROUPS={
+ locks:{file:"locks-model-sprite.webp",cols:6,rows:4,ids:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
+ devices:{file:"devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
+};
+const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 function productPhoto(p,cls="product-photo"){
- const imageIndex=PRODUCT_IMAGE_INDEX[p.id];
- if(imageIndex===undefined){
-  return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لا توجد صورة مطابقة في الكتالوج المرفوع</small></div>`;
- }
- const col=imageIndex%PRODUCT_SPRITE_COLS;
- const row=Math.floor(imageIndex/PRODUCT_SPRITE_COLS);
- const x=(col/(PRODUCT_SPRITE_COLS-1))*100;
- const y=(row/(PRODUCT_SPRITE_ROWS-1))*100;
- return `<div class="${cls} product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="--photo-x:${x}%;--photo-y:${y}%"></div>`;
+ const match=PRODUCT_PHOTO_MAP[p.id];
+ if(!match) return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لم تتوفر صورة مطابقة للموديل في الكتالوج المرفوع</small></div>`;
+ const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
+ const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
+ const style=`--photo-image:url('./products/${sprite.file}');--photo-size:${sprite.cols*100}% ${sprite.rows*100}%;--photo-x:${x}%;--photo-y:${y}%`;
+ return `<div class="${cls} product-photo product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
 }
 const grid=document.getElementById("productsGrid");
 const money=n=>new Intl.NumberFormat("ar-EG").format(n)+" جنيه";
