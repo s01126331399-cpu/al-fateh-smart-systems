@@ -1093,3 +1093,25 @@ footer p{color:#244261}
 }
 @media(max-width:420px){.hero.hero-premium{padding:42px 6% 32px}.hero-premium h1{font-size:41px}.hero-premium .hero-actions .btn{padding-inline:12px}.hero-portrait-wrap{width:86%}.portrait-note{left:-12px}.service-grid{grid-template-columns:1fr}.service-card{min-height:185px}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-visual{transform:scale(.86);transform-origin:top center;margin-inline:-14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-portrait-img,.service-card,.hero-premium .btn{transition:none}}
+
+
+/* Portrait clarity correction: never upscale a small raster or crop the subject. */
+.hero-portrait-wrap{width:min(100%,430px);max-width:430px}
+.hero-portrait-card{
+ width:100%;aspect-ratio:1/1;
+ border-radius:26px;background:linear-gradient(145deg,#f8fcff,#edf7fb);
+ border:1px solid #d8e8ef;box-shadow:0 16px 42px rgba(20,54,87,.10)
+}
+.hero-portrait-img{
+ width:100%;height:100%;display:block;object-fit:contain;object-position:center center;
+ transform:none!important;filter:none!important;image-rendering:auto
+}
+.hero-portrait-card:hover .hero-portrait-img{transform:none}
+.portrait-caption{right:14px;left:14px;bottom:14px}
+.portrait-note{display:none}
+@media(max-width:760px){
+ .hero-portrait-wrap{width:min(88%,390px);max-width:390px}
+ .hero-portrait-card{aspect-ratio:1/1;border-radius:22px}
+ .hero-portrait-img{object-fit:contain}
+ .portrait-caption{right:10px;left:10px;bottom:10px}
+}
