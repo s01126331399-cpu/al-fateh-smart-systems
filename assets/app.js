@@ -57,7 +57,10 @@ const PRODUCT_PHOTO_GROUPS={
  devices:{file:"devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
 };
 const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
+const PRODUCT_PHOTO_FILES={28:"hik-ds2cd1321g0-i.webp",29:"hik-ds2cd1021g0-i.webp",30:"hik-ds2cd1063g2-liu.webp"};
 function productPhoto(p,cls="product-photo"){
+ const individual=PRODUCT_PHOTO_FILES[p.id];
+ if(individual) return `<img class="${cls} product-photo product-photo-individual" src="./products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
  const match=PRODUCT_PHOTO_MAP[p.id];
  if(!match) return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لم تتوفر صورة مطابقة للموديل في الكتالوج المرفوع</small></div>`;
  const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
