@@ -86,10 +86,10 @@ const SEARCH_WORD_ALIASES={
  "هيكفيجن":"hikvision","هايكفيجن":"hikvision","هايك":"hikvision","هيك":"hikvision","هايك فيجن":"hikvision","hikvison":"hikvision",
  "داهوا":"dahua","داهوة":"dahua","يونيفيو":"uniview","ايمو":"imou","ايزفيز":"ezviz","هايلوك":"hilook","تابو":"tapo","ميركوسيس":"mercusys",
  "دناكي":"dnake","دنكي":"dnake","دي ان ايه كي":"dnake","دي ان اي كي":"dnake",
- "دوركيت":"doorkit","دور كيت":"doorkit","سمارت هوم":"smart","زيجبي":"zigbee","زيجبي":"zigbee",
- "انتركوم":"انتركم","انتيركم":"انتركم","انترفون":"انتركم","انتر فون":"انتركم","جرس":"doorbell","جرس الباب":"doorbell",
- "كالون":"قفل","كالونات":"قفل","كالونين":"قفل","كالون باب":"قفل باب","اقفال":"قفل","أقفال":"قفل","قفلين":"قفل",
- "بصمه":"بصمة","بصمات":"بصمة","وش":"وجه","وشوش":"وجه","باسورد":"كلمة مرور","كود":"رمز","ذكية":"ذكي","الذكية":"ذكي","الذكي":"ذكي",
+ "دوركيت":"doorkit","دور كيت":"doorkit","زيجبي":"zigbee","سمارت هوم":"smart","زيجبي":"zigbee","زيجبي":"zigbee",
+ "انتركوم":"انتركم","انتيركم":"انتركم","انترفون":"انتركم","انتر فون":"انتركم","جرس":"doorbell","جرس الباب":"doorbell","فيديو":"video",
+ "كالون":"قفل","كالونات":"قفل","كالونين":"قفل","كوالين":"قفل","كالون باب":"قفل باب","اقفال":"قفل","أقفال":"قفل","قفلين":"قفل",
+ "بصمه":"بصمة","بصمات":"بصمة","وش":"وجه","وشوش":"وجه","باسورد":"كلمة مرور","كود":"رمز","ذكية":"ذكي","الذكية":"ذكي","الذكي":"ذكي","الذكية":"ذكي","الذكي":"ذكي",
  "واى":"واي","وايفاي":"wifi","ويفي":"wifi","وايرلس":"wireless","لاسلكي":"wireless","لاسلكية":"wireless",
  "شبكه":"شبكة","شبكات":"شبكة","نت":"انترنت","النت":"انترنت","انترنت":"internet","انترنيت":"internet",
  "سويتش":"switch","سوتش":"switch","راوترات":"راوتر","اكسس بوينت":"access point","اكسس بوينت":"access point",
@@ -111,10 +111,10 @@ const CATEGORY_SEARCH_TERMS={
  cctv:"كاميرا كاميرات كامره مراقبة مراقبه سي سي تي في cctv surveillance security camera cameras cam ip network camera كاميرا شبكية كاميرا نت",
  recorders:"جهاز تسجيل اجهزة تسجيل مسجل مسجلات التسجيل recorder recorders video recorder network video recorder digital video recorder هارد هارديسك هارد ديسك hard disk hdd ssd storage تخزين قنوات channel channels",
  lock:"قفل اقفال أقفال قفل ذكي ابواب أبواب باب كالون كالونات door lock doorlock smart lock digital lock electronic lock",
- smart:"منزل ذكي بيت ذكي تحكم ذكي smart home home automation automation اتمتة تويا tuya smartlife smart life alexa google assistant سيناريو سيناريوهات scenes مشاهد إضاءة اضاءة لمبة لمبات lighting light مفتاح مفاتيح switch switches touch لمس dimmer تعتيم gang ستارة ستائر curtain shutter motor محرك تكييف air conditioner ac ir remote universal remote ريموت شامل مقبس plug socket smart plug relay قاطع كهربائي circuit breaker mcb energy monitor power monitoring قياس استهلاك الطاقة",
+ smart:"منزل ذكي بيت ذكي تحكم ذكي smart home home automation automation اتمتة",
  intercom:"انتركم انتركوم انترفون intercom interphone video intercom audio intercom door phone video door phone شاشة داخلية indoor monitor indoor station outdoor station وحدة خارجية وحدة داخلية مرئي صوتي",
  network:"شبكات شبكة واي فاي wifi wi fi wireless router راوتر network networking lan wan access point نقطة وصول switch سويتش poe mesh extender repeater تقوية تغطية توزيع إشارة",
- accessory:"حساس حساسات sensor sensors ريموت remote اكسسوار اكسسوارات accessory accessories"
+ accessory:"اكسسوار اكسسوارات accessory accessories"
 };
 const BRAND_SEARCH_ALIASES={
  Hikvision:"هيكفيجن هايكفيجن هايك فيجن hik vision hikvison",
@@ -144,10 +144,10 @@ const SEARCH_CATEGORY_INTENT={
  cctv:new Set(["كاميرا","كاميرات","كامره","مراقبة","مراقبه","cctv","camera","cameras","surveillance"]),
  recorders:new Set(["مسجل","مسجلات","تسجيل","recorder"]),
  lock:new Set(["قفل","اقفال","أقفال","كالون","كالونات","باب","ابواب","door","lock","smartlock"]),
- smart:new Set(["منزل","بيت","مفتاح","مفاتيح","ستائر","اضاءة","إضاءة","smart","automation"]),
+ smart:new Set(["منزل","بيت","smart","automation"]),
  intercom:new Set(["انتركم","انتركوم","انترفون","intercom"]),
  network:new Set(["شبكة","شبكات","واي","wifi","router","راوتر","network","switch","سويتش"]),
- accessory:new Set(["حساس","حساسات","sensor","sensors","ريموت","remote"])
+ accessory:new Set(["accessory","accessories","اكسسوار","اكسسوارات"])
 };
 const SEARCH_STOP_WORDS=new Set([
  "عاوز","عايز","عاوزه","عايزه","عاوزين","عايزين","اريد","أريد","محتاج","محتاجه","محتاجين","ممكن","عايز","نفسي",
@@ -161,7 +161,9 @@ function expandSearchTokens(query){
   if(SEARCH_STOP_WORDS.has(original)||SEARCH_CONTEXT_WORDS.has(original))return;
   let token=original;
   if(token.startsWith("لل")&&token.length>=5)token=token.slice(2);
+  else if(token.startsWith("لل")&&token.length>=5)token=token.slice(2);
   else if(token.startsWith("ال")&&token.length>=5)token=token.slice(2);
+  if(SEARCH_CONTEXT_WORDS.has(token))return;
   if(SEARCH_CONTEXT_WORDS.has(token))return;
   const alias=SEARCH_WORD_ALIASES[token]||SEARCH_WORD_ALIASES[original];
   if(alias)expanded.push(...normalizeSearchText(alias).split(" "));
@@ -229,15 +231,15 @@ function getSmartSearchResults(query,limit=6){
 }
 const SERVICE_SEARCH_GROUPS=[
  {id:"smart-home",title:"المنازل الذكية والأتمتة",option:"منزل ذكي",terms:"منزل ذكي بيت ذكي smart home home automation automation اتمتة تويا tuya smartlife smart life zigbee z wave matter thread alexa google assistant siri homekit سيناريو سيناريوهات مشاهد اضاءة إضاءة مفتاح مفاتيح ستارة ستائر تحكم ذكي تحكم من الموبايل ريموت تكييف تحكم اضاءة انارة لمبات سوكيت فيشة مقبس dimmer relay"},
- {id:"cctv-install",title:"كاميرات المراقبة والتسجيل والتركيب",option:"كاميرات مراقبة",terms:"كاميرا كاميرات كامره مراقبة مراقبه cctv ip camera cameras surveillance security camera hikvision dahua uniview imou ezviz hilook tapo mercusys analog ahd tvi cvi ptz colorvu acuSense darkfighter ir infrared night vision ميكروفون mic صوت تركيب اركب تثبيت توريد تأسيس تمديد مراقبة عن بعد nvr dvr xvr جهاز تسجيل عدسة ميجا بكسل"},
+ {id:"cctv-install",title:"كاميرات المراقبة والتسجيل والتركيب",option:"كاميرات مراقبة",terms:"كاميرا كاميرات كامره مراقبة مراقبه cctv ip camera cameras surveillance security camera hikvision dahua uniview imou ezviz hilook tapo mercusys analog ahd tvi cvi ptz pan tilt zoom speed dome dome bullet turret colorvu acuSense darkfighter smart hybrid light ir infrared night vision ميكروفون mic microphone صوت two way audio عدسة lens varifocal fixed focus ميجا بكسل megapixel 2mp 3mp 4mp 5mp 6mp 8mp 2k 3k 4k poe power over ethernet coaxial bnc تركيب اركب تثبيت توريد تأسيس تمديد مراقبة عن بعد nvr dvr xvr جهاز تسجيل"},
  {id:"smart-locks",title:"الأقفال الذكية والكوالين الرقمية",option:"أقفال ذكية وتحكم دخول",terms:"قفل اقفال كالون كالونات قفل باب كالون باب باب ذكي smart lock digital lock electronic lock بصمة بصمات بصمه fingerprint وجه تعرف وجه face facial recognition palm كف اليد كلمة مرور باسورد pin رمز بطاقة كارت كروت rfid nfc مفتاح ميكانيكي سلندر اسطوانة عين سحرية peephole video door viewer tuya ttlock فتح عن بعد قفل فندقي تركيب توريد"},
  {id:"intercom",title:"الإنتركم والجرس المرئي",option:"إنتركم",terms:"انتركم انتركوم انترفون intercom interphone video intercom audio intercom door phone video door phone doorbell door bell جرس باب جرس فيديو شاشة داخلية indoor monitor indoor station outdoor station وحدة خارجية وحدة داخلية مرئي فيديو صوتي تركيب تأسيس توريد"},
- {id:"network",title:"الشبكات والواي فاي والكابلات",option:"شبكات وواي فاي",terms:"شبكة شبكات network networking wifi wi fi wireless واي فاي وايرلس انترنت internet lan wan router راوتر routers access point نقطة وصول اكسس بوينت سويتش switch switches poe power over ethernet mesh extender repeater تقوية تغطية توزيع اشارة كابلات كابل cat6 cat 6 cat5e cat 5 utp ftp stp rj45 fiber optic فايبر الياف ضوئية patch panel rack راك mikrotik ubiquiti unifi cisco tp link tenda linksys aruba تركيب تأسيس تمديد"},
+ {id:"network",title:"الشبكات والواي فاي والكابلات",option:"شبكات وواي فاي",terms:"شبكة شبكات network networking wifi wi fi wireless واي فاي وايرلس انترنت internet lan wan router راوتر routers access point نقطة وصول اكسس بوينت سويتش switch switches poe power over ethernet mesh extender repeater bridge تقوية تغطية توزيع اشارة كابلات كابل cat6 cat 6 cat5e cat 5 utp ftp stp rj45 fiber optic فايبر الياف ضوئية patch panel rack راك mikrotik ubiquiti unifi cisco tp link tenda linksys aruba تركيب اركب تثبيت توريد تأسيس تمديد"},
  {id:"access-control",title:"التحكم في الدخول والبصمة والكروت",option:"التحكم في الدخول والبصمة والكروت",terms:"تحكم دخول access control access management دخول خروج بوابة قارئ reader fingerprint بصمة face recognition تعرف وجه facial biometric biometrics rfid nfc card كارت كارتة كروت بطاقة keypad pin password قفل مغناطيسي magnetic lock maglock electric strike turnstile tripod barrier gate صلاحيات دخول موظفين زوار تركيب توريد"},
  {id:"alarms",title:"أنظمة الإنذار ضد السرقة والحريق",option:"أنظمة الإنذار ضد السرقة والحريق",terms:"إنذار انذار انذارات alarm alarms anti theft anti burglary intrusion سرقة اقتحام ضد السرقة حريق fire smoke دخان غاز gas تسريب leak water leak motion pir حركة حساس sensor siren صفارة panic emergency طوارئ كاشف كواشف كاشف دخان كاشف حرارة كاشف غاز كسر زجاج tamper تركيب توريد"},
  {id:"pbx",title:"السنترالات والاتصالات الهاتفية",option:"السنترالات والاتصالات",terms:"pbx ip pbx pabx سنترال سنترالات بدالة هاتف تليفون تلفون اتصالات communications voip sip extension extensions تحويلة تحويلات داخلي داخليات كابينة تليفون هاتف ارضي تركيب برمجة"},
  {id:"sound",title:"أنظمة الصوت والنداء العام",option:"أنظمة الصوت والنداء العام",terms:"صوت sound audio pa public address سماعات سماعة speakers speaker مكبر صوت amplifier امبليفاير ميكروفون ميك مايك microphone mixer ميكسر مزج صوتي نداء عام اذاعة داخلية مسجد مساجد مستشفى مستشفيات قاعة اجتماعات conference قاعات مكبرات صوت توزيع صوتي تركيب توريد"},
- {id:"attendance",title:"الحضور والانصراف وأجهزة البصمة",option:"الحضور والانصراف والبصمة",terms:"حضور انصراف attendance time attendance timeclock time clock بصمة بصمات fingerprint face recognition تعرف وجه موظفين موظف دوام ساعات عمل جهاز حضور جهاز بصمة حضور انصراف تسجيل دوام ماكينة حضور جهاز انصراف تركيب توريد"},
+ {id:"attendance",title:"الحضور والانصراف وأجهزة البصمة",option:"الحضور والانصراف والبصمة",terms:"حضور انصراف attendance time attendance timeclock time clock بصمة بصمات بصمه fingerprint face recognition تعرف وجه موظفين موظف دوام ساعات عمل جهاز حضور جهاز بصمة تسجيل دوام ماكينة حضور جهاز انصراف تركيب توريد"},
  {id:"solar",title:"أنظمة الطاقة الشمسية",option:"الطاقة الشمسية",terms:"طاقة شمسية طاقة شمسيه solar solar energy panel panels الواح شمسية لوح شمسي خلايا كهروضوئية photovoltaic inverter انفرتر بطاريات battery بطارية تخزين طاقة توليد كهرباء مضخات شمسية"},
  {id:"ev",title:"شواحن السيارات الكهربائية",option:"شواحن السيارات الكهربائية",terms:"ev ev charger electric vehicle charging شاحن سيارة كهربائية شواحن سيارات كهربائية شحن سيارة شحن كهربائي wallbox محطة شحن شاحن منزلي شحن السيارات تركيب توريد"},
  {id:"gates",title:"بوابات الجراج والتحكم في المواقف",option:"بوابات الجراج والمواقف",terms:"بوابة بوابات جراج parking gate garage gate barrier boom barrier حاجز سيارات حاجز مواقف parking access بوابة كهربائية بوابات اتوماتيك ريموت جراج ذراع بوابة barrier gate تركيب توريد"},
