@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#29245f"><title>إدارة الكتالوج | الفتح للأنظمة الذكية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <style>
 .admin-wrap{max-width:1100px;margin:48px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}.admin-card{background:#fff;border:1px solid #e5e8f1;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 36px #20245f0b}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.admin-card label{display:grid;gap:6px;font-weight:700}.admin-card input,.admin-card select,.admin-card textarea{width:100%;border:1px solid #d8dce8;border-radius:10px;padding:11px;font:inherit;background:#fff}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.admin-table{width:100%;border-collapse:collapse;margin-top:12px}.admin-table th,.admin-table td{text-align:right;padding:11px;border-bottom:1px solid #edf0f5}.admin-table-wrap{overflow:auto}.muted{color:#70758a}.notice{padding:12px 15px;border-radius:12px;background:#effaff;color:#174c67;margin:12px 0}.danger{background:#fff1f1;color:#8a2525}.hidden{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo-mark.svg" alt=""></span><span><b>شركة الفتح</b><small>إدارة الكتالوجات</small></span></a><a class="header-cta" href="index.html">العودة للموقع ↗</a></header>
+<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="assets/al-fateh-official-logo.webp?v=1" alt="اللوجو الرسمي لشركة الفتح للأنظمة الذكية"></a><a class="header-cta" href="index.html">العودة للموقع ↗</a></header>
 <main class="admin-wrap">
 <div class="admin-head"><div><span class="kicker">PRIVATE CONTROL PANEL</span><h1>إدارة الموردين والمنتجات</h1><p class="muted">أسعار الشراء خاصة بالمستخدمين المصرح لهم فقط.</p></div><button class="btn btn-ghost hidden" id="logoutBtn">تسجيل الخروج</button></div>
 <section class="admin-card" id="setupCard"><h2>إعداد الاتصال بقاعدة البيانات</h2><p class="muted">أدخل Project URL و anon key من إعدادات مشروع Supabase. لا تضع service_role key هنا.</p><div class="admin-grid"><label>Supabase Project URL<input id="projectUrl" placeholder="https://xxxx.supabase.co"></label><label>Publishable / anon key<input id="anonKey" type="password" placeholder="مفتاح anon أو publishable"></label></div><div class="admin-actions"><button class="btn btn-primary" id="saveConfig">حفظ الاتصال</button></div><div id="setupMsg" class="notice">يلزم إنشاء مشروع Supabase وتطبيق ملف SQL قبل تسجيل الدخول.</div></section>

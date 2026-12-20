@@ -184,3 +184,32 @@ footer{border-top:1px solid #e4edf8}
 .cart-transfer button,.payment-transfer button{justify-self:center;border:1px solid #a8cbe5;background:#fff;color:#087cb9;border-radius:8px;padding:7px 14px;font:700 11px Cairo;cursor:pointer}
 .cart-transfer a,.payment-transfer a{color:#087fc2;font-weight:800;text-decoration:none;font-size:12px}
 .payment-transfer small{font-size:10px;color:#637895;line-height:1.8}
+
+
+/* Official Al-Fateh logo — use the supplied original artwork */
+.brand-logo{display:block;height:auto;object-fit:contain;background:#fff}
+.site-header{height:126px;padding-block:7px}
+.site-header .brand{width:156px;min-width:156px;flex:0 0 156px;justify-content:center;gap:0}
+.site-header .brand-logo{width:150px;max-height:112px}
+.site-header nav{flex:1;justify-content:center}
+.about-mark img{display:block;width:min(100%,340px);height:auto;border-radius:0;filter:drop-shadow(0 12px 18px #082b7010)}
+.footer-brand{width:132px;min-width:132px;flex:0 0 132px;justify-content:center}
+.footer-brand .brand-logo{width:126px;max-height:95px}
+@media(max-width:1000px) and (min-width:761px){
+  .site-header{height:112px;padding-inline:3%}
+  .site-header .brand{width:124px;min-width:124px;flex-basis:124px}
+  .site-header .brand-logo{width:120px;max-height:90px}
+  .site-header nav{gap:10px}
+}
+@media(max-width:760px){
+  .site-header{height:90px;padding-inline:4%}
+  .site-header .brand{width:104px;min-width:104px;flex-basis:104px}
+  .site-header .brand-logo{width:102px;max-height:77px}
+  .site-header nav{top:90px}
+  .footer-brand{width:118px;min-width:118px;flex-basis:118px}
+  .footer-brand .brand-logo{width:112px;max-height:84px}
+}
+@media(max-width:420px){
+  .site-header .brand{width:92px;min-width:92px;flex-basis:92px}
+  .site-header .brand-logo{width:90px;max-height:68px}
+}
