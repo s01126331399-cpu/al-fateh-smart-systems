@@ -80,3 +80,8 @@
   .pd-photo-meta{grid-template-columns:1fr}
   .pd-detail-content{padding-inline:14px}
 }
+
+/* Entire product card opens its matching detail sheet */
+.product-card-clickable{cursor:pointer}
+.product-card-clickable .product-info{cursor:pointer}
+.product-card-clickable:focus-visible{outline:3px solid #0b8fc3;outline-offset:4px}
