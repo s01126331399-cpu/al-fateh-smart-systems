@@ -457,9 +457,9 @@ footer>span{margin-inline-start:auto;font-size:10px}
 }
 
 
-/* Extra-large product photos: zoom the image itself to reduce catalogue whitespace */
+/* Maximum practical catalogue photo zoom while keeping full product visible */
 .product-image-area{display:flex!important;align-items:center!important;justify-content:center!important;height:180px!important;padding:0!important;overflow:hidden!important}
 .product-image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden!important}
-.product-image img{display:block!important;width:116%!important;height:116%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
-@media(max-width:760px){.product-image-area{height:160px!important;padding:0!important}.product-image img{width:116%!important;height:116%!important}}
+.product-image img{display:block!important;width:132%!important;height:132%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+@media(max-width:760px){.product-image-area{height:160px!important;padding:0!important}.product-image img{width:132%!important;height:132%!important}}
 @media(max-width:420px){.product-image-area{height:160px!important}}
