@@ -131,9 +131,16 @@ const BRAND_SEARCH_ALIASES={
  "TP-Link":"تي بي لينك tp link"
 };
 const PRODUCT_SEARCH_DATA=PRODUCTS.map(p=>{
+ const details=window.PRODUCT_DETAILS?.[p.id]||{};
+ const expandedDetails=[
+  details.overview,details.application,details.note,
+  ...(details.features||[]),...(details.compatibility||[]),
+  ...(details.technical||[]).flat()
+ ].filter(Boolean).join(" ");
  const fields=[
   normalizeSearchText(p.name),normalizeSearchText(p.model),normalizeSearchText(p.brand),
   normalizeSearchText(p.label),normalizeSearchText(p.desc),normalizeSearchText((p.specs||[]).join(" ")),
+  normalizeSearchText(expandedDetails),
   normalizeSearchText(BRAND_SEARCH_ALIASES[p.brand]||""),
   normalizeSearchText(CATEGORY_SEARCH_TERMS[p.cat]||"")
  ].filter(Boolean);
@@ -318,6 +325,43 @@ function chooseSmartSuggestion(id){
  input.value=p.name;renderProducts();panel.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
  const detail=grid.querySelector('[data-detail="'+p.id+'"]');if(detail)detail.click();
 }
+function escapeProductHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function renderProductDetail(p){
+ const d=window.PRODUCT_DETAILS?.[p.id]||{};
+ const e=escapeProductHtml;
+ const features=[...new Set([...(p.specs||[]),...(d.features||[])])];
+ const technical=d.technical||[];
+ const compatibility=d.compatibility||[];
+ const featureHtml=features.length
+  ?'<div class="pd-feature-grid">'+features.map(item=>'<div class="pd-feature">'+e(item)+'</div>').join("")+'</div>'
+  :'<div class="pd-empty">لم تُسجل مميزات تفصيلية لهذا الموديل في الكتالوج المتاح.</div>';
+ const technicalHtml=technical.length
+  ?'<div class="pd-spec-grid">'+technical.map(row=>'<div class="pd-spec"><small>'+e(row[0])+'</small><strong>'+e(row[1])+'</strong></div>').join("")+'</div>'
+  :'<div class="pd-empty">المواصفات الفنية التفصيلية غير متاحة في المصدر الحالي.</div>';
+ const compatibilityHtml=compatibility.length
+  ?'<div class="pd-tags">'+compatibility.map(item=>'<span class="pd-tag">'+e(item)+'</span>').join("")+'</div>'
+  :'<div class="pd-empty">قائمة التوافق التفصيلية تحتاج إلى تأكيد حسب نسخة المنتج.</div>';
+ const note=d.note?'<aside class="pd-note"><b>ملاحظات مهمة قبل الشراء:</b> '+e(d.note)+'</aside>':'';
+ const source=d.source?'<div class="pd-source">مرجع البيانات: '+e(d.source)+'</div>':'';
+ return '<div class="pd-detail-layout">'+
+  '<aside class="pd-visual-column">'+
+   '<button type="button" class="detail-visual detail-image-zoom" data-zoom-photo="'+e(p.id)+'" aria-label="تكبير صورة '+e(p.name)+'">'+productPhoto(p,"detail-photo")+'<span class="zoom-hint">اضغط على الصورة للتكبير ⤢</span></button>'+
+   '<div class="pd-photo-meta"><span><b>الماركة</b> '+e(p.brand)+'</span><span><b>الموديل</b> '+e(p.model)+'</span><span><b>القسم</b> '+e(p.label)+'</span></div>'+
+  '</aside>'+
+  '<div class="pd-detail-content">'+
+   '<header class="pd-detail-heading"><div class="pd-detail-eyebrow"><span>'+e(p.brand)+'</span><span>موديل '+e(p.model)+'</span><span>'+e(p.label)+'</span></div><h2 id="productDialogTitle">'+e(p.name)+'</h2><p>'+e(d.overview||p.desc)+'</p></header>'+
+   (d.application?'<section class="pd-section"><h3>الاستخدام المناسب</h3><p>'+e(d.application)+'</p></section>':'')+
+   '<section class="pd-section"><h3>المميزات والوظائف</h3>'+featureHtml+'</section>'+
+   '<section class="pd-section"><h3>المواصفات الفنية</h3>'+technicalHtml+'</section>'+
+   '<section class="pd-section"><h3>التوافق والربط</h3>'+compatibilityHtml+'</section>'+
+   note+source+
+   '<div class="pd-price-row"><div><small class="pd-price-label">السعر المعروض</small><strong class="detail-price">'+(p.price?money(p.price):"اطلب السعر والتوافر")+'</strong></div><span class="pd-tag">توريد وتركيب حسب الطلب</span></div>'+
+   '<div class="pd-actions"><button class="btn btn-whatsapp full" id="detailWhatsApp" data-id="'+e(p.id)+'">استفسر عن الموديل عبر واتساب</button><button class="btn btn-primary full" id="detailAdd" data-id="'+e(p.id)+'">أضف للسلة</button></div>'+
+  '</div>'+
+ '</div>';
+}
 function renderProducts(){
  const query=document.getElementById("productSearch").value.trim(),hasQuery=Boolean(normalizeSearchText(query));
  let ranked=PRODUCTS.map((p,index)=>({p,score:hasQuery?searchProductScore(index,query):0}))
@@ -366,7 +410,7 @@ document.getElementById("clearProductSearch").addEventListener("click",()=>{
 document.getElementById("productSort").addEventListener("change",renderProducts);
 grid.addEventListener("click",e=>{
  const f=e.target.closest("[data-fav]");if(f){const id=Number(f.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("alfateh_favs",JSON.stringify(favorites));renderProducts();return}
- const d=e.target.closest("[data-detail]");if(d){const p=PRODUCTS.find(x=>x.id===Number(d.dataset.detail));document.getElementById("productDetailContent").innerHTML=`<button type="button" class="detail-visual detail-image-zoom" data-zoom-photo="${p.id}" aria-label="تكبير صورة ${p.name}">${productPhoto(p,"detail-photo")}<span class="zoom-hint">اضغط على الصورة للتكبير ⤢</span></button><div class="detail-copy"><small>${p.brand} · ${p.model}</small><h2 id="productDialogTitle">${p.name}</h2><p>${p.desc}</p><h4>المواصفات</h4><ul>${p.specs.map(s=>"<li>"+s+"</li>").join("")}</ul><strong class="detail-price">${p.price?money(p.price):"اطلب السعر"}</strong><button class="btn btn-whatsapp full" id="detailWhatsApp" data-id="${p.id}">استفسر عن الموديل عبر واتساب</button><button class="btn btn-primary full" id="detailAdd" data-id="${p.id}">أضف للسلة</button></div>`;productModalOpener=document.activeElement;document.getElementById("productModal").classList.add("open");document.getElementById("productModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");document.getElementById("closeProduct").focus();return}
+ const d=e.target.closest("[data-detail]");if(d){const p=PRODUCTS.find(x=>x.id===Number(d.dataset.detail));if(!p)return;document.getElementById("productDetailContent").innerHTML=renderProductDetail(p);productModalOpener=document.activeElement;document.getElementById("productModal").classList.add("open");document.getElementById("productModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");document.getElementById("closeProduct").focus();return}
  const b=e.target.closest("[data-add]");if(b){const p=PRODUCTS.find(x=>x.id===Number(b.dataset.add));const found=cart.find(x=>x.id===p.id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();b.textContent="تمت الإضافة ✓";setTimeout(()=>b.textContent="أضف للسلة +",1000)}
 });
 document.getElementById("productDetailContent").addEventListener("click",e=>{
@@ -384,7 +428,10 @@ document.getElementById("productDetailContent").addEventListener("click",e=>{
  if(wa){
   const p=PRODUCTS.find(x=>x.id===Number(wa.dataset.id));
   if(!p)return;
-  const msg="استفسار عن منتج من موقع شركة الفتح\\nالمنتج: "+p.name+"\\nالموديل: "+p.model+"\\nالماركة: "+p.brand+"\\nالسعر المعروض: "+(p.price?money(p.price):"يرجى إرسال السعر") +"\\nيرجى تأكيد التوفر والتفاصيل.";
+  const info=window.PRODUCT_DETAILS?.[p.id]||{};
+  const features=(info.features||p.specs||[]).slice(0,7).join("، ");
+  const technical=(info.technical||[]).slice(0,6).map(row=>row[0]+": "+row[1]).join(" | ");
+  const msg=["استفسار عن منتج من موقع شركة الفتح","المنتج: "+p.name,"الموديل: "+p.model,"الماركة: "+p.brand,"السعر المعروض: "+(p.price?money(p.price):"يرجى إرسال السعر"),features?"المميزات: "+features:"",technical?"المواصفات: "+technical:"","يرجى تأكيد التوفر والسعر النهائي والتفاصيل."].filter(Boolean).join("\n");
   window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
   return;
  }
