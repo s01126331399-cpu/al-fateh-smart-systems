@@ -331,34 +331,54 @@ function escapeProductHtml(value){
 function renderProductDetail(p){
  const d=window.PRODUCT_DETAILS?.[p.id]||{};
  const e=escapeProductHtml;
- const features=[...new Set([...(p.specs||[]),...(d.features||[])])];
- const technical=d.technical||[];
- const compatibility=d.compatibility||[];
+ // Prefer the detailed catalogue feature list; fall back to the short card specs.
+ // This avoids showing the same feature twice with slightly different wording.
+ const rawFeatures=Array.isArray(d.features)&&d.features.length?d.features:(p.specs||[]);
+ const seenFeatures=new Set();
+ const features=rawFeatures.filter(item=>{
+  const key=String(item??"").normalize("NFKC").toLocaleLowerCase("ar").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
+  if(!key||seenFeatures.has(key))return false;
+  seenFeatures.add(key);return true;
+ });
+ const technical=Array.isArray(d.technical)?d.technical.filter(row=>Array.isArray(row)&&row.length>=2&&row[0]!=null&&row[1]!=null):[];
+ const compatibility=Array.isArray(d.compatibility)?d.compatibility.filter(Boolean):[];
  const featureHtml=features.length
-  ?'<div class="pd-feature-grid">'+features.map(item=>'<div class="pd-feature">'+e(item)+'</div>').join("")+'</div>'
-  :'<div class="pd-empty">لم تُسجل مميزات تفصيلية لهذا الموديل في الكتالوج المتاح.</div>';
+  ?'<section class="pd-section pd-features-section"><div class="pd-section-heading"><h3>المميزات الرئيسية</h3><span>'+features.length+' مميزات</span></div><div class="pd-feature-grid">'+features.map(item=>'<div class="pd-feature">'+e(item)+'</div>').join("")+'</div></section>'
+  :'';
  const technicalHtml=technical.length
-  ?'<div class="pd-spec-grid">'+technical.map(row=>'<div class="pd-spec"><small>'+e(row[0])+'</small><strong>'+e(row[1])+'</strong></div>').join("")+'</div>'
-  :'<div class="pd-empty">المواصفات الفنية التفصيلية غير متاحة في المصدر الحالي.</div>';
+  ?'<section class="pd-section pd-technical-section"><div class="pd-section-heading"><h3>المواصفات الفنية</h3><span>'+technical.length+' بيانات</span></div><div class="pd-spec-grid">'+technical.map(row=>'<div class="pd-spec"><small>'+e(row[0])+'</small><strong>'+e(row[1])+'</strong></div>').join("")+'</div></section>'
+  :'';
+ const application=d.application
+  ?'<section class="pd-section pd-application-section"><div class="pd-section-heading"><h3>الاستخدام المناسب</h3></div><p class="pd-section-copy">'+e(d.application)+'</p></section>'
+  :'';
  const compatibilityHtml=compatibility.length
-  ?'<div class="pd-tags">'+compatibility.map(item=>'<span class="pd-tag">'+e(item)+'</span>').join("")+'</div>'
-  :'<div class="pd-empty">قائمة التوافق التفصيلية تحتاج إلى تأكيد حسب نسخة المنتج.</div>';
- const note=d.note?'<aside class="pd-note"><b>ملاحظات مهمة قبل الشراء:</b> '+e(d.note)+'</aside>':'';
- const source=d.source?'<div class="pd-source">مرجع البيانات: '+e(d.source)+'</div>':'';
+  ?'<section class="pd-section pd-compatibility-section"><div class="pd-section-heading"><h3>التوافق والربط</h3></div><div class="pd-tags">'+compatibility.map(item=>'<span class="pd-tag">'+e(item)+'</span>').join("")+'</div></section>'
+  :'';
+ const note=d.note
+  ?'<aside class="pd-note"><span class="pd-note-icon">!</span><div><b>ملاحظات مهمة قبل الشراء</b><p>'+e(d.note)+'</p></div></aside>'
+  :'';
+ const source=d.source
+  ?'<div class="pd-source"><span>مرجع المواصفات</span><strong>'+e(d.source)+'</strong></div>'
+  :'';
+ const price=p.price!=null&&Number.isFinite(Number(p.price))?money(p.price):"اطلب السعر والتوافر";
  return '<div class="pd-detail-layout">'+
   '<aside class="pd-visual-column">'+
-   '<button type="button" class="detail-visual detail-image-zoom" data-zoom-photo="'+e(p.id)+'" aria-label="تكبير صورة '+e(p.name)+'">'+productPhoto(p,"detail-photo")+'<span class="zoom-hint">اضغط على الصورة للتكبير ⤢</span></button>'+
-   '<div class="pd-photo-meta"><span><b>الماركة</b> '+e(p.brand)+'</span><span><b>الموديل</b> '+e(p.model)+'</span><span><b>القسم</b> '+e(p.label)+'</span></div>'+
+   '<div class="pd-visual-top"><span class="pd-visual-label">صورة المنتج</span><button type="button" class="detail-visual detail-image-zoom" data-zoom-photo="'+e(p.id)+'" aria-label="تكبير صورة '+e(p.name)+'">'+productPhoto(p,"detail-photo")+'<span class="zoom-hint">اضغط على الصورة للتكبير ⤢</span></button></div>'+
+   '<div class="pd-photo-meta">'+
+    '<div><small>الماركة</small><strong>'+e(p.brand)+'</strong></div>'+
+    '<div><small>الموديل</small><strong dir="auto">'+e(p.model)+'</strong></div>'+
+    '<div><small>القسم</small><strong>'+e(p.label)+'</strong></div>'+
+   '</div>'+
   '</aside>'+
   '<div class="pd-detail-content">'+
    '<header class="pd-detail-heading"><div class="pd-detail-eyebrow"><span>'+e(p.brand)+'</span><span>موديل '+e(p.model)+'</span><span>'+e(p.label)+'</span></div><h2 id="productDialogTitle">'+e(p.name)+'</h2><p>'+e(d.overview||p.desc)+'</p></header>'+
-   (d.application?'<section class="pd-section"><h3>الاستخدام المناسب</h3><p>'+e(d.application)+'</p></section>':'')+
-   '<section class="pd-section"><h3>المميزات والوظائف</h3>'+featureHtml+'</section>'+
-   '<section class="pd-section"><h3>المواصفات الفنية</h3>'+technicalHtml+'</section>'+
-   '<section class="pd-section"><h3>التوافق والربط</h3>'+compatibilityHtml+'</section>'+
-   note+source+
-   '<div class="pd-price-row"><div><small class="pd-price-label">السعر المعروض</small><strong class="detail-price">'+(p.price?money(p.price):"اطلب السعر والتوافر")+'</strong></div><span class="pd-tag">توريد وتركيب حسب الطلب</span></div>'+
-   '<div class="pd-actions"><button class="btn btn-whatsapp full" id="detailWhatsApp" data-id="'+e(p.id)+'">استفسر عن الموديل عبر واتساب</button><button class="btn btn-primary full" id="detailAdd" data-id="'+e(p.id)+'">أضف للسلة</button></div>'+
+   application+
+   featureHtml+
+   technicalHtml+
+   compatibilityHtml+
+   note+
+   source+
+   '<footer class="pd-buy-panel"><div class="pd-price-block"><small class="pd-price-label">السعر المعروض</small><strong class="detail-price">'+price+'</strong><span>السعر والتوافر النهائيان يتم تأكيدهما قبل الطلب</span></div><div class="pd-actions"><button class="btn btn-whatsapp full" id="detailWhatsApp" data-id="'+e(p.id)+'">استفسر عبر واتساب</button><button class="btn btn-primary full" id="detailAdd" data-id="'+e(p.id)+'">أضف للسلة</button></div></footer>'+
   '</div>'+
  '</div>';
 }
