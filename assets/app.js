@@ -373,7 +373,7 @@ function renderProducts(){
  else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const items=ranked.map(x=>x.p);
  document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":PRODUCTS.length+" منتج";
- grid.innerHTML=items.map(p=>`<article class="product-card amazon-card"><div class="product-image-area"><span class="product-tag">${p.label}</span><button class="favorite-btn ${favorites.includes(p.id)?"is-fav":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${favorites.includes(p.id)?"♥":"♡"}</button><button type="button" class="product-image product-image-trigger product-${p.cat}" data-detail="${p.id}" aria-label="عرض صورة وتفاصيل ${p.name}">${productPhoto(p)}</button></div><div class="product-info"><small class="product-brand">${p.brand} · موديل ${p.model}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-source-note"><span aria-hidden="true">✓</span><small>صورة الموديل من كتالوج المورد</small></div><div class="product-price">${p.price?money(p.price):'<b class="quote-price">اطلب السعر</b>'}</div><div class="product-actions"><button class="detail-btn" data-detail="${p.id}">التفاصيل</button><button class="add-btn" data-add="${p.id}">أضف للسلة +</button></div></div></article>`).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
+ grid.innerHTML=items.map(p=>`<article class="product-card amazon-card product-card-clickable" data-product-card="${p.id}" tabindex="0" aria-label="اضغط لعرض تفاصيل ${p.name}"><div class="product-image-area"><span class="product-tag">${p.label}</span><button class="favorite-btn ${favorites.includes(p.id)?"is-fav":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${favorites.includes(p.id)?"♥":"♡"}</button><button type="button" class="product-image product-image-trigger product-${p.cat}" data-detail="${p.id}" aria-label="عرض صورة وتفاصيل ${p.name}">${productPhoto(p)}</button></div><div class="product-info"><small class="product-brand">${p.brand} · موديل ${p.model}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="product-source-note"><span aria-hidden="true">✓</span><small>صورة الموديل من كتالوج المورد</small></div><div class="product-price">${p.price?money(p.price):'<b class="quote-price">اطلب السعر</b>'}</div><div class="product-actions"><button class="detail-btn" data-detail="${p.id}">التفاصيل</button><button class="add-btn" data-add="${p.id}">أضف للسلة +</button></div></div></article>`).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
@@ -408,10 +408,51 @@ document.getElementById("clearProductSearch").addEventListener("click",()=>{
  searchInput.value="";searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant");searchInput.focus();renderProducts();renderSearchSuggestions();
 });
 document.getElementById("productSort").addEventListener("change",renderProducts);
+function openProductDetails(p,opener){
+ if(!p)return;
+ document.getElementById("productDetailContent").innerHTML=renderProductDetail(p);
+ productModalOpener=opener||document.activeElement;
+ const modal=document.getElementById("productModal");
+ modal.classList.add("open");
+ modal.setAttribute("aria-hidden","false");
+ document.body.classList.add("modal-open");
+ document.getElementById("closeProduct").focus();
+}
 grid.addEventListener("click",e=>{
- const f=e.target.closest("[data-fav]");if(f){const id=Number(f.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("alfateh_favs",JSON.stringify(favorites));renderProducts();return}
- const d=e.target.closest("[data-detail]");if(d){const p=PRODUCTS.find(x=>x.id===Number(d.dataset.detail));if(!p)return;document.getElementById("productDetailContent").innerHTML=renderProductDetail(p);productModalOpener=document.activeElement;document.getElementById("productModal").classList.add("open");document.getElementById("productModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");document.getElementById("closeProduct").focus();return}
- const b=e.target.closest("[data-add]");if(b){const p=PRODUCTS.find(x=>x.id===Number(b.dataset.add));const found=cart.find(x=>x.id===p.id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();b.textContent="تمت الإضافة ✓";setTimeout(()=>b.textContent="أضف للسلة +",1000)}
+ const f=e.target.closest("[data-fav]");
+ if(f){
+  const id=Number(f.dataset.fav);
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  localStorage.setItem("alfateh_favs",JSON.stringify(favorites));
+  renderProducts();
+  return;
+ }
+ const b=e.target.closest("[data-add]");
+ if(b){
+  const p=PRODUCTS.find(x=>x.id===Number(b.dataset.add));
+  if(!p)return;
+  const found=cart.find(x=>x.id===p.id);
+  if(found)found.qty++;else cart.push({...p,qty:1});
+  updateCart();
+  b.textContent="تمت الإضافة ✓";
+  setTimeout(()=>b.textContent="أضف للسلة +",1000);
+  return;
+ }
+ const trigger=e.target.closest("[data-detail]");
+ const card=trigger?null:e.target.closest("[data-product-card]");
+ if(trigger||(card&&!e.target.closest("button,a,input,select,textarea"))){
+  const id=Number(trigger?trigger.dataset.detail:card.dataset.productCard);
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(p)openProductDetails(p,trigger||card);
+ }
+});
+grid.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"&&e.key!==" ")return;
+ const card=e.target.closest("[data-product-card]");
+ if(!card||e.target!==card)return;
+ e.preventDefault();
+ const p=PRODUCTS.find(x=>x.id===Number(card.dataset.productCard));
+ if(p)openProductDetails(p,card);
 });
 document.getElementById("productDetailContent").addEventListener("click",e=>{
  const zoom=e.target.closest("[data-zoom-photo]");
