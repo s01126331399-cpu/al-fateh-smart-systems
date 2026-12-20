@@ -65,26 +65,28 @@ const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"smart-products-catalog-sprite.w
 const PRODUCT_CATALOG_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_CATALOG_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 const PRODUCT_PHOTO_FILES={28:"hik-ds2cd1321g0-i.webp",29:"hik-ds2cd1021g0-i.webp",30:"hik-ds2cd1063g2-liu.webp"};
 const EXACT_CATALOG_PHOTO_IDS=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,39,40,41,42,43,44,45,46,47,48,49,50]);
+const LIMITED_CAMERA_PHOTO_IDS=new Set([23,24,25,26,27,28,29,30,31,32]);
 function productPhoto(p,cls="product-photo"){
+ const limitedCameraPhoto=LIMITED_CAMERA_PHOTO_IDS.has(Number(p.id))?" product-photo-limited-resolution":"";
  if(EXACT_CATALOG_PHOTO_IDS.has(Number(p.id))){
   const fileId=String(p.id).padStart(2,"0");
-  return `<img class="${cls} product-photo product-photo-individual" src="./products/catalog-images/product-${fileId}.webp" alt="صورة المنتج ${p.name}، موديل ${p.model}" loading="lazy" decoding="async">`;
+  return `<img class="${cls} product-photo product-photo-individual${limitedCameraPhoto}" src="./products/catalog-images/product-${fileId}.webp" alt="صورة المنتج ${p.name}، موديل ${p.model}" loading="lazy" decoding="async">`;
  }
  const catalogMatch=PRODUCT_CATALOG_PHOTO_MAP[p.id];
  if(catalogMatch){
   const [group,index]=catalogMatch,sprite=PRODUCT_CATALOG_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
   const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
   const style=`--photo-image:url(./products/${sprite.file});--photo-size:${sprite.cols*100}% ${sprite.rows*100}%;--photo-x:${x}%;--photo-y:${y}%`;
-  return `<div class="${cls} product-photo product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
+  return `<div class="${cls} product-photo product-photo-sprite${limitedCameraPhoto}" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
  }
  const individual=PRODUCT_PHOTO_FILES[p.id];
- if(individual) return `<img class="${cls} product-photo product-photo-individual" src="./products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
+ if(individual) return `<img class="${cls} product-photo product-photo-individual${limitedCameraPhoto}" src="./products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
  const match=PRODUCT_PHOTO_MAP[p.id];
  if(!match) return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لم تتوفر صورة مطابقة للموديل في الكتالوج المرفوع</small></div>`;
  const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
  const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
  const style=`--photo-image:url('./products/${sprite.file}');--photo-size:${sprite.cols*100}% ${sprite.rows*100}%;--photo-x:${x}%;--photo-y:${y}%`;
- return `<div class="${cls} product-photo product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
+ return `<div class="${cls} product-photo product-photo-sprite${limitedCameraPhoto}" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
 
 }
 const grid=document.getElementById("productsGrid"),featuredGrid=document.getElementById("featuredDealsGrid");
@@ -92,7 +94,7 @@ const allProductGrids=[grid,featuredGrid].filter(Boolean);
 function productCardHTML(p,featured=false){
  const currentPrice=salePrice(p);
  const priceHtml=currentPrice!==null?'<div class="product-price-line"><strong class="sale-price">'+money(currentPrice)+'</strong><del>'+money(p.price)+'</del></div>':'<div class="product-price-line"><b class="quote-price">اطلب السعر والتوافر</b></div>';
- return '<article class="product-card amazon-card product-card-clickable '+(featured?'market-featured-card':'')+'" data-product-card="'+p.id+'" tabindex="0" aria-label="اضغط لعرض تفاصيل '+p.name+'">'+
+ return '<article class="product-card amazon-card product-card-clickable '+(featured?'market-featured-card':'')+(p.cat==="cctv"?" camera-product-card":"")+'" data-product-card="'+p.id+'" tabindex="0" aria-label="اضغط لعرض تفاصيل '+p.name+'">'+
  '<div class="product-image-area"><span class="product-tag">'+p.label+'</span>'+(currentPrice!==null?'<span class="discount-badge-card">خصم 10%</span>':'')+
  '<button class="favorite-btn '+(favorites.includes(p.id)?'is-fav':'')+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(favorites.includes(p.id)?'♥':'♡')+'</button>'+
  '<button type="button" class="product-image product-image-trigger product-'+p.cat+'" data-detail="'+p.id+'" aria-label="عرض صورة وتفاصيل '+p.name+'">'+productPhoto(p)+'</button></div>'+
