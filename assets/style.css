@@ -332,3 +332,82 @@ footer{border-top:1px solid #e4edf8}
   flex-basis:50px;width:50px;height:50px;min-width:50px;max-width:50px;max-height:50px;
  }
 }
+
+
+/* Product image clarity and click-to-zoom experience */
+.product-image-trigger{
+ appearance:none;-webkit-appearance:none;display:grid;place-items:center;
+ width:100%;height:100%;min-height:0;padding:8px;border:0;border-radius:0;
+ color:inherit;font:inherit;text-align:center;cursor:zoom-in;
+ background:transparent;position:relative;
+}
+.product-image-trigger:hover .product-photo{transform:scale(1.035)}
+.product-image-trigger .product-photo{transition:transform .22s ease;image-rendering:auto}
+.product-image-trigger::after{
+ content:"⤢ تكبير";position:absolute;bottom:8px;left:8px;z-index:2;
+ padding:3px 8px;border-radius:20px;background:#ffffffdf;color:#29245f;
+ border:1px solid #dfe9f2;font:800 9px "Cairo",sans-serif;
+ box-shadow:0 2px 8px #10204012;pointer-events:none
+}
+.product-image-trigger:focus-visible,.detail-image-zoom:focus-visible{outline:3px solid #39b9d8;outline-offset:-3px}
+.detail-image-zoom{
+ appearance:none;-webkit-appearance:none;position:relative;display:grid;
+ place-items:center;width:100%;min-width:0;padding:10px;border:0;
+ cursor:zoom-in;text-align:center;font:inherit;color:inherit;
+}
+.detail-image-zoom .detail-photo{width:100%;height:100%;max-height:230px;object-fit:contain}
+.detail-image-zoom .zoom-hint{
+ position:absolute;right:12px;bottom:10px;left:12px;z-index:2;
+ width:max-content;max-width:calc(100% - 24px);margin:auto;
+ padding:5px 11px;border-radius:30px;background:#29245fdf;color:#fff;
+ font:800 10px "Cairo",sans-serif;box-shadow:0 5px 16px #0b1a3b22
+}
+.detail-image-zoom:hover .detail-photo{transform:scale(1.025)}
+.detail-image-zoom .detail-photo{transition:transform .2s ease}
+.image-zoom-backdrop{
+ position:fixed;inset:0;z-index:160;display:none;place-items:center;
+ padding:24px;background:#07142aef;backdrop-filter:blur(7px)
+}
+.image-zoom-backdrop.open{display:grid}
+.image-zoom-dialog{
+ position:relative;display:flex;flex-direction:column;align-items:center;
+ gap:12px;width:min(1100px,96vw);max-height:94vh;padding:22px;
+ border:1px solid #ffffff35;border-radius:22px;background:#fff;
+ box-shadow:0 30px 100px #0008
+}
+.image-zoom-close{
+ position:absolute;top:10px;left:10px;z-index:5;width:42px;height:42px;
+ display:grid;place-items:center;border:0;border-radius:50%;
+ background:#29245f;color:#fff;font:28px/1 Arial,sans-serif;cursor:pointer;
+ box-shadow:0 5px 16px #071a3330
+}
+.image-zoom-content{
+ display:grid;place-items:center;width:100%;height:min(76vh,820px);
+ min-height:260px;padding:18px;border-radius:15px;
+ background:radial-gradient(circle at 50% 40%,#fff 0,#f4f7fb 100%);
+ overflow:hidden
+}
+.image-zoom-content .zoom-photo{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;object-position:center;border-radius:12px;
+ image-rendering:auto
+}
+.image-zoom-content .product-photo-sprite.zoom-photo{
+ background-color:#fff;background-image:var(--photo-image);
+ background-size:var(--photo-size);background-position:var(--photo-x) var(--photo-y);
+ background-repeat:no-repeat
+}
+.image-zoom-content img.zoom-photo{padding:10px;background:#fff}
+.image-zoom-caption{
+ color:#29245f;font:800 13px "Cairo",sans-serif;text-align:center;
+ line-height:1.8;padding:0 45px 2px
+}
+@media(max-width:680px){
+ .product-image-trigger::after{bottom:5px;left:5px;font-size:8px}
+ .detail-image-zoom{min-height:180px}
+ .image-zoom-backdrop{padding:10px}
+ .image-zoom-dialog{width:100%;max-height:96vh;padding:12px;border-radius:15px}
+ .image-zoom-content{height:74vh;min-height:220px;padding:8px}
+ .image-zoom-close{top:7px;left:7px;width:38px;height:38px}
+ .image-zoom-caption{font-size:11px;padding:0 38px 0}
+}
