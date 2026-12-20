@@ -52,8 +52,20 @@ const PRODUCTS=[
 ];
 let cart=[];try{cart=JSON.parse(localStorage.getItem("alfateh_cart")||"[]")}catch{cart=[]}
 let activeFilter="all";let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
-const PRODUCT_IMAGES={lock:"https://cdnus.globalso.com/dnake-global/607-B-1000x1000px-2.png",cctv:"https://cdn11.bigcommerce.com/s-zbabt7ht4y/images/stencil/608x608/products/50135/107519/hikvision-ds-2ce18u8t-it3-28mm-8d99a9b7-be82__86960.1704367689.png?c=2",smart:"https://www.konkesmart.com/uploads/202232745/zigbee-smart-pir-motion-sensor06249962186.jpg",accessory:"https://www.konkesmart.com/uploads/202232745/zigbee-smart-pir-motion-sensor06249962186.jpg",intercom:"https://eralynx.com/wp-content/uploads/2024/11/51Wh5Y2d-0L-removebg-preview.png",recorders:"https://cdn11.bigcommerce.com/s-zbabt7ht4y/images/stencil/608x608/products/50135/107519/hikvision-ds-2ce18u8t-it3-28mm-8d99a9b7-be82__86960.1704367689.png?c=2"};
-function productPhoto(p,cls="product-photo"){const src=PRODUCT_IMAGES[p.cat]||PRODUCT_IMAGES.smart;return `<img class="${cls}" src="${src}" alt="صورة توضيحية لفئة ${p.label}" loading="lazy" referrerpolicy="no-referrer"><small class="image-caption">صورة توضيحية للفئة</small>`}
+const PRODUCT_IMAGE_INDEX={1:0,2:1,3:2,4:3,5:4,6:5,7:6,8:7,9:8,10:9,11:10,12:11,13:12,14:13,15:14,16:15,17:16,18:17,19:18,20:19,21:20,22:21,23:22,24:23,25:24,26:25,27:26,33:27,34:28,35:29,36:30,39:31,40:32,41:33,42:34,43:35,44:36,45:37,46:38,47:39,48:40,49:41,50:42};
+const PRODUCT_SPRITE_COLS=7;
+const PRODUCT_SPRITE_ROWS=7;
+function productPhoto(p,cls="product-photo"){
+ const imageIndex=PRODUCT_IMAGE_INDEX[p.id];
+ if(imageIndex===undefined){
+  return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لا توجد صورة مطابقة في الكتالوج المرفوع</small></div>`;
+ }
+ const col=imageIndex%PRODUCT_SPRITE_COLS;
+ const row=Math.floor(imageIndex/PRODUCT_SPRITE_COLS);
+ const x=(col/(PRODUCT_SPRITE_COLS-1))*100;
+ const y=(row/(PRODUCT_SPRITE_ROWS-1))*100;
+ return `<div class="${cls} product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="--photo-x:${x}%;--photo-y:${y}%"></div>`;
+}
 const grid=document.getElementById("productsGrid");
 const money=n=>new Intl.NumberFormat("ar-EG").format(n)+" جنيه";
 function renderProducts(){
