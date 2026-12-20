@@ -88,9 +88,9 @@ const SEARCH_WORD_ALIASES={
  "سمارت":"smart","ذكيه":"ذكية","اقفال":"قفل","أقفال":"قفل"
 };
 const CATEGORY_SEARCH_TERMS={
- cctv:"كاميرا كاميرات كامره مراقبة مراقبه سي سي تي في cctv ip camera cameras surveillance hikvision imou",
+ cctv:"كاميرا كاميرات كامره مراقبة مراقبه سي سي تي في cctv ip camera cameras surveillance",
  recorders:"dvr nvr جهاز تسجيل مسجل مسجلات تسجيل recorder hard disk",
- lock:"قفل اقفال أقفال قفل ذكي ابواب أبواب باب smart lock doorlock dnake doorkit",
+ lock:"قفل اقفال أقفال قفل ذكي ابواب أبواب باب smart lock doorlock",
  smart:"منزل ذكي بيت ذكي تحكم ذكي مفاتيح مفتاح إضاءة اضاءة ستائر tuya zigbee smart home",
  intercom:"انتركم انتركوم جرس باب doorbell video door phone intercom",
  network:"شبكات شبكة واي فاي wifi router راوتر network",
