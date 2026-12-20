@@ -165,6 +165,14 @@ function searchProductScore(productIndex,query){
 }
 function getSmartSearchResults(query,limit=6){
  const q=normalizeSearchText(query);if(!q)return [];
+ const compactQuery=q.replace(/\s/g,"");
+ if(compactQuery.length>=7){
+  const exactModels=PRODUCTS.filter(p=>{
+   const model=normalizeSearchText(p.model).replace(/\s/g,"");
+   return model===compactQuery||model.includes(compactQuery);
+  }).filter(p=>activeFilter==="all"||p.cat===activeFilter);
+  if(exactModels.length)return exactModels.slice(0,limit).map(p=>({p,score:1000}));
+ }
  return PRODUCTS.map((p,index)=>({p,score:searchProductScore(index,q)}))
   .filter(x=>x.score>0&&(activeFilter==="all"||x.p.cat===activeFilter))
   .sort((a,b)=>b.score-a.score||a.p.id-b.p.id).slice(0,limit);
