@@ -328,3 +328,55 @@ body{background:#f7f9fc;color:var(--mf-ink)}
  .product-image .product-photo-individual{padding:5px!important}
  .market-category-photo.product-photo-individual{padding:5px!important}
 }
+
+/* CCTV model thumbnails come from small supplier-list images; avoid enlarging them. */
+.camera-product-card .product-image-area{
+  height:132px!important;
+  padding:4px!important;
+  background:#fff!important;
+}
+.camera-product-card .product-image{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.camera-product-card .product-photo-limited-resolution{
+  width:118px!important;
+  height:118px!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.pd-visual-column .product-photo-limited-resolution{
+  display:block!important;
+  width:158px!important;
+  height:158px!important;
+  max-width:100%!important;
+  max-height:158px!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.pd-visual-column .product-photo-limited-resolution.product-photo-sprite{
+  background-size:var(--photo-size)!important;
+  background-position:var(--photo-x) var(--photo-y)!important;
+}
+.pd-visual-column .detail-visual{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+@media(max-width:560px){
+  .camera-product-card .product-image-area{height:112px!important}
+  .camera-product-card .product-photo-limited-resolution{
+    width:100px!important;
+    height:100px!important;
+  }
+  .pd-visual-column .product-photo-limited-resolution{
+    width:136px!important;
+    height:136px!important;
+    max-height:136px!important;
+  }
+}
