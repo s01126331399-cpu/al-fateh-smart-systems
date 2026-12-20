@@ -113,6 +113,15 @@ const PRODUCT_SEARCH_DATA=PRODUCTS.map(p=>{
  const words=[...new Set(fields.join(" ").split(" ").filter(Boolean))];
  return {fields,words};
 });
+const SEARCH_CATEGORY_INTENT={
+ cctv:new Set(["كاميرا","كاميرات","كامره","مراقبة","مراقبه","cctv","camera","cameras","surveillance"]),
+ recorders:new Set(["dvr","nvr","مسجل","مسجلات","تسجيل","recorder"]),
+ lock:new Set(["قفل","اقفال","أقفال","باب","ابواب","door","lock","smartlock"]),
+ smart:new Set(["منزل","بيت","مفتاح","مفاتيح","tuya","zigbee","ستائر","اضاءة","إضاءة","smart"]),
+ intercom:new Set(["انتركم","انتركوم","جرس","doorbell","intercom"]),
+ network:new Set(["شبكة","شبكات","واي","wifi","router","راوتر","network"]),
+ accessory:new Set(["حساس","حساسات","sensor","sensors","ريموت","remote","بوابة","hub"])
+};
 const SEARCH_STOP_WORDS=new Set(["عاوز","عايز","عاوزه","عايزه","اريد","محتاج","محتاجه","من","فضلك","لو","سمحت","ابحث","عن","هات","وريني","عاوزلي","the","a","an","for","please","show","find","want"]);
 function expandSearchTokens(query){
  const raw=normalizeSearchText(query).split(" ").filter(Boolean),expanded=[];
@@ -140,6 +149,9 @@ function editDistance(a,b){
  }
  return prev[b.length];
 }
+function pCategoryMatch(category,productIndex,tokens,terms){
+ return PRODUCTS[productIndex].cat===category&&tokens.some(token=>terms.has(token));
+}
 function searchProductScore(productIndex,query){
  const q=normalizeSearchText(query);if(!q)return 0;
  const data=PRODUCT_SEARCH_DATA[productIndex],tokens=expandSearchTokens(q);
@@ -160,6 +172,10 @@ function searchProductScore(productIndex,query){
  });
  if(matched.some(v=>v===0))return 0;
  score+=matched.reduce((sum,v)=>sum+v,0);
+ const categoryBonus=Object.entries(SEARCH_CATEGORY_INTENT).reduce((best,[category,terms])=>{
+  return pCategoryMatch(category,productIndex,tokens,terms)?Math.max(best,72):best;
+ },0);
+ score+=categoryBonus;
  if(tokens.length>1)score+=12;
  return score;
 }
