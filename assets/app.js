@@ -52,6 +52,7 @@ const PRODUCTS=[
 ];
 let cart=[];try{cart=JSON.parse(localStorage.getItem("alfateh_cart")||"[]")}catch{cart=[]}
 const DISCOUNT_PERCENT=10;
+if(!Array.isArray(cart))cart=[];
 function salePrice(p){if(!p||p.price==null||!Number.isFinite(Number(p.price)))return null;return Math.round(Number(p.price)*(100-DISCOUNT_PERCENT)/100)}
 cart=cart.map(item=>{const product=PRODUCTS.find(p=>p.id===Number(item.id));return product?{...product,...item,price:salePrice(product),originalPrice:product.price,discountPercent:DISCOUNT_PERCENT}:item;});
 let activeFilter="all";let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
@@ -427,7 +428,8 @@ function renderProducts(){
  const items=ranked.map(x=>x.p);
  document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":PRODUCTS.length+" منتج";
  grid.innerHTML=items.map(p=>productCardHTML(p,false)).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
-},e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
+}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
 searchInput.addEventListener("input",()=>{renderProducts();renderSearchSuggestions()});
 searchInput.addEventListener("focus",()=>{if(searchInput.value.trim())renderSearchSuggestions()});
