@@ -86,7 +86,7 @@ const SEARCH_WORD_ALIASES={
  "هيكفيجن":"hikvision","هايكفيجن":"hikvision","هايك":"hikvision","هيك":"hikvision","هايك فيجن":"hikvision","hikvison":"hikvision",
  "داهوا":"dahua","داهوة":"dahua","يونيفيو":"uniview","ايمو":"imou","ايزفيز":"ezviz","هايلوك":"hilook","تابو":"tapo","ميركوسيس":"mercusys",
  "دناكي":"dnake","دنكي":"dnake","دي ان ايه كي":"dnake","دي ان اي كي":"dnake",
- "دوركيت":"doorkit","دور كيت":"doorkit","زيجبي":"zigbee","سمارت هوم":"smart","زيجبي":"zigbee","زيجبي":"zigbee",
+ "دوركيت":"doorkit","دور كيت":"doorkit","زيجبي":"zigbee","ستارة":"ستائر","سمارت هوم":"smart","زيجبي":"zigbee","زيجبي":"zigbee",
  "انتركوم":"انتركم","انتيركم":"انتركم","انترفون":"انتركم","انتر فون":"انتركم","جرس الباب":"doorbell","فيديو":"video",
  "كالون":"قفل","كالونات":"قفل","كالونين":"قفل","كوالين":"قفل","كالون باب":"قفل باب","اقفال":"قفل","أقفال":"قفل","قفلين":"قفل",
  "بصمه":"بصمة","بصمات":"بصمة","وش":"وجه","وشوش":"وجه","باسورد":"كلمة مرور","كود":"رمز","ذكية":"ذكي","الذكية":"ذكي","الذكي":"ذكي","الذكية":"ذكي","الذكي":"ذكي",
@@ -236,7 +236,7 @@ const SERVICE_SEARCH_GROUPS=[
  {id:"intercom",title:"الإنتركم والجرس المرئي",option:"إنتركم",terms:"انتركم انتركوم انترفون intercom interphone video intercom audio intercom door phone video door phone doorbell door bell جرس باب جرس فيديو شاشة داخلية indoor monitor indoor station outdoor station وحدة خارجية وحدة داخلية مرئي فيديو صوتي تركيب تأسيس توريد"},
  {id:"network",title:"الشبكات والواي فاي والكابلات",option:"شبكات وواي فاي",terms:"شبكة شبكات network networking wifi wi fi wireless واي فاي وايرلس انترنت internet lan wan router راوتر routers access point نقطة وصول اكسس بوينت سويتش switch switches poe power over ethernet mesh extender repeater bridge تقوية تغطية توزيع اشارة كابلات كابل cat6 cat 6 cat5e cat 5 utp ftp stp rj45 fiber optic فايبر الياف ضوئية patch panel rack راك mikrotik ubiquiti unifi cisco tp link tenda linksys aruba تركيب اركب تثبيت توريد تأسيس تمديد"},
  {id:"access-control",title:"التحكم في الدخول والبصمة والكروت",option:"التحكم في الدخول والبصمة والكروت",terms:"تحكم دخول access control access management دخول خروج بوابة قارئ reader fingerprint بصمة face recognition تعرف وجه facial biometric biometrics rfid nfc card كارت كارتة كروت بطاقة keypad pin password قفل مغناطيسي magnetic lock maglock electric strike turnstile tripod barrier gate صلاحيات دخول موظفين زوار تركيب توريد"},
- {id:"alarms",title:"أنظمة الإنذار ضد السرقة والحريق",option:"أنظمة الإنذار ضد السرقة والحريق",terms:"إنذار انذار انذارات alarm alarms anti theft anti burglary intrusion سرقة اقتحام ضد السرقة حريق fire smoke دخان غاز gas تسريب leak water leak مياه water flood motion pir حركة حساس sensor sensors door sensor window sensor door contact window contact siren صفارة panic emergency طوارئ كاشف كواشف كاشف دخان كاشف حرارة كاشف غاز كسر زجاج tamper تركيب توريد"},
+ {id:"alarms",title:"أنظمة الإنذار ضد السرقة والحريق",option:"أنظمة الإنذار ضد السرقة والحريق",terms:"إنذار انذار انذارات alarm alarms anti theft anti burglary intrusion سرقة اقتحام ضد السرقة حريق fire smoke دخان غاز gas تسريب leak water leak مياه water flood motion pir حركة حساس sensor sensors باب أبواب door window door sensor window sensor door contact window contact siren صفارة panic emergency طوارئ كاشف كواشف كاشف دخان كاشف حرارة كاشف غاز كسر زجاج tamper تركيب توريد"},
  {id:"pbx",title:"السنترالات والاتصالات الهاتفية",option:"السنترالات والاتصالات",terms:"pbx ip pbx pabx سنترال سنترالات بدالة هاتف تليفون تلفون اتصالات communications voip sip extension extensions تحويلة تحويلات داخلي داخليات كابينة تليفون هاتف ارضي تركيب برمجة"},
  {id:"sound",title:"أنظمة الصوت والنداء العام",option:"أنظمة الصوت والنداء العام",terms:"صوت sound audio pa public address سماعات سماعة speakers speaker مكبر صوت amplifier امبليفاير ميكروفون ميك مايك microphone mixer ميكسر مزج صوتي نداء عام اذاعة داخلية مسجد مساجد مستشفى مستشفيات قاعة اجتماعات conference قاعات مكبرات صوت توزيع صوتي تركيب توريد"},
  {id:"attendance",title:"الحضور والانصراف وأجهزة البصمة",option:"الحضور والانصراف والبصمة",terms:"حضور انصراف attendance time attendance timeclock time clock بصمة بصمات بصمه fingerprint face recognition تعرف وجه موظفين موظف دوام ساعات عمل جهاز حضور جهاز بصمة تسجيل دوام ماكينة حضور جهاز انصراف تركيب توريد"},
@@ -263,6 +263,7 @@ function getMatchingServices(query,limit=5){
    if(best){matched++;score+=best}
   }
   if(matched!==tokens.length)return null;
+  if(service.id==="smart-locks"&&tokens.includes("مفتاح")&&(tokens.includes("tuya")||tokens.includes("smart")))return null;
   if(terms.some(term=>normalized.includes(term)))score+=8;
   return {service,score};
  }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,limit);
@@ -283,7 +284,7 @@ function renderSearchSuggestions(){
  }
  if(services.length){
   content+='<div class="search-panel-heading service-heading">خدمات الفتح المرتبطة بالبحث</div>';
-  content+=services.map(({service})=>'<button type="button" class="search-service" role="option" aria-selected="false" data-service-pick="'+service.id+'"><span class="service-suggestion-icon">↗</span><span><strong>'+service.title+'</strong><small>اطلب معاينة أو عرض سعر للخدمة</small></span><b>استفسر</b></button>').join("");
+  content+=services.map(({service})=>'<button type="button" class="search-service" role="option" aria-selected="false" id="search-service-'+service.id+'" data-service-pick="'+service.id+'"><span class="service-suggestion-icon">↗</span><span><strong>'+service.title+'</strong><small>اطلب معاينة أو عرض سعر للخدمة</small></span><b>استفسر</b></button>').join("");
  }
  if(!results.length&&!services.length){
   const quick=[["cctv","الكاميرات"],["recorders","أجهزة التسجيل"],["lock","الأقفال"],["smart","المنزل الذكي"],["intercom","الإنتركم"],["accessory","الحساسات"]];
@@ -292,8 +293,20 @@ function renderSearchSuggestions(){
  panel.innerHTML=content;panel.hidden=false;input.setAttribute("aria-expanded","true");
 }
 let searchActiveIndex=-1;
+function chooseSearchService(id){
+ const service=SERVICE_SEARCH_GROUPS.find(x=>x.id===id);
+ if(!service)return;
+ const select=document.querySelector('#quoteForm select[name="service"]');
+ const details=document.querySelector('#quoteForm textarea[name="details"]');
+ if(select)select.value=service.option;
+ if(details&&!details.value)details.value="استفسار من البحث عن: "+document.getElementById("productSearch").value.trim();
+ const panel=document.getElementById("searchSuggestions"),input=document.getElementById("productSearch");
+ panel.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
+ document.getElementById("contact").scrollIntoView({behavior:"smooth",block:"start"});
+ if(select)select.focus();
+}
 function setSearchActive(index){
- const panel=document.getElementById("searchSuggestions"),options=[...panel.querySelectorAll("[data-search-pick]")];
+ const panel=document.getElementById("searchSuggestions"),options=[...panel.querySelectorAll("[data-search-pick],[data-service-pick]")];
  if(!options.length)return;
  searchActiveIndex=(index+options.length)%options.length;
  options.forEach((option,i)=>{const active=i===searchActiveIndex;option.classList.toggle("is-active",active);option.setAttribute("aria-selected",String(active))});
@@ -324,12 +337,12 @@ const searchInput=document.getElementById("productSearch"),searchPanel=document.
 searchInput.addEventListener("input",()=>{renderProducts();renderSearchSuggestions()});
 searchInput.addEventListener("focus",()=>{if(searchInput.value.trim())renderSearchSuggestions()});
 searchInput.addEventListener("keydown",e=>{
- const options=searchPanel.querySelectorAll("[data-search-pick]");
+ const options=searchPanel.querySelectorAll("[data-search-pick],[data-service-pick]");
  if(e.key==="ArrowDown"&&options.length){e.preventDefault();setSearchActive(searchActiveIndex+1)}
  else if(e.key==="ArrowUp"&&options.length){e.preventDefault();setSearchActive(searchActiveIndex<0?options.length-1:searchActiveIndex-1)}
  else if(e.key==="Enter"&&!searchPanel.hidden){
-  const active=searchPanel.querySelector(".search-suggestion.is-active")||options[0];
-  if(active){e.preventDefault();chooseSmartSuggestion(active.dataset.searchPick)}
+  const active=searchPanel.querySelector(".search-suggestion.is-active,.search-service.is-active")||options[0];
+  if(active){e.preventDefault();if(active.dataset.searchPick)chooseSmartSuggestion(active.dataset.searchPick);else if(active.dataset.servicePick)chooseSearchService(active.dataset.servicePick)}
  }
  else if(e.key==="Escape"&&!searchPanel.hidden){searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant")}
 });
@@ -337,19 +350,7 @@ searchPanel.addEventListener("click",e=>{
  const pick=e.target.closest("[data-search-pick]");
  if(pick){chooseSmartSuggestion(pick.dataset.searchPick);return}
  const servicePick=e.target.closest("[data-service-pick]");
- if(servicePick){
-  const service=SERVICE_SEARCH_GROUPS.find(x=>x.id===servicePick.dataset.servicePick);
-  if(service){
-   const select=document.querySelector('#quoteForm select[name="service"]');
-   const details=document.querySelector('#quoteForm textarea[name="details"]');
-   if(select)select.value=service.option;
-   if(details&&!details.value)details.value="استفسار من البحث عن: "+searchInput.value.trim();
-   searchPanel.hidden=true;searchInput.setAttribute("aria-expanded","false");
-   document.getElementById("contact").scrollIntoView({behavior:"smooth",block:"start"});
-   if(select)select.focus();
-  }
-  return;
- }
+ if(servicePick){chooseSearchService(servicePick.dataset.servicePick);return}
  const filter=e.target.closest("[data-search-filter]");
  if(filter){
   activeFilter=filter.dataset.searchFilter;searchInput.value="";
