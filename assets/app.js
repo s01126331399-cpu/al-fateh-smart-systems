@@ -57,8 +57,17 @@ const PRODUCT_PHOTO_GROUPS={
  devices:{file:"devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
 };
 const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
+const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"smart-products-catalog-sprite.webp",cols:4,rows:3,ids:[39,40,41,42,43,44,45,46,47,48,49,50]}};
+const PRODUCT_CATALOG_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_CATALOG_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 const PRODUCT_PHOTO_FILES={28:"hik-ds2cd1321g0-i.webp",29:"hik-ds2cd1021g0-i.webp",30:"hik-ds2cd1063g2-liu.webp"};
 function productPhoto(p,cls="product-photo"){
+ const catalogMatch=PRODUCT_CATALOG_PHOTO_MAP[p.id];
+ if(catalogMatch){
+  const [group,index]=catalogMatch,sprite=PRODUCT_CATALOG_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
+  const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
+  const style=`--photo-image:url(./products/${sprite.file});--photo-size:${sprite.cols*100}% ${sprite.rows*100}%;--photo-x:${x}%;--photo-y:${y}%`;
+  return `<div class="${cls} product-photo product-photo-sprite" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
+ }
  const individual=PRODUCT_PHOTO_FILES[p.id];
  if(individual) return `<img class="${cls} product-photo product-photo-individual" src="./products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
  const match=PRODUCT_PHOTO_MAP[p.id];
