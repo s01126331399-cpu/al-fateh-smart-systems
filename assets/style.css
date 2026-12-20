@@ -648,3 +648,130 @@ footer p{color:var(--af-ink)}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Founder portrait hero — Al-Fateh interactive homepage */
+.hero.hero-home{
+ position:relative;display:block;min-height:760px;
+ padding:108px 9% 96px;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 18% 76%,rgba(53,184,214,.24),transparent 34%),
+  radial-gradient(ellipse at 78% 15%,rgba(131,120,226,.28),transparent 34%),
+  linear-gradient(118deg,#211d52 0%,#29245f 54%,#353078 100%);
+}
+.hero-home:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+ background-image:radial-gradient(#c7f3fb 1px,transparent 1px);background-size:28px 28px;
+ mask-image:linear-gradient(90deg,transparent,#000 75%);
+}
+.hero-home .hero-grid{opacity:.07;background-size:68px 68px}
+.hero-home .hero-copy{
+ position:relative;z-index:4;width:min(57%,660px);max-width:660px;
+ margin:0;padding-top:34px;
+}
+.hero-home .eyebrow{
+ display:inline-flex;align-items:center;gap:10px;
+ padding:10px 16px;border:1px solid #a8e9f044;border-radius:999px;
+ background:#ffffff10;color:#d9f6fa;font-size:12px;letter-spacing:0;
+}
+.hero-home h1{
+ color:#fff;font-size:clamp(48px,5.2vw,70px);
+ line-height:1.42;letter-spacing:-1.2px;margin:25px 0 18px;
+ text-shadow:0 5px 24px #08072c30;
+}
+.hero-home h1 span{
+ color:#91e4ef;background:linear-gradient(90deg,#53c6e2,#b0f0ec);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-home .hero-copy>p{
+ max-width:550px;color:#f0f3ff;font-size:16px;line-height:2.15;
+ text-shadow:0 2px 9px #08072c30;
+}
+.hero-home .hero-actions{gap:13px;margin-top:30px}
+.hero-home .btn{min-height:49px}
+.hero-home .btn-primary{color:#201d50}
+.hero-home .btn-ghost{border-color:#d8edfa88;background:#ffffff0c}
+.hero-home .hero-proof{color:#e1e7f6;gap:12px;margin-top:37px;font-size:11px}
+.hero-profile{
+ position:absolute;z-index:3;left:8%;top:50%;
+ width:clamp(280px,29vw,360px);aspect-ratio:240 / 462;
+ transform:translateY(-49%);isolation:isolate;
+ filter:drop-shadow(0 25px 50px #09082b66);
+}
+.profile-glow{
+ position:absolute;z-index:-1;inset:8% -12%;
+ border-radius:50%;background:#31b7e7;opacity:.24;filter:blur(70px);
+}
+.hero-profile-link{
+ position:absolute;inset:0;display:block;overflow:hidden;
+ border:1px solid #9ce9f077;
+ border-radius:180px 180px 34px 34px;
+ background:#222257;box-shadow:0 22px 60px #08072c55;
+}
+.hero-profile-photo{
+ display:block;width:100%;height:100%;object-fit:cover;object-position:center top;
+ transform:scale(1.001);transition:transform .65s cubic-bezier(.2,.75,.2,1),filter .5s;
+}
+.hero-profile-link:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 60%,rgba(31,28,79,.42));
+}
+.hero-profile-link:hover .hero-profile-photo,
+.hero-profile-link:focus-visible .hero-profile-photo{transform:scale(1.055);filter:saturate(1.08)}
+.profile-caption{
+ position:absolute;z-index:4;right:-27px;bottom:66px;
+ display:grid;gap:5px;max-width:275px;padding:15px 18px;
+ color:#fff;text-decoration:none;
+ border:1px solid #ffffff44;border-radius:16px;
+ background:rgba(27,25,75,.88);backdrop-filter:blur(16px);
+ box-shadow:0 14px 35px #08072c55;
+ transition:transform .25s,border-color .25s;
+}
+.profile-caption:hover{transform:translateY(-4px);border-color:#9ce9f0}
+.profile-caption-kicker{font:800 9px Arial,sans-serif;letter-spacing:1.2px;color:#a7e8f0;direction:ltr}
+.profile-caption strong{font-size:13px;line-height:1.8}
+.profile-caption-link{font-size:10px;color:#b9eaf0}
+.profile-caption-link b{margin-right:5px}
+.profile-floating-tag{
+ position:absolute;z-index:4;left:-22px;bottom:30px;
+ display:flex;align-items:center;gap:8px;
+ padding:10px 14px;border:1px solid #e9fcff;border-radius:999px;
+ background:#fff;color:#29245f;font-size:10px;font-weight:900;
+ box-shadow:0 10px 26px #08072c33;white-space:nowrap;
+}
+.profile-floating-tag i{width:8px;height:8px;border-radius:50%;background:#2eb9ce;box-shadow:0 0 0 5px #35b8d620}
+.hero-home .hero-bottom{z-index:2;bottom:25px;color:#b8c0e3}
+.hero-home .scroll-line{background:#86dce9}
+@media(max-width:1100px) and (min-width:761px){
+ .hero.hero-home{padding-left:6%;padding-right:6%;min-height:700px}
+ .hero-home .hero-copy{width:55%;padding-top:12px}
+ .hero-profile{left:4%;width:clamp(265px,28vw,320px)}
+ .profile-caption{right:-20px;max-width:245px}
+}
+@media(max-width:760px){
+ .hero.hero-home{min-height:0;padding:58px 7% 34px;display:flex;flex-direction:column;align-items:stretch}
+ .hero-home .hero-copy{width:100%;max-width:none;padding-top:0}
+ .hero-home .eyebrow{font-size:10px;padding:9px 12px}
+ .hero-home h1{font-size:clamp(42px,10vw,55px);line-height:1.4;margin:22px 0 15px}
+ .hero-home .hero-copy>p{font-size:14px;line-height:2.1}
+ .hero-home .hero-actions{flex-wrap:wrap;margin-top:22px}
+ .hero-home .hero-proof{flex-wrap:wrap;margin-top:25px;font-size:10px}
+ .hero-profile{
+  position:relative;left:auto;top:auto;transform:none;
+  width:min(65vw,255px);margin:34px auto 27px;
+ }
+ .profile-caption{right:-22px;bottom:48px;max-width:220px;padding:12px 14px}
+ .profile-caption strong{font-size:11px}
+ .profile-floating-tag{left:-13px;bottom:8px;padding:9px 11px;font-size:9px}
+ .hero-home .hero-bottom{position:relative;right:auto;left:auto;bottom:auto;margin-top:9px}
+}
+@media(max-width:420px){
+ .hero.hero-home{padding-top:48px}
+ .hero-home .hero-actions .btn{padding:12px 16px;font-size:12px}
+ .hero-profile{width:min(68vw,235px)}
+ .profile-caption{right:-26px;max-width:205px}
+ .profile-floating-tag{left:-8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-profile-photo,.profile-caption{transition:none}
+}
