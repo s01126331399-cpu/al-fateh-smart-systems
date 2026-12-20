@@ -64,7 +64,12 @@ const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).
 const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"smart-products-catalog-sprite.webp",cols:4,rows:3,ids:[39,40,41,42,43,44,45,46,47,48,49,50]}};
 const PRODUCT_CATALOG_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_CATALOG_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 const PRODUCT_PHOTO_FILES={28:"hik-ds2cd1321g0-i.webp",29:"hik-ds2cd1021g0-i.webp",30:"hik-ds2cd1063g2-liu.webp"};
+const EXACT_CATALOG_PHOTO_IDS=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,39,40,41,42,43,44,45,46,47,48,49,50]);
 function productPhoto(p,cls="product-photo"){
+ if(EXACT_CATALOG_PHOTO_IDS.has(Number(p.id))){
+  const fileId=String(p.id).padStart(2,"0");
+  return `<img class="${cls} product-photo product-photo-individual" src="./products/catalog-images/product-${fileId}.webp" alt="صورة المنتج ${p.name}، موديل ${p.model}" loading="lazy" decoding="async">`;
+ }
  const catalogMatch=PRODUCT_CATALOG_PHOTO_MAP[p.id];
  if(catalogMatch){
   const [group,index]=catalogMatch,sprite=PRODUCT_CATALOG_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);

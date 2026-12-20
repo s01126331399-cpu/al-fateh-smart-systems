@@ -295,3 +295,36 @@ body{background:#f7f9fc;color:var(--mf-ink)}
 .pd-sale-pricing span{padding:4px 8px;border-radius:7px;background:#fff0ee;color:#db3735;font-size:10px;font-weight:900}
 .cart-savings{color:#098654}
 .cart-savings strong{color:#078552}
+
+/* Temu-style product photography: separate 1000 x 1000 supplier images */
+.product-image-area{height:220px!important;padding:5px;background:#fff!important}
+.product-image{background:#fff!important}
+.product-image .product-photo-individual{
+ display:block;width:100%!important;height:100%!important;padding:8px!important;
+ object-fit:contain!important;object-position:center!important;background:#fff!important
+}
+.market-category-card{background:#fff!important}
+.market-category-photo.product-photo-individual{
+ display:block;width:100%!important;height:100%!important;padding:9px!important;
+ object-fit:contain!important;object-position:center!important;background:#fff!important
+}
+.pd-visual-column .product-photo-individual{
+ display:block;width:100%!important;height:300px!important;padding:12px!important;
+ object-fit:contain!important;object-position:center!important;border-radius:16px;background:#fff!important
+}
+.search-suggestion .product-photo-individual,.suggestion-thumb.product-photo-individual{
+ display:block;width:54px!important;height:54px!important;padding:3px!important;
+ object-fit:contain!important;background:#fff!important
+}
+.product-photo-individual{image-rendering:auto}
+.market-deals-grid .product-image-area{height:178px!important}
+@media(max-width:850px){
+ .product-image-area{height:190px!important}
+ .market-deals-grid .product-image-area{height:150px!important}
+}
+@media(max-width:560px){
+ .product-image-area{height:156px!important}
+ .market-deals-grid .product-image-area{height:132px!important}
+ .product-image .product-photo-individual{padding:5px!important}
+ .market-category-photo.product-photo-individual{padding:5px!important}
+}
