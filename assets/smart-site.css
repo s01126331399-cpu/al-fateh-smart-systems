@@ -457,37 +457,9 @@ footer>span{margin-inline-start:auto;font-size:10px}
 }
 
 
-/* Product photos: scale up inside compact cards while keeping the entire item visible */
-.product-image-area{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  height:168px!important;
-  padding:5px!important;
-  overflow:hidden!important;
-}
-.product-image{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:96%!important;
-  height:96%!important;
-  max-width:none!important;
-  max-height:none!important;
-  margin:0!important;
-  padding:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-}
-.product-image img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-}
-@media(max-width:760px){.product-image-area{height:145px!important}.product-image{width:96%!important;height:96%!important}}
+/* Larger product images, filling most of each compact card image area */
+.product-image-area{display:flex!important;align-items:center!important;justify-content:center!important;height:168px!important;padding:2px!important;overflow:hidden!important}
+.product-image{display:flex!important;align-items:center!important;justify-content:center!important;width:99%!important;height:99%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.product-image img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+@media(max-width:760px){.product-image-area{height:145px!important;padding:2px!important}.product-image{width:99%!important;height:99%!important}}
 @media(max-width:420px){.product-image-area{height:150px!important}}
