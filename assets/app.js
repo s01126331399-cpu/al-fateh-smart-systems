@@ -117,18 +117,18 @@ function productCardHTML(p,featured=false){
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
  const categories=[
-  {filter:"service-smart-home",title:"المنزل الذكي",caption:"إضاءة وستائر وتحكم ذكي",art:"smart-home",action:"products"},
-  {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"كاميرات وأجهزة تسجيل",art:"surveillance",action:"products"},
-  {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل مرئي وتحكم في الدخول",art:"intercom",action:"products"},
-  {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"بصمة ووجه وفتح عن بُعد",art:"smart-lock",action:"products"},
-  {title:"الشبكات والواي فاي",caption:"تغطية قوية وشبكات مستقرة",art:"network-wifi",action:"contact"},
-  {title:"أنظمة الصوت والنداء العام",caption:"سماعات وحلول صوت متكاملة",art:"audio-systems",action:"contact"}
+  {filter:"service-smart-home",title:"المنزل الذكي",caption:"تحكم في الإضاءة والأجهزة والستائر والسيناريوهات من موبايلك.",art:"smart-home",action:"products"},
+  {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"أنظمة مراقبة للمنازل والشركات مع مشاهدة ومتابعة عن بُعد.",art:"surveillance",action:"products"},
+  {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل صوتي ومرئي مع الزوار وتحكم أفضل في الدخول.",art:"intercom",action:"products"},
+  {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"أقفال ذكية وأنظمة بصمة وكروت لتنظيم صلاحيات الدخول.",art:"smart-lock",action:"products"},
+  {title:"الشبكات والواي فاي",caption:"تصميم وتنفيذ الشبكات والكابلات وتغطية لاسلكية مستقرة.",art:"network-wifi",action:"contact"},
+  {title:"أنظمة الصوت والنداء العام",caption:"حلول صوتية للمساجد والمنشآت وقاعات الاجتماعات.",art:"audio-systems",action:"contact"}
  ];
  host.innerHTML=categories.map(c=>{
   const isContact=c.action==="contact";
   const tag=isContact?"a":"button";
   const attrs=isContact?'href="#contact"':('type="button" data-market-filter="'+c.filter+'"');
-  const actionText=isContact?"اطلب الخدمة":"تصفح الموديلات";
+  const actionText=isContact?"اطلب الخدمة":"شاهد المنتجات";
   return '<'+tag+' class="market-category-card'+(isContact?' market-category-service-contact':'')+'" '+attrs+' aria-label="'+(isContact?"اطلب تنفيذ خدمة ":"تصفح منتجات ")+c.title+'">'+
    '<span class="market-category-art" aria-hidden="true"><svg viewBox="0 0 420 270" focusable="false" aria-hidden="true"><use href="./assets/category-artwork.svg#art-'+c.art+'"></use></svg></span>'+
    '<span class="market-category-card-copy"><strong class="market-category-card-title">'+c.title+'</strong><small class="market-category-card-caption">'+c.caption+'</small></span>'+
