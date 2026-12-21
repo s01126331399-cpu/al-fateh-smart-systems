@@ -300,3 +300,47 @@
     border-radius:calc(var(--af-card-radius,12px) + 4px)!important;
   }
 }
+
+/* Full-bleed hero alignment fix: stay in the normal document flow.
+   The former 100vw + left:50% + translateX(-50%) combination could
+   shift the banner horizontally inside the RTL main container. */
+main#mainContent{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-home{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-home-grid,
+.market-home-main{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-hero-banner{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+.market-hero-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
