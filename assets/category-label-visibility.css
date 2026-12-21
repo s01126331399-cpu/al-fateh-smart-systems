@@ -1,0 +1,95 @@
+/* Final override: restore category label wrapper hidden by generic card-span rules. */
+.market-category-section.unified-categories-section .market-category-card-copy{
+  position:absolute!important;
+  top:auto!important;
+  right:8px!important;
+  bottom:9px!important;
+  left:8px!important;
+  z-index:20!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:0!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:7px 9px!important;
+  border:1px solid rgba(218,244,255,.55)!important;
+  border-radius:9px!important;
+  background:rgba(3,25,47,.91)!important;
+  box-shadow:0 4px 13px rgba(0,0,0,.32)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+  pointer-events:none!important;
+  text-align:center!important;
+}
+.market-category-section.unified-categories-section .market-category-card-title{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-family:"Cairo",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(14px,1.25vw,18px)!important;
+  font-weight:1000!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+  box-shadow:none!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  animation:none!important;
+}
+.market-category-section.unified-categories-section .market-category-card-caption{
+  display:none!important;
+}
+.market-category-section.unified-categories-section .market-category-card:hover .market-category-card-copy,
+.market-category-section.unified-categories-section .market-category-card:focus-visible .market-category-card-copy{
+  opacity:1!important;
+  visibility:visible!important;
+}
+.market-category-section.unified-categories-section .market-category-card:hover .market-category-card-title,
+.market-category-section.unified-categories-section .market-category-card:focus-visible .market-category-card-title{
+  color:#fff!important;
+  background:transparent!important;
+  border:0!important;
+  transform:none!important;
+}
+@media(max-width:560px){
+  .market-category-section.unified-categories-section .market-category-card-copy{
+    right:5px!important;
+    bottom:6px!important;
+    left:5px!important;
+    padding:6px 5px!important;
+    border-radius:7px!important;
+  }
+  .market-category-section.unified-categories-section .market-category-card-title{
+    font-size:clamp(12px,3.5vw,15px)!important;
+    line-height:1.42!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .market-category-section.unified-categories-section .market-category-card-title{
+    animation:none!important;
+    transition:none!important;
+  }
+}
