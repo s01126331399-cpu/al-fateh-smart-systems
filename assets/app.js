@@ -477,33 +477,78 @@ function renderProductDetail(p){
 const PRODUCT_BATCH_SIZE=12;
 let currentFilteredProductItems=[];
 let visibleProductCount=0;
+let currentRecommendationItems=[];
+let recommendationCursor=0;
+let recommendationsStarted=false;
 const productLoadSentinel=document.getElementById("productLoadSentinel");
 let productLoadObserver=null;
 
+function mixProductsAcrossCategories(items){
+ const buckets=new Map();
+ items.forEach(product=>{
+  const key=product.cat||"other";
+  if(!buckets.has(key))buckets.set(key,[]);
+  buckets.get(key).push(product);
+ });
+ const mixed=[];
+ let added=true;
+ while(added){
+  added=false;
+  for(const bucket of buckets.values()){
+   const next=bucket.shift();
+   if(next){mixed.push(next);added=true;}
+  }
+ }
+ return mixed;
+}
+
 function updateProductLoadSentinel(){
  if(!productLoadSentinel)return;
- const total=currentFilteredProductItems.length;
- if(!total){
+ const hasPrimaryMore=visibleProductCount<currentFilteredProductItems.length;
+ const hasRecommendations=currentRecommendationItems.length>0;
+ if(!hasPrimaryMore&&!hasRecommendations){
   productLoadSentinel.hidden=true;
   productLoadSentinel.textContent="";
   return;
  }
  productLoadSentinel.hidden=false;
- if(visibleProductCount<total){
-  productLoadSentinel.textContent="انزل لأسفل لعرض المزيد من المنتجات";
+ if(hasPrimaryMore){
+  productLoadSentinel.textContent="انزل لأسفل لعرض المزيد من منتجات القسم";
   productLoadSentinel.dataset.state="more";
  }else{
-  productLoadSentinel.textContent="تم عرض جميع المنتجات في هذا القسم";
-  productLoadSentinel.dataset.state="done";
+  productLoadSentinel.textContent="منتجات من أقسام أخرى — يستمر عرض المزيد تلقائيًا";
+  productLoadSentinel.dataset.state="loop";
  }
 }
 
 function appendNextProductBatch(){
- if(!grid||visibleProductCount>=currentFilteredProductItems.length)return;
- const nextItems=currentFilteredProductItems.slice(visibleProductCount,visibleProductCount+PRODUCT_BATCH_SIZE);
- if(!nextItems.length)return;
- grid.insertAdjacentHTML("beforeend",nextItems.map(p=>productCardHTML(p,false)).join(""));
- visibleProductCount+=nextItems.length;
+ if(!grid)return;
+ let remaining=PRODUCT_BATCH_SIZE;
+ const parts=[];
+ if(visibleProductCount<currentFilteredProductItems.length){
+  const next=currentFilteredProductItems.slice(visibleProductCount,visibleProductCount+remaining);
+  if(next.length){
+   parts.push(next.map(p=>productCardHTML(p,false)).join(""));
+   visibleProductCount+=next.length;
+   remaining-=next.length;
+  }
+ }
+ if(visibleProductCount>=currentFilteredProductItems.length&&currentRecommendationItems.length&&remaining>0){
+  if(!recommendationsStarted){
+   const heading=activeFilter==="all"?"استكشف المزيد من منتجات الفتح":"منتجات إضافية من أقسام أخرى";
+   const description=activeFilter==="all"?"تستمر المنتجات في الظهور أثناء التصفح.":"انتهت منتجات القسم المختار؛ نعرض لك الآن منتجات متنوعة من باقي الأقسام.";
+   parts.push('<div class="product-recommendations-divider" role="separator"><strong>'+heading+'</strong><span>'+description+'</span></div>');
+   recommendationsStarted=true;
+  }
+  const next=[];
+  while(remaining>0){
+   next.push(currentRecommendationItems[recommendationCursor]);
+   recommendationCursor=(recommendationCursor+1)%currentRecommendationItems.length;
+   remaining--;
+  }
+  parts.push(next.map(p=>productCardHTML(p,false)).join(""));
+ }
+ if(parts.length)grid.insertAdjacentHTML("beforeend",parts.join(""));
  updateProductLoadSentinel();
 }
 
@@ -517,13 +562,34 @@ function renderProducts(){
  else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  currentFilteredProductItems=ranked.map(x=>x.p);
  visibleProductCount=0;
+ recommendationCursor=0;
+ recommendationsStarted=false;
  const items=currentFilteredProductItems;
- document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج";
+ if(hasQuery){
+  // Search stays relevant: keep cycling through matches only.
+  currentRecommendationItems=items.slice();
+ }else if(activeFilter==="all"){
+  // The all-products feed loops through the full catalogue after the first pass.
+  currentRecommendationItems=mixProductsAcrossCategories(items);
+ }else{
+  // After the selected section is fully shown, continue with the other sections.
+  const otherItems=PRODUCTS.filter(product=>!productMatchesActiveFilter(product));
+  let otherRanked=otherItems.slice();
+  if(sort==="price-low")otherRanked.sort((a,b)=>(salePrice(a)??Infinity)-(salePrice(b)??Infinity));
+  else if(sort==="price-high")otherRanked.sort((a,b)=>(salePrice(b)??-1)-(salePrice(a)??-1));
+  else if(sort==="name")otherRanked.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  currentRecommendationItems=mixProductsAcrossCategories(otherRanked);
+ }
+ document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج في القسم";
  if(items.length){
   grid.innerHTML="";
   appendNextProductBatch();
+ }else if(activeFilter==="service-audio"&&!hasQuery){
+  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>هنعرض لك منتجات متنوعة من باقي أقسام الفتح بالأسفل، ويمكنك طلب تنفيذ نظام الصوت مباشرة.</span><a href="#contact">اطلب الخدمة ←</a></div>';
+  appendNextProductBatch();
  }else{
-  grid.innerHTML=activeFilter==="service-audio"&&!hasQuery?'<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>يمكنك طلب تنفيذ نظام الصوت والنداء العام مباشرة من فريق الفتح.</span><a href="#contact">اطلب الخدمة ←</a></div>':'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
+  grid.innerHTML='<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
+  currentRecommendationItems=[];
   updateProductLoadSentinel();
  }
 }

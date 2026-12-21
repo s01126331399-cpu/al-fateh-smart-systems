@@ -34,3 +34,38 @@
     font-size:9px;
   }
 }
+
+/* Continuous feed divider between selected category and cross-category recommendations */
+.market-collection .product-recommendations-divider{
+  grid-column:1/-1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px;
+  margin:18px 0 5px;
+  padding:13px 15px;
+  border-inline-start:4px solid #1595ba;
+  border-radius:9px;
+  background:linear-gradient(90deg,#edf6fb,#f8fbfd);
+}
+.market-collection .product-recommendations-divider strong{
+  color:#17395f;
+  font:900 15px/1.6 "Cairo",Tahoma,Arial,sans-serif;
+}
+.market-collection .product-recommendations-divider span{
+  color:#6e8295;
+  font:700 10px/1.7 "Cairo",Tahoma,Arial,sans-serif;
+}
+.market-collection .product-load-sentinel[data-state="loop"]{
+  color:#0a719e;
+  font-weight:900;
+}
+.market-collection .product-load-sentinel[data-state="loop"]::before{
+  content:"∞";
+  display:inline-grid;
+  place-items:center;
+  margin-inline-end:8px;
+  color:#0a719e;
+  font-size:17px;
+  font-weight:1000;
+}
