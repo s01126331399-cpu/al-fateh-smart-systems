@@ -451,3 +451,73 @@ footer>span{color:#aebfd0;font-size:9px}
     transition-duration:.01ms!important;
   }
 }
+
+/* Stronger typography for product-service category names. */
+.market-category-section .market-category-card-copy{
+  right:9px!important;
+  left:9px!important;
+  bottom:9px!important;
+  gap:5px!important;
+}
+.market-category-section .market-category-card-title{
+  display:-webkit-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:6px 10px!important;
+  border:1px solid rgba(190,235,248,.28)!important;
+  border-radius:9px!important;
+  background:rgba(3,27,53,.94)!important;
+  color:#fff!important;
+  font-family:"Cairo",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(14px,1.15vw,16px)!important;
+  font-weight:1000!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  text-align:right!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.72)!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  animation:none!important;
+}
+.market-category-section .market-category-card-caption{
+  padding-inline:3px!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1.5!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.95)!important;
+}
+.market-category-section .market-category-card:hover .market-category-card-title,
+.market-category-section .market-category-card:focus-visible .market-category-card-title{
+  color:#c8f8ff!important;
+  border-color:rgba(135,235,248,.72)!important;
+  background:#073d68!important;
+}
+@media(max-width:900px){
+  .market-category-section .market-category-card-title{
+    font-size:14px!important;
+    padding:6px 8px!important;
+  }
+}
+@media(max-width:600px){
+  .market-category-section .market-category-card-copy{
+    right:7px!important;
+    left:7px!important;
+    bottom:7px!important;
+    gap:4px!important;
+  }
+  .market-category-section .market-category-card-title{
+    font-size:13px!important;
+    line-height:1.48!important;
+    padding:5px 7px!important;
+    border-radius:7px!important;
+  }
+  .market-category-section .market-category-card-caption{
+    font-size:8.5px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .market-category-section .market-category-card-title{animation:none!important}
+}
