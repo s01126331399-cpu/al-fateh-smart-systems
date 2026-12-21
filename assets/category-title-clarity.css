@@ -1,0 +1,67 @@
+/* Final, cache-busted override for readable category titles. Loaded after all other site styles. */
+.market-category-section .market-category-card-copy{
+  right:8px!important;
+  left:8px!important;
+  bottom:8px!important;
+  align-items:stretch!important;
+  gap:0!important;
+  z-index:4!important;
+}
+.market-category-section .market-category-card-title{
+  display:-webkit-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:7px 8px!important;
+  border:2px solid rgba(255,255,255,.94)!important;
+  border-radius:10px!important;
+  background:rgba(0,17,38,.97)!important;
+  color:#fff!important;
+  font-family:"Cairo",Tahoma,Arial,sans-serif!important;
+  font-size:clamp(17px,1.45vw,20px)!important;
+  font-weight:900!important;
+  line-height:1.35!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.9)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.42)!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+  overflow:hidden!important;
+  overflow-wrap:break-word!important;
+  white-space:normal!important;
+  opacity:1!important;
+  animation:none!important;
+  transform:none!important;
+}
+.market-category-section .market-category-card-caption{
+  display:none!important;
+}
+.market-category-section .market-category-card:hover .market-category-card-title,
+.market-category-section .market-category-card:focus-visible .market-category-card-title{
+  background:#001a36!important;
+  color:#fff!important;
+  border-color:#fff!important;
+  transform:none!important;
+}
+@media(max-width:1050px){
+  .market-category-section .market-category-card-title{
+    font-size:17px!important;
+    padding:7px 7px!important;
+  }
+}
+@media(max-width:560px){
+  .market-category-section .market-category-card-copy{
+    right:6px!important;
+    left:6px!important;
+    bottom:6px!important;
+  }
+  .market-category-section .market-category-card-title{
+    font-size:15px!important;
+    line-height:1.38!important;
+    padding:6px 5px!important;
+    border-width:2px!important;
+    border-radius:8px!important;
+    -webkit-line-clamp:3!important;
+  }
+}
