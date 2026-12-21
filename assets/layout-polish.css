@@ -169,3 +169,98 @@
   padding:2px!important;
   opacity:1!important;
 }
+
+
+/* Hero image full viewport width, no side gutters or max-width cage. */
+.market-home{
+  position:relative!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-home-grid{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-home-main{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.market-hero-banner{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:clamp(220px,24vw,340px)!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  border-radius:0!important;
+}
+.market-hero-image{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.market-benefits{display:none!important}
+
+/* Bring the offers title close to the full-width hero. */
+.market-featured-deals{
+  margin-top:0!important;
+  padding-top:4px!important;
+}
+
+/* The animated outline now sits OUTSIDE the item, never over the photo or text. */
+.product-card,.amazon-card,.market-category-card,.service-card{
+  overflow:visible!important;
+  position:relative!important;
+  isolation:isolate!important;
+  border:0!important;
+  background-clip:padding-box!important;
+}
+.product-card::before,.amazon-card::before,.market-category-card::before,.service-card::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-3px!important;
+  z-index:0!important;
+  padding:2px!important;
+  opacity:1!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background:conic-gradient(from 0deg,#17c9e8,#526bff,#a855f7,#f0448b,#ffad33,#35c99a,#17c9e8)!important;
+  animation:alFatehSpectrumFrame 7s linear infinite!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+}
+.product-card>*,.amazon-card>*,.service-card>*{
+  position:relative;
+  z-index:1;
+}
+.market-category-card .market-category-photo{
+  z-index:1!important;
+  border-radius:inherit!important;
+}
+.market-category-card strong,.market-category-card span{
+  z-index:2!important;
+}
+.market-category-card::before{
+  border-radius:inherit!important;
+}
+@media(max-width:560px){
+  .market-hero-banner{
+    height:clamp(190px,48vw,260px)!important;
+    min-height:190px!important;
+  }
+  .market-featured-deals{padding-top:3px!important}
+}
