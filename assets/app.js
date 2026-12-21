@@ -127,7 +127,7 @@ function renderMarketCategories(){
  host.innerHTML=categories.map(c=>{
   const isContact=c.action==="contact";
   const tag=isContact?"a":"button";
-  const attrs=isContact?'href="#contact"':('type="button" data-market-filter="'+c.filter+'"');
+  const attrs=isContact?'href="#contact"':('type="button" data-market-filter="'+c.filter+'" aria-pressed="'+String(activeFilter===c.filter)+'"');
   const actionText=isContact?"اطلب الخدمة":"شاهد المنتجات";
   return '<'+tag+' class="market-category-card'+(isContact?' market-category-service-contact':'')+'" '+attrs+' aria-label="'+(isContact?"اطلب تنفيذ خدمة ":"تصفح منتجات ")+c.title+'">'+
    '<span class="market-category-art" aria-hidden="true"><svg viewBox="0 0 420 270" focusable="false" aria-hidden="true"><use href="./assets/category-artwork.svg#art-'+c.art+'"></use></svg></span>'+
@@ -143,8 +143,13 @@ function renderMarketCategories(){
    searchPanel.hidden=true;
    searchInput.setAttribute("aria-expanded","false");
    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
+   document.querySelectorAll(".market-category-card[data-market-filter]").forEach(x=>{
+    const selected=x.dataset.marketFilter===activeFilter;
+    x.classList.toggle("is-active",selected);
+    x.setAttribute("aria-pressed",String(selected));
+   });
    renderProducts();
-   document.getElementById("products").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+   document.querySelector(".market-collection .store-toolbar")?.scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
   });
   host.dataset.categoryClickBound="true";
  }
@@ -482,6 +487,19 @@ function renderProducts(){
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
+document.getElementById("showAllProducts")?.addEventListener("click",()=>{
+ activeFilter="all";
+ searchInput.value="";
+ searchPanel.hidden=true;
+ searchInput.setAttribute("aria-expanded","false");
+ searchInput.removeAttribute("aria-activedescendant");
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));
+ document.querySelectorAll(".market-category-card[data-market-filter]").forEach(x=>{
+  x.classList.remove("is-active");
+  x.setAttribute("aria-pressed","false");
+ });
+ renderProducts();
+});
 searchInput.addEventListener("input",()=>{renderProducts();renderSearchSuggestions()});
 searchInput.addEventListener("focus",()=>{if(searchInput.value.trim())renderSearchSuggestions()});
 searchInput.addEventListener("keydown",e=>{
