@@ -588,3 +588,8 @@ main#mainContent{
   }
   .market-category-section .market-category-card:hover .market-category-art svg{transform:none!important}
 }
+
+/* Let the existing animated perimeter remain visible outside the image mask. */
+.market-category-section .market-category-card{overflow:visible!important}
+.market-category-section .market-category-art,
+.market-category-section .market-category-card::after{border-radius:inherit!important}
