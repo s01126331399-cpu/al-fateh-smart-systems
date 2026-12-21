@@ -344,3 +344,37 @@ main#mainContent{
   object-fit:cover!important;
   object-position:center!important;
 }
+
+
+/* Service-first tiles for categories that have no separate stocked products yet. */
+.market-category-service-contact{
+  display:block!important;
+  background:linear-gradient(145deg,#eaf5fc,#d7eaf7 58%,#eff8fc)!important;
+  border:1px solid #d0e2ef!important;
+  text-decoration:none!important;
+}
+.market-category-service-icon{
+  position:absolute!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  padding-bottom:12px!important;
+  color:#0c5791!important;
+  font:900 clamp(48px,6vw,82px)/1 Cairo,sans-serif!important;
+  opacity:.92;
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.85),rgba(218,238,249,.15) 66%,transparent 68%);
+}
+.market-category-service-contact:hover .market-category-service-icon{
+  color:#0789b5!important;
+  transform:scale(1.04);
+  transition:transform .2s,color .2s;
+}
+.market-category-section .market-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:850px){
+  .market-category-section .market-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .market-category-section .market-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .market-category-section .market-category-card{height:112px!important}
+  .market-category-service-icon{font-size:54px!important}
+}
