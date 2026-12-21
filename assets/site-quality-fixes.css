@@ -1,0 +1,39 @@
+/* Al-Fateh front-end quality fixes — loaded after all component stylesheets. */
+.product-image > span.product-image-zoom-icon{position:absolute!important;inset-inline-start:8px!important;inset-inline-end:auto!important;inset-block-end:8px!important;inset-block-start:auto!important;z-index:8!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;height:27px!important;min-width:0!important;min-height:27px!important;max-width:calc(100% - 16px)!important;padding:4px 8px!important;border:1px solid rgba(215,231,244,.95)!important;border-radius:18px!important;background:rgba(255,255,255,.96)!important;color:#082b70!important;font:800 9px/1.2 "Cairo",Tahoma,Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;box-shadow:0 2px 9px rgba(6,25,55,.12)!important;pointer-events:none!important}
+.product-image > span.product-image-zoom-icon b{display:inline!important;color:inherit!important;font:inherit!important;line-height:inherit!important}
+.product-image > span.product-image-zoom-icon svg{display:block!important;width:13px!important;height:13px!important;flex:0 0 13px!important}
+.product-photo-sprite,.product-image .product-photo-sprite,.search-suggestion .product-photo-sprite,.header-search-suggestions .product-photo-sprite,.pd-visual-column .product-photo-sprite,#productModal .product-photo-sprite,.image-zoom-content .product-photo-sprite{display:block!important;width:100%;height:100%;min-width:0;min-height:64px;background-color:#f3f8fc!important;background-image:var(--photo-image),url("./assets/product-placeholder.svg")!important;background-size:var(--photo-size,cover),cover!important;background-position:var(--photo-x,50%) var(--photo-y,50%),center!important;background-repeat:no-repeat,no-repeat!important}
+.search-suggestion .suggestion-thumb.product-photo-sprite,.header-search-suggestions .suggestion-thumb.product-photo-sprite{flex:0 0 58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important}
+.pd-visual-column .product-photo-sprite.detail-photo,#productModal .product-photo-sprite.detail-photo{width:100%!important;height:300px!important;min-height:300px!important;max-height:300px!important;background-size:var(--photo-size,cover),cover!important}
+#productModal .pd-visual-column{padding-top:68px!important}
+#productModal .detail-image-zoom{padding-bottom:54px!important}
+#productModal .detail-photo.product-photo-missing{padding:10px 10px 58px!important}
+#productModal .zoom-hint{right:10px!important;left:auto!important;bottom:9px!important;max-width:calc(100% - 20px)!important;white-space:nowrap!important}
+.market-header-search .header-search-suggestions{background:#082b54!important;border-color:rgba(132,194,225,.48)!important;color:#fff!important}
+.header-search-suggestions .search-panel-heading{color:#bdebf6!important}
+.header-search-suggestions .search-suggestion,.header-search-suggestions .search-service{background:transparent!important;color:#fff!important;border-color:rgba(206,229,245,.17)!important}
+.header-search-suggestions .search-suggestion:hover,.header-search-suggestions .search-service:hover{background:rgba(121,208,231,.13)!important}
+.header-search-suggestions .suggestion-copy strong,.header-search-suggestions .search-service strong{color:#fff!important}
+.header-search-suggestions .suggestion-copy small,.header-search-suggestions .search-service small{color:#d2e3f1!important}
+.header-search-suggestions .suggestion-price{color:#74e1f1!important;font-weight:900!important}
+.header-search-suggestions .search-no-match,.header-search-suggestions .search-quick-title{color:#f4f9ff!important}
+.header-search-suggestions .search-quick-filters button{border-color:rgba(160,218,238,.45)!important;background:#123f6b!important;color:#fff!important}
+#productModal .product-detail-modal>#closeProduct{display:grid!important;place-items:center!important;line-height:1!important;padding:0!important}
+#productModal .pd-visual-label{display:block!important;max-width:calc(100% - 48px);line-height:1.8!important}
+#productModal .pd-visual-top{gap:12px!important}
+#productModal .zoom-hint svg{width:13px!important;height:13px!important;margin-inline-start:4px}
+.qty-control button{display:inline-grid!important;place-items:center!important;align-self:center!important;padding:0!important;line-height:1!important;text-align:center!important;font-family:Arial,sans-serif!important;font-size:18px!important}
+#checkoutForm .payment-transfer[hidden]{display:none!important}
+.market-deals-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;width:100%!important;max-width:1450px!important;min-width:0!important}
+.market-deals-grid>.product-card{min-width:0!important;max-width:100%!important}
+#productsGrid.products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-width:0!important}
+@media(min-width:1600px){.market-deals-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(min-width:761px) and (max-width:1199px){#productsGrid.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){#productsGrid.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:410px){#productsGrid.products-grid,.market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#productsGrid.products-grid{gap:7px!important}}
+#alfatehSmartGuide{left:clamp(10px,1.5vw,20px)!important;bottom:clamp(10px,1.5vh,20px)!important}
+.floating-wa{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:clamp(10px,1.5vh,20px)!important}
+.support-float{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:82px!important}
+#afBackToTop{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:145px!important}
+body.smart-guide-open .floating-wa,body.smart-guide-open .support-float,body.smart-guide-open #afBackToTop,body.smart-guide-open .cart-dock{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:600px){#alfatehSmartGuide{left:10px!important;bottom:10px!important}.floating-wa{right:10px!important;bottom:10px!important}.support-float{right:10px!important;bottom:70px!important}#afBackToTop{right:10px!important;bottom:128px!important}}

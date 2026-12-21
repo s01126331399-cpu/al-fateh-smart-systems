@@ -50,18 +50,24 @@ const PRODUCTS=[
 {id:49,name:"بوابة Zigbee لاسلكية",model:"Zigbee Hub Wireless",brand:"Smart Home Solutions",cat:"accessory",label:"بوابة ذكية",price:4928,base:3520,desc:"بوابة Zigbee لتوصيل وإدارة الأجهزة الذكية المتوافقة.",specs:["Zigbee Hub","اتصال لاسلكي"],symbol:"⌁"},
 {id:50,name:"لوحة تحكم ذكية 8 بوصة",model:"Smart Control Panel 8",brand:"Smart Home Solutions",cat:"smart",label:"لوحة تحكم",price:31500,base:22500,desc:"لوحة تحكم مركزية للمنزل الذكي.",specs:["شاشة 8 بوصة","تحكم مركزي"],symbol:"▦"}
 ];
-let cart=[];try{cart=JSON.parse(localStorage.getItem("alfateh_cart")||"[]")}catch{cart=[]}
+let cart=[];
+try{
+ const savedCart=JSON.parse(localStorage.getItem("alfateh_cart")||"[]");
+ if(Array.isArray(savedCart))cart=savedCart.filter(item=>{
+  if(!item||!Number.isFinite(Number(item.id))||!PRODUCTS.some(product=>product.id===Number(item.id)))return false;
+  const qty=Number(item.qty);return Number.isFinite(qty)&&qty>0;
+ }).map(item=>({...item,id:Number(item.id),qty:Math.floor(Number(item.qty))})).filter(item=>item.qty>0);
+}catch{cart=[]}
 const DISCOUNT_PERCENT=10;
-if(!Array.isArray(cart))cart=[];
 function salePrice(p){if(!p||p.price==null||!Number.isFinite(Number(p.price)))return null;return Math.round(Number(p.price)*(100-DISCOUNT_PERCENT)/100)}
-cart=cart.map(item=>{const product=PRODUCTS.find(p=>p.id===Number(item.id));return product?{...product,...item,price:salePrice(product),originalPrice:product.price,discountPercent:DISCOUNT_PERCENT}:item;});
+cart=cart.map(item=>{const product=PRODUCTS.find(p=>p.id===Number(item.id));return product?{...product,...item,price:salePrice(product),originalPrice:product.price,discountPercent:DISCOUNT_PERCENT}:null;}).filter(Boolean);
 let activeFilter="all";
 const SERVICE_PRODUCT_FILTERS={
  "service-smart-home":["smart","accessory"],
  "service-surveillance":["cctv","recorders"],
  "service-access":["lock"],
  "service-intercom":["intercom"],
- "service-network":["smart","accessory"],
+ "service-network":[],
  "service-audio":["audio"]
 };
 function productMatchesActiveFilter(product,filter=activeFilter){
@@ -71,11 +77,11 @@ function productMatchesActiveFilter(product,filter=activeFilter){
 }
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
 const PRODUCT_PHOTO_GROUPS={
- locks:{file:"locks-model-sprite.webp",cols:6,rows:4,ids:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
- devices:{file:"../assets/products/devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
+ locks:{file:"products/locks-model-sprite.webp",cols:6,rows:4,ids:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
+ devices:{file:"assets/products/devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
 };
 const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
-const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"smart-products-catalog-sprite.webp",cols:4,rows:3,ids:[39,40,41,42,43,44,45,46,47,48,49,50]}};
+const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"products/smart-products-catalog-sprite.webp",cols:4,rows:3,ids:[39,40,41,42,43,44,45,46,47,48,49,50]}};
 const PRODUCT_CATALOG_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_CATALOG_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 const PRODUCT_PHOTO_FILES={28:"hik-ds2cd1321g0-i.webp",29:"hik-ds2cd1021g0-i.webp",30:"hik-ds2cd1063g2-liu.webp"};
 const EXACT_CATALOG_PHOTO_IDS=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,39,40,41,42,43,44,45,46,47,48,49,50]);
@@ -96,24 +102,26 @@ function productPhoto(p,cls="product-photo"){
  const safeName=escapeProductHtml(p.name);
  const safeModel=escapeProductHtml(p.model);
  const onError="this.onerror=null;this.src='./assets/product-placeholder.svg';this.classList.add('is-fallback');";
+ const eagerImage=/suggestion-thumb|detail-photo|zoom-photo/.test(cls);
+ const imageLoading=eagerImage?"eager":"lazy";
  if(EXACT_CATALOG_PHOTO_IDS.has(Number(p.id))){
   const fileId=String(p.id).padStart(2,"0");
-  return '<img class="'+cls+' product-photo product-photo-individual'+limitedCameraPhoto+'" src="./products/catalog-images/product-'+fileId+'.webp" alt="صورة المنتج '+safeName+'، موديل '+safeModel+'" loading="lazy" decoding="async" onerror="'+onError+'">';
+  return '<img class="'+cls+' product-photo product-photo-individual'+limitedCameraPhoto+'" src="./products/catalog-images/product-'+fileId+'.webp" alt="صورة المنتج '+safeName+'، موديل '+safeModel+'" loading="'+imageLoading+'" decoding="async" onerror="'+onError+'">';
  }
  const catalogMatch=PRODUCT_CATALOG_PHOTO_MAP[p.id];
  if(catalogMatch){
   const [group,index]=catalogMatch,sprite=PRODUCT_CATALOG_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
   const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
-  const style='--photo-image:url(./products/'+sprite.file+');--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
+  const style='--photo-image:url("./'+sprite.file+'");--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
   return '<div class="'+cls+' product-photo product-photo-sprite'+limitedCameraPhoto+'" role="img" aria-label="صورة الموديل '+safeName+' من كتالوج المورد" style="'+style+'"></div>';
  }
  const individual=PRODUCT_PHOTO_FILES[p.id];
- if(individual) return '<img class="'+cls+' product-photo product-photo-individual'+limitedCameraPhoto+'" src="./assets/products/'+individual+'" alt="صورة الموديل '+safeName+' من كتالوج الشركة المصنعة" loading="lazy" decoding="async" onerror="'+onError+'">';
+ if(individual) return '<img class="'+cls+' product-photo product-photo-individual'+limitedCameraPhoto+'" src="./assets/products/'+individual+'" alt="صورة الموديل '+safeName+' من كتالوج الشركة المصنعة" loading="'+imageLoading+'" decoding="async" onerror="'+onError+'">';
  const match=PRODUCT_PHOTO_MAP[p.id];
  if(!match)return productPhotoFallback(p,cls);
  const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
  const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
- const style='--photo-image:url(./products/'+sprite.file+');--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
+ const style='--photo-image:url("./'+sprite.file+'");--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
  return '<div class="'+cls+' product-photo product-photo-sprite'+limitedCameraPhoto+'" role="img" aria-label="صورة الموديل '+safeName+' من كتالوج المورد" style="'+style+'"></div>';
 }
 const grid=document.getElementById("productsGrid"),featuredGrid=document.getElementById("featuredDealsGrid");
@@ -136,7 +144,7 @@ function renderMarketCategories(){
   {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"أنظمة مراقبة للمنازل والشركات مع مشاهدة ومتابعة عن بُعد.",art:"surveillance"},
   {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل صوتي ومرئي مع الزوار وتحكم أفضل في الدخول.",art:"intercom"},
   {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"أقفال ذكية وأنظمة بصمة وكروت لتنظيم صلاحيات الدخول.",art:"smart-lock"},
-  {filter:"service-network",title:"الشبكات والواي فاي",caption:"أجهزة تحكم ذكي وحساسات وبوابات اتصال تعمل عبر Wi-Fi وZigbee.",art:"network-wifi"},
+  {filter:"service-network",title:"الشبكات والواي فاي",caption:"تصميم شبكات Wi-Fi وMesh وتغطية المساحات وتأسيس الكابلات حسب احتياج المكان.",art:"network-wifi"},
   {filter:"service-audio",title:"أنظمة الصوت والنداء العام",caption:"فلتر قسم أنظمة الصوت والنداء العام، واطلب تنفيذ النظام عند الحاجة.",art:"audio-systems"}
  ];
  host.innerHTML=categories.map(c=>{
@@ -153,9 +161,7 @@ function renderMarketCategories(){
   host.addEventListener("click",e=>{
    const button=e.target.closest("[data-market-filter]");if(!button)return;
    activeFilter=button.dataset.marketFilter;
-   searchInput.value="";
-   searchPanel.hidden=true;
-   searchInput.setAttribute("aria-expanded","false");
+   resetCatalogueSearch();
    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
    document.querySelectorAll(".market-category-card[data-market-filter]").forEach(x=>{
     const selected=x.dataset.marketFilter===activeFilter;
@@ -597,6 +603,10 @@ function renderProducts(){
  if(items.length){
   grid.innerHTML="";
   appendNextProductBatch();
+ }else if(activeFilter==="service-network"&&!hasQuery){
+  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات شبكات وواي فاي مسجلة في الكتالوج حاليًا.</b><span>ننفذ تصميم الشبكة وتغطية Wi-Fi وMesh وتأسيس الكابلات حسب مساحة المكان.</span><a href="#contact">اطلب الخدمة ←</a></div>';
+  currentRecommendationItems=[];
+  updateProductLoadSentinel();
  }else if(activeFilter==="service-audio"&&!hasQuery){
   grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>هنعرض لك منتجات متنوعة من باقي أقسام الفتح بالأسفل، ويمكنك طلب تنفيذ نظام الصوت مباشرة.</span><a href="#contact">اطلب الخدمة ←</a></div>';
   appendNextProductBatch();
@@ -619,14 +629,27 @@ if(productLoadSentinel&&"IntersectionObserver" in window){
   if(bounds.top<window.innerHeight+480)appendNextProductBatch();
  },{passive:true});
 }
-document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
+function resetCatalogueSearch(){
+ const headerInput=document.getElementById("headerProductSearch"),headerPanel=document.getElementById("headerSearchSuggestions");
+ searchInput.value="";searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant");
+ searchPanel.hidden=true;searchPanel.innerHTML="";
+ if(headerInput){headerInput.value="";headerInput.setAttribute("aria-expanded","false");}
+ if(headerPanel){headerPanel.hidden=true;headerPanel.innerHTML="";}
+ renderSearchSuggestions();
+}
+document.getElementById("filters").addEventListener("click",e=>{
+ const b=e.target.closest("[data-filter]");if(!b)return;
+ activeFilter=b.dataset.filter;resetCatalogueSearch();
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".market-category-card[data-market-filter]").forEach(x=>{
+  const selected=x.dataset.marketFilter===activeFilter;x.classList.toggle("is-active",selected);x.setAttribute("aria-pressed",String(selected));
+ });
+ renderProducts();
+});
 document.getElementById("showAllProducts")?.addEventListener("click",()=>{
  activeFilter="all";
- searchInput.value="";
- searchPanel.hidden=true;
- searchInput.setAttribute("aria-expanded","false");
- searchInput.removeAttribute("aria-activedescendant");
+ resetCatalogueSearch();
  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));
  document.querySelectorAll(".market-category-card[data-market-filter]").forEach(x=>{
   x.classList.remove("is-active");
@@ -750,10 +773,18 @@ function updateCart(){
  const summary=document.getElementById("cartSummary");
  summary.innerHTML=cart.length?`<div class="cart-summary-line"><span>إجمالي المنتجات بعد الخصم</span><strong>${priced.length?money(estimate):"لا يوجد"}</strong></div>${savings>0?`<div class="cart-summary-line cart-savings"><span>وفرت مع عروض الفتح</span><strong>${money(savings)}</strong></div>`:""}${unpriced.length?`<small>يوجد ${unpriced.length} منتج بسعر عند الطلب؛ سيتم تأكيد السعر والتوفر قبل اعتماد الطلب.</small>`:"<small>الإجمالي تقديري ويخضع لتأكيد التوفر وتفاصيل الطلب.</small>"}`:"";
 }
+const paymentTransferPanel=document.querySelector("#checkoutForm .payment-transfer");
+const paymentRadios=Array.from(document.querySelectorAll('#checkoutForm input[name="payment"]'));
+function syncPaymentTransfer(){
+ const selected=paymentRadios.find(radio=>radio.checked);
+ if(paymentTransferPanel)paymentTransferPanel.hidden=!(selected&&/instapay/i.test(selected.value));
+}
+paymentRadios.forEach(radio=>radio.addEventListener("change",syncPaymentTransfer));syncPaymentTransfer();
 document.getElementById("cartModal").addEventListener("click",async e=>{const cp=e.target.closest(".copy-transfer");if(cp){try{await navigator.clipboard.writeText("01011050361");cp.textContent="تم النسخ ✓"}catch{alert("رقم التحويل: 01011050361")}return}});
 document.getElementById("cartItems").addEventListener("click",e=>{const q=e.target.closest("[data-qty]");if(q){const item=cart.find(x=>x.id===Number(q.dataset.id));if(item){item.qty+=Number(q.dataset.qty);if(item.qty<1)cart=cart.filter(x=>x.id!==item.id);updateCart()}return}const b=e.target.closest("[data-remove]");if(b){cart=cart.filter(x=>x.id!==Number(b.dataset.remove));updateCart()}});
 const modal=document.getElementById("cartModal");let cartModalOpener=null;
 function openCartModal(opener){
+ if(pmodal.classList.contains("open"))closeProduct();
  cartModalOpener=opener||document.activeElement;
  modal.classList.add("open");
  modal.setAttribute("aria-hidden","false");

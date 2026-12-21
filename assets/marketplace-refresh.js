@@ -17,8 +17,9 @@
     if (!mainInput || !productSection) return;
 
     const revealCatalog = (focus = false) => {
-      productSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      if (focus) window.setTimeout(() => mainInput.focus({ preventScroll: true }), 350);
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.requestAnimationFrame(() => productSection.scrollIntoView({ behavior, block: 'start' }));
+      if (focus) window.setTimeout(() => mainInput.focus({ preventScroll: true }), 450);
     };
 
     const mirrorToCatalog = (value) => {

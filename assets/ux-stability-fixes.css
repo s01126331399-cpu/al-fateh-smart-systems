@@ -195,7 +195,7 @@ img,svg,video{max-width:100%}
 .product-image .product-photo-sprite,
 .pd-visual-column .product-photo-sprite,
 .image-zoom-content .product-photo-sprite{
-  background-image:var(--photo-image),url("./product-placeholder.svg")!important;
+  background-image:var(--photo-image),url("./assets/product-placeholder.svg")!important;
   background-size:var(--photo-size),cover!important;
   background-position:var(--photo-x,50%) var(--photo-y,50%),center!important;
   background-repeat:no-repeat!important;
