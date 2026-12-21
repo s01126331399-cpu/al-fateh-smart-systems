@@ -60,7 +60,9 @@ const SERVICE_PRODUCT_FILTERS={
  "service-smart-home":["smart","accessory"],
  "service-surveillance":["cctv","recorders"],
  "service-access":["lock"],
- "service-intercom":["intercom"]
+ "service-intercom":["intercom"],
+ "service-network":["smart","accessory"],
+ "service-audio":["audio"]
 };
 function productMatchesActiveFilter(product,filter=activeFilter){
  if(filter==="all")return true;
@@ -117,19 +119,18 @@ function productCardHTML(p,featured=false){
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
  const categories=[
-  {filter:"service-smart-home",title:"المنزل الذكي",caption:"تحكم في الإضاءة والأجهزة والستائر والسيناريوهات من موبايلك.",art:"smart-home",action:"products"},
-  {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"أنظمة مراقبة للمنازل والشركات مع مشاهدة ومتابعة عن بُعد.",art:"surveillance",action:"products"},
-  {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل صوتي ومرئي مع الزوار وتحكم أفضل في الدخول.",art:"intercom",action:"products"},
-  {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"أقفال ذكية وأنظمة بصمة وكروت لتنظيم صلاحيات الدخول.",art:"smart-lock",action:"products"},
-  {title:"الشبكات والواي فاي",caption:"تصميم وتنفيذ الشبكات والكابلات وتغطية لاسلكية مستقرة.",art:"network-wifi",action:"contact"},
-  {title:"أنظمة الصوت والنداء العام",caption:"حلول صوتية للمساجد والمنشآت وقاعات الاجتماعات.",art:"audio-systems",action:"contact"}
+  {filter:"service-smart-home",title:"المنزل الذكي",caption:"تحكم في الإضاءة والأجهزة والستائر والسيناريوهات من موبايلك.",art:"smart-home"},
+  {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"أنظمة مراقبة للمنازل والشركات مع مشاهدة ومتابعة عن بُعد.",art:"surveillance"},
+  {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل صوتي ومرئي مع الزوار وتحكم أفضل في الدخول.",art:"intercom"},
+  {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"أقفال ذكية وأنظمة بصمة وكروت لتنظيم صلاحيات الدخول.",art:"smart-lock"},
+  {filter:"service-network",title:"الشبكات والواي فاي",caption:"أجهزة تحكم ذكي وحساسات وبوابات اتصال تعمل عبر Wi-Fi وZigbee.",art:"network-wifi"},
+  {filter:"service-audio",title:"أنظمة الصوت والنداء العام",caption:"فلتر قسم أنظمة الصوت والنداء العام، واطلب تنفيذ النظام عند الحاجة.",art:"audio-systems"}
  ];
  host.innerHTML=categories.map(c=>{
-  const isContact=c.action==="contact";
-  const tag=isContact?"a":"button";
-  const attrs=isContact?'href="#contact"':('type="button" data-market-filter="'+c.filter+'" aria-pressed="'+String(activeFilter===c.filter)+'"');
-  const actionText=isContact?"اطلب الخدمة":"شاهد المنتجات";
-  return '<'+tag+' class="market-category-card'+(isContact?' market-category-service-contact':'')+'" '+attrs+' aria-label="'+(isContact?"اطلب تنفيذ خدمة ":"تصفح منتجات ")+c.title+'">'+
+  const tag="button";
+  const attrs='type="button" data-market-filter="'+c.filter+'" aria-pressed="'+String(activeFilter===c.filter)+'"';
+  const actionText="شاهد المنتجات";
+  return '<'+tag+' class="market-category-card" '+attrs+' aria-label="تصفّح منتجات '+c.title+'">'+
    '<span class="market-category-art" aria-hidden="true"><svg viewBox="0 0 420 270" focusable="false" aria-hidden="true"><use href="./assets/category-artwork.svg#art-'+c.art+'"></use></svg></span>'+
    '<span class="market-category-card-copy"><strong class="market-category-card-title">'+c.title+'</strong><small class="market-category-card-caption">'+c.caption+'</small></span>'+
    '<span class="market-category-card-action"><b>'+actionText+'</b><i aria-hidden="true">←</i></span>'+
@@ -483,7 +484,7 @@ function renderProducts(){
  else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const items=ranked.map(x=>x.p);
  document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج";
- grid.innerHTML=items.map(p=>productCardHTML(p,false)).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
+ grid.innerHTML=items.map(p=>productCardHTML(p,false)).join("")||(activeFilter==="service-audio"&&!hasQuery?'<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>يمكنك طلب تنفيذ نظام الصوت والنداء العام مباشرة من فريق الفتح.</span><a href="#contact">اطلب الخدمة ←</a></div>':'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>');
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");

@@ -1,0 +1,35 @@
+/* Clear empty state for a valid category with no catalogue entries yet. */
+.market-collection .category-empty-state{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:150px;
+  padding:24px 16px;
+  border:1px dashed #b9cbd9;
+  border-radius:14px;
+  background:#f7fafc;
+  color:#31506d;
+  text-align:center;
+}
+.market-collection .category-empty-state b{
+  color:#17395f;
+  font:900 15px/1.7 "Cairo",Tahoma,Arial,sans-serif;
+}
+.market-collection .category-empty-state span{
+  color:#6d8295;
+  font:700 11px/1.8 "Cairo",Tahoma,Arial,sans-serif;
+}
+.market-collection .category-empty-state a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:3px;
+  padding:8px 15px;
+  border-radius:20px;
+  background:#0b4c88;
+  color:#fff;
+  text-decoration:none;
+  font:900 10px "Cairo",Tahoma,Arial,sans-serif;
+}
