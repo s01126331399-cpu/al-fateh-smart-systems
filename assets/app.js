@@ -55,7 +55,19 @@ const DISCOUNT_PERCENT=10;
 if(!Array.isArray(cart))cart=[];
 function salePrice(p){if(!p||p.price==null||!Number.isFinite(Number(p.price)))return null;return Math.round(Number(p.price)*(100-DISCOUNT_PERCENT)/100)}
 cart=cart.map(item=>{const product=PRODUCTS.find(p=>p.id===Number(item.id));return product?{...product,...item,price:salePrice(product),originalPrice:product.price,discountPercent:DISCOUNT_PERCENT}:item;});
-let activeFilter="all";let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
+let activeFilter="all";
+const SERVICE_PRODUCT_FILTERS={
+ "service-smart-home":["smart","accessory"],
+ "service-surveillance":["cctv","recorders"],
+ "service-access":["lock"],
+ "service-intercom":["intercom"]
+};
+function productMatchesActiveFilter(product,filter=activeFilter){
+ if(filter==="all")return true;
+ const categories=SERVICE_PRODUCT_FILTERS[filter];
+ return categories?categories.includes(product.cat):product.cat===filter;
+}
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
 const PRODUCT_PHOTO_GROUPS={
  locks:{file:"locks-model-sprite.webp",cols:6,rows:4,ids:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
  devices:{file:"devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
@@ -104,19 +116,32 @@ function productCardHTML(p,featured=false){
 }
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
- // Every category tile below uses one of the 34 exact-model images extracted from the supplier catalogues.
+ // Main product groups mirror Al-Fateh's services; only real catalogue items are shown.
  const categories=[
-  {id:2,filter:"lock",title:"أقفال DNAKE الذكية"},
-  {id:17,filter:"lock",title:"أقفال SHS الذكية"},
-  {id:39,filter:"smart",title:"مفاتيح لمس ذكية"},
-  {id:42,filter:"smart",title:"قواطع Wi-Fi ذكية"},
-  {id:47,filter:"accessory",title:"حساسات الأبواب"},
-  {id:50,filter:"smart",title:"لوحات التحكم الذكية"}
+  {id:50,filter:"service-smart-home",title:"المنزل الذكي",action:"products"},
+  {id:30,filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",action:"products"},
+  {id:38,filter:"service-intercom",title:"الإنتركم والجرس المرئي",action:"products"},
+  {id:2,filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",action:"products"},
+  {title:"الشبكات والواي فاي",icon:"⌁",action:"contact"},
+  {title:"أنظمة الصوت والنداء العام",icon:"♫",action:"contact"}
  ];
  host.innerHTML=categories.map(c=>{
+  if(c.action==="contact"){
+   return '<a class="market-category-card market-category-service-contact" href="#contact" aria-label="اطلب تجهيز خدمة '+c.title+'"><i class="market-category-service-icon" aria-hidden="true">'+c.icon+'</i><strong>'+c.title+'</strong><span>اطلب تجهيز الخدمة ←</span></a>';
+  }
   const p=PRODUCTS.find(x=>x.id===c.id);if(!p)return "";
-  return '<button class="market-category-card" type="button" data-market-filter="'+c.filter+'" aria-label="تصفح '+c.title+'">'+productPhoto(p,"market-category-photo")+'<strong>'+c.title+'</strong><span>تسوق القسم ←</span></button>';
+  return '<button class="market-category-card" type="button" data-market-filter="'+c.filter+'" aria-label="تصفح منتجات '+c.title+'">'+productPhoto(p,"market-category-photo")+'<strong>'+c.title+'</strong><span>تصفح المنتجات ←</span></button>';
  }).join("");
+ host.addEventListener("click",e=>{
+  const button=e.target.closest("[data-market-filter]");if(!button)return;
+  activeFilter=button.dataset.marketFilter;
+  searchInput.value="";
+  searchPanel.hidden=true;
+  searchInput.setAttribute("aria-expanded","false");
+  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
+ });
 }
 function renderFeaturedDeals(){
  if(!featuredGrid)return;
@@ -284,11 +309,11 @@ function getSmartSearchResults(query,limit=6){
   const exactModels=PRODUCTS.filter(p=>{
    const model=normalizeSearchText(p.model).replace(/\s/g,"");
    return model===compactQuery||model.includes(compactQuery);
-  }).filter(p=>activeFilter==="all"||p.cat===activeFilter);
+  }).filter(p=>productMatchesActiveFilter(p));
   if(exactModels.length)return exactModels.slice(0,limit).map(p=>({p,score:1000}));
  }
  return PRODUCTS.map((p,index)=>({p,score:searchProductScore(index,q)}))
-  .filter(x=>x.score>0&&(activeFilter==="all"||x.p.cat===activeFilter))
+  .filter(x=>x.score>0&&productMatchesActiveFilter(x.p))
   .sort((a,b)=>b.score-a.score||a.p.id-b.p.id).slice(0,limit);
 }
 const SERVICE_SEARCH_GROUPS=[
@@ -348,7 +373,7 @@ function renderSearchSuggestions(){
   content+=services.map(({service})=>'<button type="button" class="search-service" role="option" aria-selected="false" id="search-service-'+service.id+'" data-service-pick="'+service.id+'"><span class="service-suggestion-icon">↗</span><span><strong>'+service.title+'</strong><small>اطلب معاينة أو عرض سعر للخدمة</small></span><b>استفسر</b></button>').join("");
  }
  if(!results.length&&!services.length){
-  const quick=[["cctv","الكاميرات"],["recorders","أجهزة التسجيل"],["lock","الأقفال"],["smart","المنزل الذكي"],["intercom","الإنتركم"],["accessory","الحساسات"]];
+  const quick=[["service-smart-home","المنزل الذكي"],["service-surveillance","الكاميرات والتسجيل"],["service-access","الأقفال الذكية"],["service-intercom","الإنتركم"]];
   content='<div class="search-no-match">مش لاقيين نتيجة مطابقة — جرّب اسم الماركة أو رقم الموديل أو كلمة أقرب.</div><div class="search-quick-title">تصفح الأقسام</div><div class="search-quick-filters">'+quick.map(x=>'<button type="button" data-search-filter="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
  }
  panel.innerHTML=content;panel.hidden=false;input.setAttribute("aria-expanded","true");
@@ -439,7 +464,7 @@ function renderProductDetail(p){
 }
 function renderProducts(){
  const query=document.getElementById("productSearch").value.trim(),hasQuery=Boolean(normalizeSearchText(query));
- let ranked=PRODUCTS.map((p,index)=>({p,score:hasQuery?searchProductScore(index,query):0})).filter(x=>(activeFilter==="all"||x.p.cat===activeFilter)&&(!hasQuery||x.score>0));
+ let ranked=PRODUCTS.map((p,index)=>({p,score:hasQuery?searchProductScore(index,query):0})).filter(x=>productMatchesActiveFilter(x.p)&&(!hasQuery||x.score>0));
  const sort=document.getElementById("productSort").value;
  if(sort==="price-low")ranked.sort((a,b)=>(salePrice(a.p)??Infinity)-(salePrice(b.p)??Infinity)||b.score-a.score);
  else if(sort==="price-high")ranked.sort((a,b)=>(salePrice(b.p)??-1)-(salePrice(a.p)??-1)||b.score-a.score);
