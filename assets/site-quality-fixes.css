@@ -37,3 +37,74 @@
 #afBackToTop{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:145px!important}
 body.smart-guide-open .floating-wa,body.smart-guide-open .support-float,body.smart-guide-open #afBackToTop,body.smart-guide-open .cart-dock{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 @media(max-width:600px){#alfatehSmartGuide{left:10px!important;bottom:10px!important}.floating-wa{right:10px!important;bottom:10px!important}.support-float{right:10px!important;bottom:70px!important}#afBackToTop{right:10px!important;bottom:128px!important}}
+
+
+/* P0: hidden guide panel must never paint or intercept page clicks. */
+#alfatehSmartGuide .asg-panel[hidden],
+.asg-panel[hidden]{
+  display:none!important;
+  pointer-events:none!important;
+}
+#alfatehSmartGuide .asg-panel:not([hidden]){pointer-events:auto}
+
+/* P0: fit all first-step options without a nested scrolling area. */
+#alfatehSmartGuide .asg-panel{
+  height:auto!important;
+  max-height:min(780px,calc(100dvh - 88px))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+#alfatehSmartGuide .asg-content{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding:15px 18px!important;
+}
+#alfatehSmartGuide .asg-options{gap:6px!important}
+#alfatehSmartGuide .asg-option{
+  justify-content:flex-start!important;
+  gap:8px!important;
+  padding:9px 12px!important;
+  line-height:1.55!important;
+}
+#alfatehSmartGuide .asg-option>span{
+  margin-inline-start:0!important;
+  flex:0 0 18px!important;
+}
+#alfatehSmartGuide .asg-foot{margin-top:auto}
+@media(max-height:760px){
+  #alfatehSmartGuide .asg-panel{max-height:calc(100dvh - 76px)!important}
+  #alfatehSmartGuide .asg-content{padding-block:10px!important}
+  #alfatehSmartGuide .asg-step h3{font-size:17px!important;margin-block:5px!important}
+  #alfatehSmartGuide .asg-step>p{margin-bottom:10px!important}
+  #alfatehSmartGuide .asg-option{padding-block:7px!important;font-size:10px!important}
+  #alfatehSmartGuide .asg-foot{padding-block:8px!important}
+}
+
+/* P1: strong dark headings and legible secondary copy on the white search dropdown. */
+#headerSearchSuggestions{
+  background:#fff!important;
+  color:#183653!important;
+  border-color:#cbdde9!important;
+}
+#headerSearchSuggestions .search-panel-heading,
+#headerSearchSuggestions .search-panel-heading.service-heading{
+  color:#103b63!important;
+  background:#eef6fa!important;
+  font-weight:900!important;
+}
+#headerSearchSuggestions .suggestion-copy strong,
+#headerSearchSuggestions .search-service strong{color:#173d61!important}
+#headerSearchSuggestions .suggestion-copy small,
+#headerSearchSuggestions .search-service small{color:#526b82!important}
+#headerSearchSuggestions .suggestion-price{color:#087553!important;font-weight:900!important}
+
+/* P2: eighteen priced offer cards form six full rows of three on desktop. */
+.market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:1600px){
+  .market-deals-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}

@@ -112,7 +112,7 @@ function productPhoto(p,cls="product-photo"){
  if(catalogMatch){
   const [group,index]=catalogMatch,sprite=PRODUCT_CATALOG_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
   const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
-  const style='--photo-image:url("./'+sprite.file+'");--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
+  const style='--photo-image:url(./'+sprite.file+');--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
   return '<div class="'+cls+' product-photo product-photo-sprite'+limitedCameraPhoto+'" role="img" aria-label="صورة الموديل '+safeName+' من كتالوج المورد" style="'+style+'"></div>';
  }
  const individual=PRODUCT_PHOTO_FILES[p.id];
@@ -121,7 +121,7 @@ function productPhoto(p,cls="product-photo"){
  if(!match)return productPhotoFallback(p,cls);
  const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
  const x=sprite.cols>1?col/(sprite.cols-1)*100:0,y=sprite.rows>1?row/(sprite.rows-1)*100:0;
- const style='--photo-image:url("./'+sprite.file+'");--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
+ const style='--photo-image:url(./'+sprite.file+');--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
  return '<div class="'+cls+' product-photo product-photo-sprite'+limitedCameraPhoto+'" role="img" aria-label="صورة الموديل '+safeName+' من كتالوج المورد" style="'+style+'"></div>';
 }
 const grid=document.getElementById("productsGrid"),featuredGrid=document.getElementById("featuredDealsGrid");
