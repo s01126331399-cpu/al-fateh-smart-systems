@@ -125,3 +125,47 @@
 @media(prefers-reduced-motion:reduce){
   .product-card::before,.amazon-card::before,.market-category-card::before,.service-card::before{animation:none}
 }
+
+
+/* Follow-up layout: full-width hero, featured deals before category tiles,
+   and a true perimeter-only animated border around each card. */
+.market-home-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.market-home-main{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%;
+}
+.market-hero-categories{display:none!important}
+
+/* Keep the spectrum ring behind card content, aligned to all four edges. */
+.product-card,.amazon-card,.market-category-card,.service-card{
+  position:relative!important;
+  isolation:isolate;
+  border:2px solid transparent!important;
+}
+.product-card::before,.amazon-card::before,.market-category-card::before,.service-card::before{
+  inset:0!important;
+  z-index:0!important;
+  padding:2px!important;
+  opacity:1!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background:conic-gradient(from 0deg,#17c9e8,#526bff,#a855f7,#f0448b,#ffad33,#35c99a,#17c9e8)!important;
+  animation:alFatehSpectrumFrame 7s linear infinite!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+}
+.product-card>*,.amazon-card>*,.service-card>*{
+  position:relative;
+  z-index:1;
+}
+.market-category-card .market-category-photo{z-index:1!important}
+.market-category-card strong,.market-category-card span{z-index:2!important}
+.product-card:hover::before,.amazon-card:hover::before,.market-category-card:hover::before,.service-card:hover::before{
+  padding:2px!important;
+  opacity:1!important;
+}
