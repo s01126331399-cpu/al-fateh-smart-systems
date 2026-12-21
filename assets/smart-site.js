@@ -29,6 +29,15 @@
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
 
+    const footer = document.querySelector('footer');
+    if (footer && 'IntersectionObserver' in window) {
+      const footerObserver = new IntersectionObserver((entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        document.body.classList.toggle('footer-visible', visible);
+      }, { threshold: 0.01, rootMargin: '0px 0px -12% 0px' });
+      footerObserver.observe(footer);
+    }
+
     // Highlight the navigation item for the section currently in view.
     const nav = document.getElementById('mainNav');
     const navLinks = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
