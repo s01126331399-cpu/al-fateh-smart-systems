@@ -70,7 +70,7 @@ function productMatchesActiveFilter(product,filter=activeFilter){
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem("alfateh_favs")||"[]")}catch{favorites=[]}
 const PRODUCT_PHOTO_GROUPS={
  locks:{file:"locks-model-sprite.webp",cols:6,rows:4,ids:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
- devices:{file:"devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
+ devices:{file:"../assets/products/devices-model-sprite.webp",cols:5,rows:5,ids:[23,24,25,26,27,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]}
 };
 const PRODUCT_PHOTO_MAP=Object.fromEntries(Object.entries(PRODUCT_PHOTO_GROUPS).flatMap(([group,data])=>data.ids.map((id,index)=>[id,[group,index]])));
 const PRODUCT_CATALOG_PHOTO_GROUPS={smart:{file:"smart-products-catalog-sprite.webp",cols:4,rows:3,ids:[39,40,41,42,43,44,45,46,47,48,49,50]}};
