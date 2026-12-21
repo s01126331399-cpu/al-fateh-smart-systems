@@ -474,6 +474,39 @@ function renderProductDetail(p){
   '</div>'+
  '</div>';
 }
+const PRODUCT_BATCH_SIZE=12;
+let currentFilteredProductItems=[];
+let visibleProductCount=0;
+const productLoadSentinel=document.getElementById("productLoadSentinel");
+let productLoadObserver=null;
+
+function updateProductLoadSentinel(){
+ if(!productLoadSentinel)return;
+ const total=currentFilteredProductItems.length;
+ if(!total){
+  productLoadSentinel.hidden=true;
+  productLoadSentinel.textContent="";
+  return;
+ }
+ productLoadSentinel.hidden=false;
+ if(visibleProductCount<total){
+  productLoadSentinel.textContent="انزل لأسفل لعرض المزيد من المنتجات";
+  productLoadSentinel.dataset.state="more";
+ }else{
+  productLoadSentinel.textContent="تم عرض جميع المنتجات في هذا القسم";
+  productLoadSentinel.dataset.state="done";
+ }
+}
+
+function appendNextProductBatch(){
+ if(!grid||visibleProductCount>=currentFilteredProductItems.length)return;
+ const nextItems=currentFilteredProductItems.slice(visibleProductCount,visibleProductCount+PRODUCT_BATCH_SIZE);
+ if(!nextItems.length)return;
+ grid.insertAdjacentHTML("beforeend",nextItems.map(p=>productCardHTML(p,false)).join(""));
+ visibleProductCount+=nextItems.length;
+ updateProductLoadSentinel();
+}
+
 function renderProducts(){
  const query=document.getElementById("productSearch").value.trim(),hasQuery=Boolean(normalizeSearchText(query));
  let ranked=PRODUCTS.map((p,index)=>({p,score:hasQuery?searchProductScore(index,query):0})).filter(x=>productMatchesActiveFilter(x.p)&&(!hasQuery||x.score>0));
@@ -482,9 +515,30 @@ function renderProducts(){
  else if(sort==="price-high")ranked.sort((a,b)=>(salePrice(b.p)??-1)-(salePrice(a.p)??-1)||b.score-a.score);
  else if(sort==="name")ranked.sort((a,b)=>a.p.name.localeCompare(b.p.name,"ar"));
  else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
- const items=ranked.map(x=>x.p);
+ currentFilteredProductItems=ranked.map(x=>x.p);
+ visibleProductCount=0;
+ const items=currentFilteredProductItems;
  document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج";
- grid.innerHTML=items.map(p=>productCardHTML(p,false)).join("")||(activeFilter==="service-audio"&&!hasQuery?'<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>يمكنك طلب تنفيذ نظام الصوت والنداء العام مباشرة من فريق الفتح.</span><a href="#contact">اطلب الخدمة ←</a></div>':'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>');
+ if(items.length){
+  grid.innerHTML="";
+  appendNextProductBatch();
+ }else{
+  grid.innerHTML=activeFilter==="service-audio"&&!hasQuery?'<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>يمكنك طلب تنفيذ نظام الصوت والنداء العام مباشرة من فريق الفتح.</span><a href="#contact">اطلب الخدمة ←</a></div>':'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
+  updateProductLoadSentinel();
+ }
+}
+
+if(productLoadSentinel&&"IntersectionObserver" in window){
+ productLoadObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting))appendNextProductBatch();
+ },{root:null,rootMargin:"480px 0px",threshold:0});
+ productLoadObserver.observe(productLoadSentinel);
+}else if(productLoadSentinel){
+ window.addEventListener("scroll",()=>{
+  if(productLoadSentinel.hidden)return;
+  const bounds=productLoadSentinel.getBoundingClientRect();
+  if(bounds.top<window.innerHeight+480)appendNextProductBatch();
+ },{passive:true});
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");

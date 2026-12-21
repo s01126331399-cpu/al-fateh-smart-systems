@@ -1,0 +1,36 @@
+/* Infinite scroll status below filtered product cards */
+.market-collection .product-load-sentinel{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin:18px auto 8px;
+  padding:8px 14px;
+  color:#71869a;
+  font:800 10px/1.7 "Cairo",Tahoma,Arial,sans-serif;
+  text-align:center;
+  transition:opacity .2s;
+}
+.market-collection .product-load-sentinel[hidden]{
+  display:none!important;
+}
+.market-collection .product-load-sentinel[data-state="more"]::before{
+  content:"";
+  width:7px;
+  height:7px;
+  margin-inline-end:8px;
+  border-radius:50%;
+  background:#1595ba;
+  box-shadow:0 0 0 4px rgba(21,149,186,.12);
+}
+.market-collection .product-load-sentinel[data-state="done"]{
+  color:#9aa9b7;
+  font-size:9px;
+}
+@media(max-width:600px){
+  .market-collection .product-load-sentinel{
+    min-height:38px;
+    margin:12px auto 5px;
+    font-size:9px;
+  }
+}
