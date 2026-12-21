@@ -116,32 +116,38 @@ function productCardHTML(p,featured=false){
 }
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
- // Main product groups mirror Al-Fateh's services; only real catalogue items are shown.
  const categories=[
-  {id:50,filter:"service-smart-home",title:"المنزل الذكي",action:"products"},
-  {id:30,filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",action:"products"},
-  {id:38,filter:"service-intercom",title:"الإنتركم والجرس المرئي",action:"products"},
-  {id:2,filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",action:"products"},
-  {title:"الشبكات والواي فاي",icon:"⌁",action:"contact"},
-  {title:"أنظمة الصوت والنداء العام",icon:"♫",action:"contact"}
+  {filter:"service-smart-home",title:"المنزل الذكي",caption:"إضاءة وستائر وتحكم ذكي",art:"smart-home",action:"products"},
+  {filter:"service-surveillance",title:"كاميرات المراقبة والتسجيل",caption:"كاميرات وأجهزة تسجيل",art:"surveillance",action:"products"},
+  {filter:"service-intercom",title:"الإنتركم والجرس المرئي",caption:"تواصل مرئي وتحكم في الدخول",art:"intercom",action:"products"},
+  {filter:"service-access",title:"الأقفال الذكية والتحكم في الدخول",caption:"بصمة ووجه وفتح عن بُعد",art:"smart-lock",action:"products"},
+  {title:"الشبكات والواي فاي",caption:"تغطية قوية وشبكات مستقرة",art:"network-wifi",action:"contact"},
+  {title:"أنظمة الصوت والنداء العام",caption:"سماعات وحلول صوت متكاملة",art:"audio-systems",action:"contact"}
  ];
  host.innerHTML=categories.map(c=>{
-  if(c.action==="contact"){
-   return '<a class="market-category-card market-category-service-contact" href="#contact" aria-label="اطلب تجهيز خدمة '+c.title+'"><i class="market-category-service-icon" aria-hidden="true">'+c.icon+'</i><strong>'+c.title+'</strong><span>اطلب تجهيز الخدمة ←</span></a>';
-  }
-  const p=PRODUCTS.find(x=>x.id===c.id);if(!p)return "";
-  return '<button class="market-category-card" type="button" data-market-filter="'+c.filter+'" aria-label="تصفح منتجات '+c.title+'">'+productPhoto(p,"market-category-photo")+'<strong>'+c.title+'</strong><span>تصفح المنتجات ←</span></button>';
+  const isContact=c.action==="contact";
+  const tag=isContact?"a":"button";
+  const attrs=isContact?'href="#contact"':('type="button" data-market-filter="'+c.filter+'"');
+  const actionText=isContact?"اطلب الخدمة":"تصفح الموديلات";
+  return '<'+tag+' class="market-category-card'+(isContact?' market-category-service-contact':'')+'" '+attrs+' aria-label="'+(isContact?"اطلب تنفيذ خدمة ":"تصفح منتجات ")+c.title+'">'+
+   '<span class="market-category-art" aria-hidden="true"><svg viewBox="0 0 420 270" focusable="false" aria-hidden="true"><use href="./assets/category-artwork.svg#art-'+c.art+'"></use></svg></span>'+
+   '<span class="market-category-card-copy"><strong class="market-category-card-title">'+c.title+'</strong><small class="market-category-card-caption">'+c.caption+'</small></span>'+
+   '<span class="market-category-card-action"><b>'+actionText+'</b><i aria-hidden="true">←</i></span>'+
+  '</'+tag+'>';
  }).join("");
- host.addEventListener("click",e=>{
-  const button=e.target.closest("[data-market-filter]");if(!button)return;
-  activeFilter=button.dataset.marketFilter;
-  searchInput.value="";
-  searchPanel.hidden=true;
-  searchInput.setAttribute("aria-expanded","false");
-  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
-  renderProducts();
-  document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
- });
+ if(host.dataset.categoryClickBound!=="true"){
+  host.addEventListener("click",e=>{
+   const button=e.target.closest("[data-market-filter]");if(!button)return;
+   activeFilter=button.dataset.marketFilter;
+   searchInput.value="";
+   searchPanel.hidden=true;
+   searchInput.setAttribute("aria-expanded","false");
+   document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
+   renderProducts();
+   document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  host.dataset.categoryClickBound="true";
+ }
 }
 function renderFeaturedDeals(){
  if(!featuredGrid)return;
