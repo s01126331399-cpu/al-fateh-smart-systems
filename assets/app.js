@@ -121,7 +121,7 @@ function renderMarketCategories(){
 function renderFeaturedDeals(){
  if(!featuredGrid)return;
  // Featured cards intentionally use exact-model catalogue photos, not generic category imagery.
- const ids=[2,15,39,47,50];
+ const ids=[2,15,39,47,50,1,3,4,5,12,18,21,26,30,33,36,42,45,49];
  featuredGrid.innerHTML=ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&salePrice(p)!==null).map(p=>productCardHTML(p,true)).join("");
 }
 const money=n=>new Intl.NumberFormat("ar-EG").format(n)+" جنيه";
