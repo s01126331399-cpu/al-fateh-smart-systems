@@ -92,7 +92,7 @@ function productPhoto(p,cls="product-photo"){
   return `<div class="${cls} product-photo product-photo-sprite${limitedCameraPhoto}" role="img" aria-label="صورة الموديل ${p.name} من كتالوج المورد" style="${style}"></div>`;
  }
  const individual=PRODUCT_PHOTO_FILES[p.id];
- if(individual) return `<img class="${cls} product-photo product-photo-individual${limitedCameraPhoto}" src="./products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
+ if(individual) return `<img class="${cls} product-photo product-photo-individual${limitedCameraPhoto}" src="./assets/products/${individual}" alt="صورة الموديل ${p.name} من كتالوج Hikvision" loading="lazy" decoding="async">`;
  const match=PRODUCT_PHOTO_MAP[p.id];
  if(!match) return `<div class="${cls} product-photo-missing" role="img" aria-label="لا تتوفر صورة مطابقة للموديل ${p.name}"><span>الصورة غير متاحة</span><small>لم تتوفر صورة مطابقة للموديل في الكتالوج المرفوع</small></div>`;
  const [group,index]=match,sprite=PRODUCT_PHOTO_GROUPS[group],col=index%sprite.cols,row=Math.floor(index/sprite.cols);
@@ -144,7 +144,7 @@ function renderMarketCategories(){
    searchInput.setAttribute("aria-expanded","false");
    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
    renderProducts();
-   document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
+   document.getElementById("products").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   });
   host.dataset.categoryClickBound="true";
  }
@@ -477,7 +477,7 @@ function renderProducts(){
  else if(sort==="name")ranked.sort((a,b)=>a.p.name.localeCompare(b.p.name,"ar"));
  else ranked.sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const items=ranked.map(x=>x.p);
- document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":PRODUCTS.length+" منتج";
+ document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج";
  grid.innerHTML=items.map(p=>productCardHTML(p,false)).join("")||'<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();if(searchInput.value.trim())renderSearchSuggestions()});
