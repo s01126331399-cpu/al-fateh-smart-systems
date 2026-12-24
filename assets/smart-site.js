@@ -44,19 +44,28 @@
     const sections = navLinks
       .map(link => document.querySelector(link.getAttribute('href')))
       .filter(Boolean);
-    if ('IntersectionObserver' in window && sections.length) {
-      const navObserver = new IntersectionObserver(entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
+    if (sections.length) {
+      const syncActiveSection = () => {
+        const marker = (header?.getBoundingClientRect().height || 0) + 125;
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= marker) current = section;
+          else break;
+        }
         navLinks.forEach(link => {
-          const active = link.getAttribute('href') === '#' + visible.target.id;
+          const active = link.getAttribute('href') === '#' + current.id;
           if (active) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
-      }, { rootMargin: '-28% 0px -58% 0px', threshold: [0, .15, .35, .6] });
-      sections.forEach(section => navObserver.observe(section));
+      };
+      let navTicking = false;
+      window.addEventListener('scroll', () => {
+        if (navTicking) return;
+        navTicking = true;
+        window.requestAnimationFrame(() => { syncActiveSection(); navTicking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', syncActiveSection, { passive: true });
+      syncActiveSection();
     }
 
     // Reveal important section content progressively. Existing product-card and service-card
@@ -85,10 +94,10 @@
           entry.target.classList.add('af-visible');
           revealObserver.unobserve(entry.target);
         });
-      }, { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+      }, { threshold: .02, rootMargin: '0px 0px 80px 0px' });
       targets.forEach((element, index) => {
         element.classList.add('af-reveal');
-        element.style.transitionDelay = (Math.min(index % 4, 3) * 65) + 'ms';
+        element.style.transitionDelay = '0ms';
         revealObserver.observe(element);
       });
     }
