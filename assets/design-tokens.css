@@ -1,0 +1,7 @@
+:root{
+ --af-navy:#092b62;--af-deep:#061a3b;--af-cyan:#26b6cf;--af-surface:#f5f8fc;
+ --af-white:#fff;--af-ink:#132b49;--af-muted:#63758c;--af-line:#dfe8f1;
+ --af-radius:16px;--af-shadow:0 12px 32px rgba(6,26,59,.08);
+ --brand-primary:var(--af-navy);--brand-deep:var(--af-deep);--brand-accent:var(--af-cyan);
+ --mf-navy:var(--af-navy);--mf-blue:#174b86;--mf-cyan:var(--af-cyan);--mf-ink:var(--af-ink);--mf-muted:var(--af-muted);--mf-line:var(--af-line);--mf-soft:var(--af-surface)
+}
