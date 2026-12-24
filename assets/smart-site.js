@@ -44,6 +44,7 @@
     const sections = navLinks
       .map(link => document.querySelector(link.getAttribute('href')))
       .filter(Boolean);
+    sections.sort((a, b) => a === b ? 0 : (a.compareDocumentPosition(b) & 4 ? -1 : 1));
     if (sections.length) {
       const syncActiveSection = () => {
         const marker = (header?.getBoundingClientRect().height || 0) + 125;
