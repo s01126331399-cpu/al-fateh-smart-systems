@@ -3,8 +3,8 @@
 
   // Add or edit each official page URL here. Leave it empty until the company page is confirmed.
   const SOCIAL_LINKS = [
-    { id: 'facebook', label: 'فيسبوك', url: '' },
-    { id: 'instagram', label: 'إنستغرام', url: '' },
+    { id: 'facebook', label: 'فيسبوك', url: 'https://www.facebook.com/alfathsmartsystem0' },
+    { id: 'instagram', label: 'إنستغرام', url: 'https://www.instagram.com/alfathsmart2030/' },
     { id: 'youtube', label: 'يوتيوب', url: '' },
     { id: 'tiktok', label: 'تيك توك', url: '' }
   ];
