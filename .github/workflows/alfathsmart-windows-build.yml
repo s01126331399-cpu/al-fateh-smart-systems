@@ -3,12 +3,8 @@ name: AlFathSmart Windows EXE Build
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
     tags:
       - "v*"
-    paths:
-      - "desktop-app/AlFathSmart/**"
 
 permissions:
   contents: write
@@ -33,19 +29,24 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Validate source package
+      - name: Restore desktop source archive
+        working-directory: ${{ github.workspace }}
+        run: |
+          $sourceArchive = Join-Path $env:GITHUB_WORKSPACE "desktop-app\AlFathSmart-source-v2.7.2.zip"
+          if (Test-Path $sourceArchive) {
+            Expand-Archive -LiteralPath $sourceArchive -DestinationPath $env:GITHUB_WORKSPACE -Force
+          }
+
+      - name: Validate customer source package
         run: |
           if (-not (Test-Path "src-tauri/Cargo.toml")) {
-            throw "Desktop source is missing. Upload the AlFathSmart source package into desktop-app/AlFathSmart first."
-          }
-          if (-not (Test-Path "tools/license-center/src-tauri/Cargo.toml")) {
-            throw "License Center source is missing."
+            throw "Desktop source is missing. The source archive must be placed at desktop-app/AlFathSmart-source-v2.7.2.zip."
           }
           if (-not (Test-Path "src-tauri/icons/icon.ico")) {
-            throw "Client Windows icon is missing."
+            throw "Customer Windows icon is missing."
           }
-          if (-not (Test-Path "tools/license-center/src-tauri/icons/icon.ico")) {
-            throw "License Center Windows icon is missing."
+          if (-not (Test-Path "ui/index.html")) {
+            throw "Customer offline UI is missing."
           }
 
       - name: Install Rust stable for MSVC
@@ -58,7 +59,6 @@ jobs:
         with:
           workspaces: |
             desktop-app/AlFathSmart/src-tauri -> target
-            desktop-app/AlFathSmart/tools/license-center/src-tauri -> target
 
       - name: Install NSIS
         run: |
@@ -119,21 +119,8 @@ jobs:
       - name: Run client Rust tests
         run: cargo test --manifest-path .\src-tauri\Cargo.toml
 
-      - name: Run License Center Rust tests
-        run: cargo test --manifest-path .\tools\license-center\src-tauri\Cargo.toml
-
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
-
-      - name: Build License Center EXE installer
-        run: |
-          Push-Location .\tools\license-center\src-tauri
-          try {
-            cargo tauri build --bundles nsis
-            if ($LASTEXITCODE -ne 0) { throw "License Center EXE build failed." }
-          } finally {
-            Pop-Location
-          }
 
       - name: Build AlFathSmart customer EXE installer
         run: |
@@ -152,14 +139,9 @@ jobs:
 
           $client = Get-ChildItem ".\src-tauri\target\release\bundle\nsis" -Filter "*.exe" -File -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
-          $center = Get-ChildItem ".\tools\license-center\src-tauri\target\release\bundle\nsis" -Filter "*.exe" -File -ErrorAction SilentlyContinue |
-            Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
           if (-not $client) { throw "Customer AlFathSmart EXE installer was not produced." }
-          if (-not $center) { throw "License Center EXE installer was not produced." }
-
           Copy-Item $client.FullName (Join-Path $dist "AlFathSmart-Setup.exe") -Force
-          Copy-Item $center.FullName (Join-Path $dist "AlFathSmart-License-Center-Setup.exe") -Force
 
           $lines = Get-ChildItem $dist -Filter "*.exe" -File | ForEach-Object {
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -188,5 +170,4 @@ jobs:
           generate_release_notes: true
           files: |
             desktop-app/AlFathSmart/dist/AlFathSmart-Windows/AlFathSmart-Setup.exe
-            desktop-app/AlFathSmart/dist/AlFathSmart-Windows/AlFathSmart-License-Center-Setup.exe
             desktop-app/AlFathSmart/dist/AlFathSmart-Windows/SHA256SUMS.txt
