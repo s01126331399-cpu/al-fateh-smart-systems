@@ -796,7 +796,52 @@ document.querySelectorAll("[data-market-open-cart]").forEach(button=>{
  button.addEventListener("click",()=>openCartModal(button));
 });
 function closeCart(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(cartModalOpener&&typeof cartModalOpener.focus==="function")cartModalOpener.focus()}document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeProduct()}});document.getElementById("closeCart").onclick=closeCart;modal.addEventListener("click",e=>{if(e.target===modal)closeCart()});
-document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("أضف منتجًا واحدًا على الأقل.");return}const d=new FormData(e.currentTarget);const lines=cart.map(x=>"- "+x.name+" | الكمية: "+x.qty+" | السعر قبل الخصم: "+(x.originalPrice!=null?money(x.originalPrice):"غير محدد")+" | سعر الوحدة بعد الخصم: "+(x.price!=null?money(x.price):"السعر عند الطلب")+" | الإجمالي: "+(x.price!=null?money(x.price*x.qty):"عند الطلب")).join("\n");const estimate=cart.filter(x=>x.price!=null).reduce((sum,x)=>sum+x.price*x.qty,0);const hasUnpriced=cart.some(x=>x.price==null);const totalLine="\n\nخصم 10% مطبق على معظم الأصناف المسعرة.\nإجمالي المنتجات ذات السعر المعلن بعد الخصم: "+money(estimate)+(hasUnpriced?"\nتوجد منتجات أخرى بسعر عند الطلب.":"") +"\n(الإجمالي تقديري ويحتاج تأكيد الشركة)";const msg="طلب شراء من موقع الفتح\n\n"+lines+totalLine+"\n\nالاسم: "+d.get("customer")+"\nالهاتف: "+d.get("phone")+"\nالمنطقة: "+d.get("area")+"\nالعنوان: "+d.get("address")+"\nطريقة الدفع: "+d.get("payment")+"\nملاحظات: "+(d.get("notes")||"لا توجد")+"\n\nيرجى تأكيد إجمالي الفاتورة والتوافر.";window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank","noopener")});
+const ORDER_SUPABASE_URL="https://cbbmwisiggxgjwjdmxdx.supabase.co";
+const ORDER_SUPABASE_KEY="sb_publishable_FJnkGd8Wks87qXgOtPR-4A_r60qFi4G";
+const orderDb=window.supabase?.createClient?window.supabase.createClient(ORDER_SUPABASE_URL,ORDER_SUPABASE_KEY):null;
+function createOrderNumber(){
+ const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);
+ const suffix=Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+ return "AF-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+suffix;
+}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!cart.length){alert("أضف منتجًا واحدًا على الأقل.");return}
+ const form=e.currentTarget,d=new FormData(form),orderNumber=createOrderNumber();
+ const lines=cart.map(x=>"- "+x.name+" | الموديل: "+(x.model||"—")+" | الكمية: "+x.qty+" | سعر الوحدة: "+(x.price!=null?money(x.price):"السعر عند الطلب")+" | الإجمالي: "+(x.price!=null?money(x.price*x.qty):"عند الطلب")).join("\n");
+ const estimate=cart.filter(x=>x.price!=null).reduce((sum,x)=>sum+Number(x.price)*x.qty,0);
+ const hasUnpriced=cart.some(x=>x.price==null);
+ const payload={
+  order_number:orderNumber,
+  customer_name:String(d.get("customer")||"").trim(),
+  phone:String(d.get("phone")||"").trim(),
+  area:String(d.get("area")||"").trim(),
+  address:String(d.get("address")||"").trim(),
+  payment_method:String(d.get("payment")||"").trim(),
+  notes:String(d.get("notes")||"").trim(),
+  items:cart.map(x=>({product_id:x.id,name:x.name,model:x.model||"",brand:x.brand||"",quantity:x.qty,unit_price:x.price==null?null:Number(x.price)})),
+  estimated_total:Number(estimate.toFixed(2))
+ };
+ const popup=window.open("about:blank","_blank");
+ let saved=false;
+ if(orderDb){
+  try{const {error}=await orderDb.from("orders").insert(payload);if(error)throw error;saved=true}
+  catch(err){console.warn("Order database save failed; WhatsApp fallback remains available.",err)}
+ }
+ const msg="طلب شراء من موقع شركة الفتح للأنظمة الذكية"+
+  (saved?"\nرقم الطلب: "+orderNumber:"\nتنبيه: لم يتم تسجيل رقم طلب آلي؛ يرجى تأكيد استلام الطلب مع خدمة العملاء.")+
+  "\n\n"+lines+
+  "\n\nإجمالي المنتجات ذات السعر المعلن بعد الخصم: "+money(estimate)+
+  (hasUnpriced?"\nتوجد منتجات أخرى بسعر عند الطلب.":"")+
+  "\nالإجمالي تقديري ويحتاج تأكيد الشركة."+
+  "\n\nالاسم: "+payload.customer_name+"\nالهاتف: "+payload.phone+
+  "\nالمنطقة: "+payload.area+"\nالعنوان: "+payload.address+
+  "\nطريقة الدفع: "+payload.payment_method+"\nملاحظات: "+(payload.notes||"لا توجد")+
+  (saved?"\n\nتم تسجيل الطلب مبدئيًا، وسيتم تأكيد التوفر والسعر النهائي من الشركة.":"\n\nيرجى تسجيل الطلب يدويًا وتأكيد استلامه.");
+ const waUrl="https://wa.me/201011050361?text="+encodeURIComponent(msg);
+ if(popup&&!popup.closed)popup.location.href=waUrl;else window.location.href=waUrl;
+ if(saved)console.info("Al-Fateh order saved:",orderNumber);
+});
 document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`طلب عرض سعر جديد من الموقع\nالاسم: ${d.get("name")}\nالموبايل: ${d.get("phone")}\nالخدمة: ${d.get("service")}\nالتفاصيل: ${d.get("details")||"لا توجد"}`;window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank")});
 document.getElementById("trackingForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg="استعلام عن حالة طلب من موقع الفتح\nرقم الطلب: "+d.get("orderId")+"\nرقم الموبايل: "+d.get("phone")+"\nيرجى إفادتي بآخر حالة للطلب.";window.open("https://wa.me/201011050361?text="+encodeURIComponent(msg),"_blank","noopener")});
 const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
