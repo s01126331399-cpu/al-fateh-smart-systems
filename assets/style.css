@@ -6028,3 +6028,16 @@ button,input,select,textarea{font-family:"Cairo",sans-serif}
  .footer-grid{grid-template-columns:1fr}
  .contact-direct .contact-value{font-size:10px}
 }
+
+
+/* Best-seller row and final interaction polish */
+.market-bestsellers{width:min(100% - 32px,1440px);margin:18px auto 30px;padding:18px;border:1px solid var(--af-line);border-radius:18px;background:#fff;box-shadow:var(--af-shadow)}
+.market-bestsellers-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.market-bestsellers-heading>div>span{color:var(--af-cyan);font-size:10px;font-weight:900}
+.market-bestsellers-heading h2{margin:3px 0;color:var(--af-navy);font-size:22px;font-weight:900}
+.market-bestsellers-heading p{margin:0;color:var(--af-muted);font-size:11px}
+.market-bestsellers-heading>a{flex:0 0 auto;color:var(--af-navy);font-size:12px;font-weight:900}
+.market-bestsellers-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+#alfatehSmartGuide{left:22px!important;right:auto!important;bottom:22px!important}
+#alfatehSmartGuide .asg-launcher{box-shadow:0 8px 24px rgba(6,26,59,.22)}
+@media(max-width:760px){.market-bestsellers{width:calc(100% - 20px);padding:12px}.market-bestsellers-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.market-bestsellers-heading h2{font-size:18px}.market-bestsellers-heading>a{font-size:10px}}
