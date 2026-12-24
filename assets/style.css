@@ -5642,3 +5642,389 @@ body.footer-visible #afBackToTop{
 @media(prefers-reduced-motion:reduce){
   #alfatehSmartGuide,.floating-wa,.support-float,.cart-dock,#afBackToTop{transition:none!important}
 }
+
+
+/* Consolidated from assets/site-quality-fixes.css */
+/* Al-Fateh front-end quality fixes — loaded after all component stylesheets. */
+.product-image > span.product-image-zoom-icon{position:absolute!important;inset-inline-start:8px!important;inset-inline-end:auto!important;inset-block-end:8px!important;inset-block-start:auto!important;z-index:8!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;height:27px!important;min-width:0!important;min-height:27px!important;max-width:calc(100% - 16px)!important;padding:4px 8px!important;border:1px solid rgba(215,231,244,.95)!important;border-radius:18px!important;background:rgba(255,255,255,.96)!important;color:#082b70!important;font:800 9px/1.2 "Cairo",Tahoma,Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;box-shadow:0 2px 9px rgba(6,25,55,.12)!important;pointer-events:none!important}
+.product-image > span.product-image-zoom-icon b{display:inline!important;color:inherit!important;font:inherit!important;line-height:inherit!important}
+.product-image > span.product-image-zoom-icon svg{display:block!important;width:13px!important;height:13px!important;flex:0 0 13px!important}
+.product-photo-sprite,.product-image .product-photo-sprite,.search-suggestion .product-photo-sprite,.header-search-suggestions .product-photo-sprite,.pd-visual-column .product-photo-sprite,#productModal .product-photo-sprite,.image-zoom-content .product-photo-sprite{display:block!important;width:100%;height:100%;min-width:0;min-height:64px;background-color:#f3f8fc!important;background-image:var(--photo-image),url("./assets/product-placeholder.svg")!important;background-size:var(--photo-size,cover),cover!important;background-position:var(--photo-x,50%) var(--photo-y,50%),center!important;background-repeat:no-repeat,no-repeat!important}
+.search-suggestion .suggestion-thumb.product-photo-sprite,.header-search-suggestions .suggestion-thumb.product-photo-sprite{flex:0 0 58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important}
+.pd-visual-column .product-photo-sprite.detail-photo,#productModal .product-photo-sprite.detail-photo{width:100%!important;height:300px!important;min-height:300px!important;max-height:300px!important;background-size:var(--photo-size,cover),cover!important}
+#productModal .pd-visual-column{padding-top:68px!important}
+#productModal .detail-image-zoom{padding-bottom:54px!important}
+#productModal .detail-photo.product-photo-missing{padding:10px 10px 58px!important}
+#productModal .zoom-hint{right:10px!important;left:auto!important;bottom:9px!important;max-width:calc(100% - 20px)!important;white-space:nowrap!important}
+.market-header-search .header-search-suggestions{background:#082b54!important;border-color:rgba(132,194,225,.48)!important;color:#fff!important}
+.header-search-suggestions .search-panel-heading{color:#bdebf6!important}
+.header-search-suggestions .search-suggestion,.header-search-suggestions .search-service{background:transparent!important;color:#fff!important;border-color:rgba(206,229,245,.17)!important}
+.header-search-suggestions .search-suggestion:hover,.header-search-suggestions .search-service:hover{background:rgba(121,208,231,.13)!important}
+.header-search-suggestions .suggestion-copy strong,.header-search-suggestions .search-service strong{color:#fff!important}
+.header-search-suggestions .suggestion-copy small,.header-search-suggestions .search-service small{color:#d2e3f1!important}
+.header-search-suggestions .suggestion-price{color:#74e1f1!important;font-weight:900!important}
+.header-search-suggestions .search-no-match,.header-search-suggestions .search-quick-title{color:#f4f9ff!important}
+.header-search-suggestions .search-quick-filters button{border-color:rgba(160,218,238,.45)!important;background:#123f6b!important;color:#fff!important}
+#productModal .product-detail-modal>#closeProduct{display:grid!important;place-items:center!important;line-height:1!important;padding:0!important}
+#productModal .pd-visual-label{display:block!important;max-width:calc(100% - 48px);line-height:1.8!important}
+#productModal .pd-visual-top{gap:12px!important}
+#productModal .zoom-hint svg{width:13px!important;height:13px!important;margin-inline-start:4px}
+.qty-control button{display:inline-grid!important;place-items:center!important;align-self:center!important;padding:0!important;line-height:1!important;text-align:center!important;font-family:Arial,sans-serif!important;font-size:18px!important}
+#checkoutForm .payment-transfer[hidden]{display:none!important}
+.market-deals-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;width:100%!important;max-width:1450px!important;min-width:0!important}
+.market-deals-grid>.product-card{min-width:0!important;max-width:100%!important}
+#productsGrid.products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-width:0!important}
+@media(min-width:1600px){.market-deals-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(min-width:761px) and (max-width:1199px){#productsGrid.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){#productsGrid.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:410px){#productsGrid.products-grid,.market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#productsGrid.products-grid{gap:7px!important}}
+#alfatehSmartGuide{left:clamp(10px,1.5vw,20px)!important;bottom:clamp(10px,1.5vh,20px)!important}
+.floating-wa{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:clamp(10px,1.5vh,20px)!important}
+.support-float{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:82px!important}
+#afBackToTop{left:auto!important;right:clamp(10px,1.5vw,20px)!important;bottom:145px!important}
+body.smart-guide-open .floating-wa,body.smart-guide-open .support-float,body.smart-guide-open #afBackToTop,body.smart-guide-open .cart-dock{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:600px){#alfatehSmartGuide{left:10px!important;bottom:10px!important}.floating-wa{right:10px!important;bottom:10px!important}.support-float{right:10px!important;bottom:70px!important}#afBackToTop{right:10px!important;bottom:128px!important}}
+
+
+/* P0: hidden guide panel must never paint or intercept page clicks. */
+#alfatehSmartGuide .asg-panel[hidden],
+.asg-panel[hidden]{
+  display:none!important;
+  pointer-events:none!important;
+}
+#alfatehSmartGuide .asg-panel:not([hidden]){pointer-events:auto}
+
+/* P0: fit all first-step options without a nested scrolling area. */
+#alfatehSmartGuide .asg-panel{
+  height:auto!important;
+  max-height:min(780px,calc(100dvh - 88px))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+#alfatehSmartGuide .asg-content{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding:15px 18px!important;
+}
+#alfatehSmartGuide .asg-options{gap:6px!important}
+#alfatehSmartGuide .asg-option{
+  justify-content:flex-start!important;
+  gap:8px!important;
+  padding:9px 12px!important;
+  line-height:1.55!important;
+}
+#alfatehSmartGuide .asg-option>span{
+  margin-inline-start:0!important;
+  flex:0 0 18px!important;
+}
+#alfatehSmartGuide .asg-foot{margin-top:auto}
+@media(max-height:760px){
+  #alfatehSmartGuide .asg-panel{max-height:calc(100dvh - 76px)!important}
+  #alfatehSmartGuide .asg-content{padding-block:10px!important}
+  #alfatehSmartGuide .asg-step h3{font-size:17px!important;margin-block:5px!important}
+  #alfatehSmartGuide .asg-step>p{margin-bottom:10px!important}
+  #alfatehSmartGuide .asg-option{padding-block:7px!important;font-size:10px!important}
+  #alfatehSmartGuide .asg-foot{padding-block:8px!important}
+}
+
+/* P1: strong dark headings and legible secondary copy on the white search dropdown. */
+#headerSearchSuggestions{
+  background:#fff!important;
+  color:#183653!important;
+  border-color:#cbdde9!important;
+}
+#headerSearchSuggestions .search-panel-heading,
+#headerSearchSuggestions .search-panel-heading.service-heading{
+  color:#103b63!important;
+  background:#eef6fa!important;
+  font-weight:900!important;
+}
+#headerSearchSuggestions .suggestion-copy strong,
+#headerSearchSuggestions .search-service strong{color:#173d61!important}
+#headerSearchSuggestions .suggestion-copy small,
+#headerSearchSuggestions .search-service small{color:#526b82!important}
+#headerSearchSuggestions .suggestion-price{color:#087553!important;font-weight:900!important}
+
+/* P2: eighteen priced offer cards form six full rows of three on desktop. */
+.market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:1600px){
+  .market-deals-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+
+/* P3: one compact, consistent size for every product tile in catalogue and deals. */
+#productsGrid.products-grid,
+.products-grid,
+.market-deals-grid{
+  width:100%!important;
+  max-width:1250px!important;
+  margin-inline:auto!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:156px!important;
+  align-items:stretch!important;
+  gap:9px!important;
+}
+.product-card,
+.market-deals-grid>.product-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  height:156px!important;
+  min-height:156px!important;
+  max-height:156px!important;
+}
+.product-image-area,
+.market-deals-grid .product-image-area,
+.camera-product-card .product-image-area{
+  box-sizing:border-box!important;
+  flex:0 0 68px!important;
+  height:68px!important;
+  min-height:68px!important;
+  max-height:68px!important;
+  padding:3px!important;
+  overflow:hidden!important;
+}
+.product-image{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+}
+.product-image .product-photo-individual,
+.product-image .product-photo-sprite,
+.product-image .product-photo-limited-resolution{
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:1px!important;
+}
+.product-info,
+.market-deals-grid .product-info{
+  box-sizing:border-box!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:4px 6px 5px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+}
+.product-brand{
+  flex:0 0 9px!important;
+  height:9px!important;
+  min-height:9px!important;
+  max-height:9px!important;
+  margin:0!important;
+  font-size:6.5px!important;
+  line-height:9px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+}
+.product-info h3{
+  flex:0 0 22px!important;
+  height:22px!important;
+  min-height:22px!important;
+  max-height:22px!important;
+  margin:1px 0 2px!important;
+  font-size:8px!important;
+  line-height:1.4!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+}
+.product-price-line{
+  flex:0 0 17px!important;
+  height:17px!important;
+  min-height:17px!important;
+  max-height:17px!important;
+  margin:0 0 2px!important;
+  gap:4px!important;
+  overflow:hidden!important;
+}
+.product-price-line .sale-price{
+  font-size:10px!important;
+  line-height:17px!important;
+}
+.product-price-line del{
+  font-size:6.5px!important;
+  line-height:17px!important;
+}
+.quote-price{font-size:8px!important}
+.product-actions{
+  flex:0 0 21px!important;
+  height:21px!important;
+  min-height:21px!important;
+  max-height:21px!important;
+  margin:auto 0 0!important;
+  gap:3px!important;
+}
+.product-actions .add-btn,
+.product-actions .whatsapp-buy-btn{
+  min-width:0!important;
+  min-height:21px!important;
+  height:21px!important;
+  max-height:21px!important;
+  padding:2px!important;
+  border-radius:5px!important;
+  font-size:6.5px!important;
+  line-height:1!important;
+}
+@media(min-width:1600px){
+  #productsGrid.products-grid,
+  .products-grid,
+  .market-deals-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(min-width:761px) and (max-width:1199px){
+  #productsGrid.products-grid,
+  .products-grid,
+  .market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  #productsGrid.products-grid,
+  .products-grid,
+  .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+@media(max-width:410px){
+  #productsGrid.products-grid,
+  .products-grid,
+  .market-deals-grid{gap:7px!important}
+}
+
+
+/* Consolidated from assets/design-tokens.css */
+:root{
+ --af-navy:#092b62;--af-deep:#061a3b;--af-cyan:#26b6cf;--af-surface:#f5f8fc;
+ --af-white:#fff;--af-ink:#132b49;--af-muted:#63758c;--af-line:#dfe8f1;
+ --af-radius:16px;--af-shadow:0 12px 32px rgba(6,26,59,.08);
+ --brand-primary:var(--af-navy);--brand-deep:var(--af-deep);--brand-accent:var(--af-cyan);
+ --mf-navy:var(--af-navy);--mf-blue:#174b86;--mf-cyan:var(--af-cyan);--mf-ink:var(--af-ink);--mf-muted:var(--af-muted);--mf-line:var(--af-line);--mf-soft:var(--af-surface)
+}
+
+
+/* Consolidated from assets/site-system.css */
+/* Unified Al-Fateh responsive design layer */
+html{scroll-padding-top:104px;overflow-x:clip}
+body{font-family:"Cairo",sans-serif;background:var(--af-surface);color:var(--af-ink);overflow-x:clip}
+button,input,select,textarea{font-family:"Cairo",sans-serif}
+.site-header{background:var(--af-deep);border-color:rgba(255,255,255,.12);color:#fff;min-height:76px;gap:14px;padding:8px clamp(14px,3vw,42px)}
+.site-header .brand{background:transparent;box-shadow:none}
+.site-header .brand-logo{width:116px;height:58px;object-fit:contain;background:transparent;mix-blend-mode:screen}
+.site-header nav{gap:clamp(9px,1.1vw,17px)}
+.site-header nav a{font-size:14px;color:#e4edf8;font-weight:700;padding:10px 2px}
+.site-header nav a:hover,.site-header nav a[aria-current=location]{color:#5cdaea}
+.market-header-search{height:46px}
+.market-header-search input{font-size:13px;color:#142b48}
+.market-header-search button{font-size:13px;min-height:36px;padding-inline:18px}
+.site-header .header-cta{font-size:14px;min-height:44px;padding:11px 16px;background:var(--af-cyan);color:var(--af-deep)}
+.site-header .header-cta span{color:var(--af-deep)}
+.market-category-nav{background:#fff;gap:clamp(10px,2vw,26px)}
+.market-category-nav a{font-size:12px}
+.cashier-wide-section{width:100%;margin:20px auto 16px;padding:0 clamp(12px,3vw,40px)}
+#cashier-program{width:100%;max-width:1440px;margin:0 auto!important;padding:0!important;font-family:"Cairo",sans-serif!important}
+#cashier-program>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:center;gap:26px;padding:clamp(18px,2.6vw,34px)!important;border-radius:20px!important;min-height:0;box-shadow:var(--af-shadow)}
+#cashier-program h2{font:900 clamp(20px,2.2vw,30px)/1.5 "Cairo",sans-serif!important}
+#cashier-program p{font:500 14px/1.9 "Cairo",sans-serif!important}
+#cashier-program>div>div:last-child>div{min-height:76px}
+.deals-standalone{width:min(100% - 32px,1440px);margin:16px auto 30px;padding:18px;border:1px solid var(--af-line);border-radius:20px;background:#fff;box-shadow:var(--af-shadow)}
+.market-deals-heading{margin-bottom:16px}
+.market-deals-heading h2{font-size:clamp(19px,2vw,25px);color:var(--af-navy)}
+.market-deals-heading p{font-size:12px;color:var(--af-muted)}
+.market-deals-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+.product-card,.amazon-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:flex;flex-direction:column}
+.product-image-area{height:auto!important;min-height:0!important;aspect-ratio:4/3;overflow:hidden;position:relative}
+.product-image{width:100%;height:100%;min-height:0!important;display:grid;place-items:center;padding:12px}
+.product-image img,.product-photo-individual{width:100%;height:100%;object-fit:contain;object-position:center}
+.product-photo-sprite{width:100%;height:100%;background-size:var(--photo-size);background-position:var(--photo-x) var(--photo-y);background-repeat:no-repeat}
+.product-info{padding:16px!important;display:flex;flex:1;flex-direction:column;gap:7px}
+.product-info h3{font-size:14px;line-height:1.55}
+.product-info p{font-size:11px;line-height:1.7;min-height:0}
+.product-price-line{margin-top:auto}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.product-actions button{min-height:38px;padding:8px 9px;font:800 11px "Cairo",sans-serif;border-radius:9px;white-space:normal}
+.product-actions .whatsapp-buy-btn,.whatsapp-buy-btn{background:#16a56b!important;color:#fff!important;border:1px solid #16a56b!important}
+.product-actions .add-btn{background:#eaf7fa;color:var(--af-navy);border:1px solid #c7eaf0}
+.product-actions .quote-price{display:inline-flex;padding:6px 10px;border:1px solid #d6a34a;border-radius:8px;background:#fff;color:#8b641e;font-size:11px}
+.product-image-zoom-icon{position:absolute;right:10px;bottom:9px;top:auto;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:20px;background:rgba(6,26,59,.88);color:#fff;font:700 10px "Cairo",sans-serif;opacity:0;transition:opacity .2s}
+.product-image-area:hover .product-image-zoom-icon,.product-image-zoom-icon:focus-visible{opacity:1}
+.product-image-zoom-icon svg{width:13px;height:13px}
+.product-photo-missing{width:100%;height:100%;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,#f5f9fc,#e8f2f8);color:var(--af-navy)}
+.product-photo-missing svg{width:38px;height:38px;color:var(--af-cyan)}
+.product-photo-missing b{font:900 12px "Cairo",sans-serif;letter-spacing:1px}
+.product-photo-missing small{font-size:10px;color:var(--af-muted)}
+.store-toolbar{background:#fff;color:var(--af-ink);border-color:var(--af-line);padding:16px}
+.store-search,.store-search input,.search-helper,.store-results-head,.store-sidebar{color:var(--af-ink)}
+.store-search input{font-size:14px!important;color:#172e4b!important}
+.store-search input::placeholder{color:#788ba0!important}
+.store-sidebar .filter{font-size:12px;color:#29415e;background:#fff;border-color:#d7e2ed}
+.store-sidebar .filter.active{background:var(--af-navy);color:#fff}
+.contact-direct{display:grid;grid-template-columns:minmax(0,1fr);max-width:560px}
+.contact-direct a{width:100%;min-width:0;gap:12px}
+.contact-direct .contact-value{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block;font-size:clamp(10px,1vw,13px)}
+.contact-direct a:has(.contact-value){justify-content:flex-start}
+.site-footer{display:block!important;padding:38px clamp(16px,4vw,60px) 18px!important;background:var(--af-deep)!important;color:#eaf2fb!important}
+.footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1.2fr .8fr;gap:30px;max-width:1440px;margin:0 auto 28px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.footer-column h3{margin:0 0 7px;color:#6cdeea;font:900 15px "Cairo",sans-serif}
+.footer-column a,.footer-column span{color:#d7e4f1;font:500 12px/1.8 "Cairo",sans-serif}
+.footer-column a:hover{color:#6cdeea}
+.footer-about .brand-logo{width:145px;height:70px;object-fit:contain;background:transparent;mix-blend-mode:screen}
+.footer-about p{max-width:290px;color:#c5d5e6;font-size:12px;line-height:2}
+.footer-contact a[dir=ltr]{direction:ltr;white-space:nowrap}
+.footer-social-links{display:flex;flex-wrap:wrap;gap:9px}
+.footer-support-link{margin-top:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#eaf2fb;font:700 11px "Cairo",sans-serif;cursor:pointer}
+.footer-bottom{display:flex;justify-content:space-between;gap:12px;max-width:1440px;margin:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);color:#9fb3c8;font-size:10px}
+.floating-wa{right:22px!important;left:auto!important;bottom:22px!important;background:#16a56b!important}
+#alfatehSmartGuide{left:22px!important;right:auto!important}
+#afBackToTop{right:22px;left:auto}
+.tracking-section,.tracking-wrap>div,.tracking-form{opacity:1!important;filter:none!important;transform:none!important}
+.af-reveal{transition-duration:.22s!important;transition-delay:0ms!important}
+.product-recommendations-divider{display:none!important}
+#productLoadSentinel{display:flex;justify-content:center;padding:16px}
+#productLoadSentinel button{min-height:42px;padding:9px 24px;border:1px solid var(--af-navy);border-radius:10px;background:#fff;color:var(--af-navy);font:800 13px "Cairo",sans-serif;cursor:pointer}
+@media(max-width:1050px){
+ .site-header{grid-template-columns:110px minmax(180px,1fr) auto;gap:10px}
+ .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap}
+ .market-header-search{grid-column:2}
+ .site-header .header-cta{grid-column:3}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .site-header{display:flex;flex-wrap:wrap;min-height:0;padding:8px 12px;gap:9px}
+ .site-header .brand{width:82px;min-width:82px;flex:0 0 82px}
+ .site-header .brand-logo{width:80px;height:46px}
+ .market-header-search{order:3;flex:1 0 100%;height:42px}
+ .site-header .header-cta{margin-inline-start:auto;font-size:12px;padding:8px 10px;min-height:38px}
+ .site-header nav{display:none;order:4;flex:1 0 100%;grid-column:auto;grid-row:auto;flex-direction:column;align-items:stretch;gap:0;background:#0a234b;padding:8px 12px;border-radius:12px}
+ .site-header nav.open{display:flex}
+ .site-header nav a{font-size:14px;padding:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+ .site-header .menu-toggle{display:block;color:#fff;order:2}
+ .market-category-nav{justify-content:flex-start}
+ .cashier-wide-section{padding:0 10px;margin:12px auto}
+ #cashier-program>div{grid-template-columns:1fr!important;gap:14px!important;padding:17px!important}
+ #cashier-program h2{font-size:20px!important}
+ #cashier-program p{font-size:12px!important}
+ .deals-standalone{width:calc(100% - 20px);padding:12px}
+ .market-deals-grid,.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .product-info{padding:10px!important}
+ .product-info h3{font-size:12px}
+ .product-actions{grid-template-columns:1fr}
+ .product-actions button{min-height:36px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:22px 14px}
+ .footer-bottom{flex-direction:column}
+ .contact-wrap{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:420px){
+ .market-deals-grid,.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .product-info{padding:9px!important}
+ .product-info h3{font-size:11px}
+ .product-actions button{font-size:10px;padding:7px 5px}
+ .footer-grid{grid-template-columns:1fr}
+ .contact-direct .contact-value{font-size:10px}
+}
