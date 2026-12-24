@@ -124,7 +124,7 @@ function productPhoto(p,cls="product-photo"){
  const style='--photo-image:url(./'+sprite.file+');--photo-size:'+sprite.cols*100+'% '+sprite.rows*100+'%;--photo-x:'+x+'%;--photo-y:'+y+'%';
  return '<div class="'+cls+' product-photo product-photo-sprite'+limitedCameraPhoto+'" role="img" aria-label="صورة الموديل '+safeName+' من كتالوج المورد" style="'+style+'"></div>';
 }
-const grid=document.getElementById("productsGrid"),featuredGrid=document.getElementById("featuredDealsGrid");
+const grid=document.getElementById("productsGrid"),featuredGrid=document.getElementById("featuredDealsGrid"),bestSellersGrid=document.getElementById("bestSellersGrid");
 const allProductGrids=[grid,featuredGrid].filter(Boolean);
 function productCardHTML(p,featured=false){
  const currentPrice=salePrice(p);
@@ -173,6 +173,11 @@ function renderMarketCategories(){
   });
   host.dataset.categoryClickBound="true";
  }
+}
+function renderBestSellers(){
+ if(!bestSellersGrid)return;
+ const ids=[2,15,39,47];
+ bestSellersGrid.innerHTML=ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(p=>productCardHTML(p,false)).join("");
 }
 function renderFeaturedDeals(){
  if(!featuredGrid)return;
@@ -816,7 +821,7 @@ const menuToggle=document.getElementById("menuToggle"),mainNav=document.getEleme
 function setMenuOpen(open){mainNav.classList.toggle("open",open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"إغلاق القائمة":"فتح القائمة")}
 menuToggle.onclick=()=>setMenuOpen(!mainNav.classList.contains("open"));
 document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>setMenuOpen(false));
-document.addEventListener("click",e=>{if(!mainNav.contains(e.target)&&!menuToggle.contains(e.target)&&mainNav.classList.contains("open"))setMenuOpen(false)});document.getElementById("year").textContent=new Date().getFullYear();renderMarketCategories();renderFeaturedDeals();renderProducts();updateCart();
+document.addEventListener("click",e=>{if(!mainNav.contains(e.target)&&!menuToggle.contains(e.target)&&mainNav.classList.contains("open"))setMenuOpen(false)});document.getElementById("year").textContent=new Date().getFullYear();renderMarketCategories();renderFeaturedDeals();renderBestSellers();renderProducts();updateCart();
 
 
 /* Optional support contribution via InstaPay */
