@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://s01126331399-cpu.github.io/al-fateh-smart-systems/sitemap.xml
+Sitemap: https://safety15mayhospital-pixel.github.io/al-fateh-smart-systems/sitemap.xml
