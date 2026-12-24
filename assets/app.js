@@ -128,14 +128,14 @@ const grid=document.getElementById("productsGrid"),featuredGrid=document.getElem
 const allProductGrids=[grid,featuredGrid].filter(Boolean);
 function productCardHTML(p,featured=false){
  const currentPrice=salePrice(p);
- const priceHtml=currentPrice!==null?'<div class="product-price-line"><strong class="sale-price">'+money(currentPrice)+'</strong><del>'+money(p.price)+'</del></div>':'<div class="product-price-line"><b class="quote-price">اطلب السعر والتوافر</b></div>';
+ const priceHtml=currentPrice!==null?'<div class="product-price-line"><strong class="sale-price">'+money(currentPrice)+'</strong><del>'+money(p.price)+'</del></div>':'<div class="product-price-line"><b class="quote-price">السعر حسب الطلب</b></div>';
  return '<article class="product-card amazon-card product-card-clickable '+(featured?'market-featured-card':'')+(p.cat==="cctv"?" camera-product-card":"")+'" data-product-card="'+p.id+'" tabindex="0" aria-label="اضغط لعرض تفاصيل '+p.name+'">'+
  '<div class="product-image-area"><span class="product-tag">'+p.label+'</span>'+(currentPrice!==null?'<span class="discount-badge-card">خصم 10%</span>':'')+
  '<button class="favorite-btn '+(favorites.includes(p.id)?'is-fav':'')+'" data-fav="'+p.id+'" aria-label="إضافة للمفضلة">'+(favorites.includes(p.id)?'♥':'♡')+'</button>'+
  '<button type="button" class="product-image product-image-trigger product-'+p.cat+'" data-detail="'+p.id+'" aria-label="عرض صورة وتفاصيل '+p.name+'">'+productPhoto(p)+'<span class="product-image-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><b>تكبير</b></span></button></div>'+
  '<div class="product-info"><small class="product-brand">'+p.brand+' · موديل '+p.model+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
  '<div class="product-source-note"><span aria-hidden="true">✓</span><small>صورة ومواصفات الموديل من بيانات المورد المتاحة</small></div>'+priceHtml+
- '<div class="product-actions"><button class="add-btn" data-add="'+p.id+'">أضف للسلة +</button><button class="whatsapp-buy-btn" data-buy="'+p.id+'">اطلب واتساب</button></div></div></article>';
+ '<div class="product-actions"><button class="add-btn" data-add="'+p.id+'">أضف للسلة +</button><button class="'+(currentPrice===null?"quote-request-btn":"whatsapp-buy-btn")+'" data-buy="'+p.id+'">'+(currentPrice===null?"اطلب السعر والتوافر":"اطلب واتساب")+'</button></div></div></article>';
 }
 function renderMarketCategories(){
  const host=document.getElementById("marketCategoryGrid");if(!host)return;
