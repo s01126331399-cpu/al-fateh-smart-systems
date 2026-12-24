@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s01126331399-cpu.github.io/al-fateh-smart-systems/sitemap.xml
