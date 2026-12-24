@@ -543,21 +543,7 @@ function appendNextProductBatch(){
    remaining-=next.length;
   }
  }
- if(visibleProductCount>=currentFilteredProductItems.length&&currentRecommendationItems.length&&remaining>0){
-  if(!recommendationsStarted){
-   const heading=activeFilter==="all"?"استكشف المزيد من منتجات الفتح":"منتجات إضافية من أقسام أخرى";
-   const description=activeFilter==="all"?"تستمر المنتجات في الظهور أثناء التصفح.":"انتهت منتجات القسم المختار؛ نعرض لك الآن منتجات متنوعة من باقي الأقسام.";
-   parts.push('<div class="product-recommendations-divider" role="separator"><strong>'+heading+'</strong><span>'+description+'</span></div>');
-   recommendationsStarted=true;
-  }
-  const next=[];
-  while(remaining>0){
-   next.push(currentRecommendationItems[recommendationCursor]);
-   recommendationCursor=(recommendationCursor+1)%currentRecommendationItems.length;
-   remaining--;
-  }
-  parts.push(next.map(p=>productCardHTML(p,false)).join(""));
- }
+
  if(parts.length)grid.insertAdjacentHTML("beforeend",parts.join(""));
  updateProductLoadSentinel();
 }
