@@ -523,21 +523,12 @@ function mixProductsAcrossCategories(items){
 
 function updateProductLoadSentinel(){
  if(!productLoadSentinel)return;
- const hasPrimaryMore=visibleProductCount<currentFilteredProductItems.length;
- const hasRecommendations=currentRecommendationItems.length>0;
- if(!hasPrimaryMore&&!hasRecommendations){
-  productLoadSentinel.hidden=true;
-  productLoadSentinel.textContent="";
-  return;
- }
- productLoadSentinel.hidden=false;
- if(hasPrimaryMore){
-  productLoadSentinel.textContent="انزل لأسفل لعرض المزيد من منتجات القسم";
-  productLoadSentinel.dataset.state="more";
- }else{
-  productLoadSentinel.textContent="منتجات من أقسام أخرى — يستمر عرض المزيد تلقائيًا";
-  productLoadSentinel.dataset.state="loop";
- }
+ const hasMore=visibleProductCount<currentFilteredProductItems.length;
+ productLoadSentinel.hidden=!hasMore;
+ if(!hasMore){productLoadSentinel.innerHTML="";return;}
+ productLoadSentinel.innerHTML='<button type="button" id="loadMoreProducts">عرض المزيد من المنتجات</button>';
+ const button=productLoadSentinel.querySelector("#loadMoreProducts");
+ if(button)button.addEventListener("click",appendNextProductBatch,{once:true});
 }
 
 function appendNextProductBatch(){
@@ -597,8 +588,9 @@ function renderProducts(){
   if(sort==="price-low")otherRanked.sort((a,b)=>(salePrice(a)??Infinity)-(salePrice(b)??Infinity));
   else if(sort==="price-high")otherRanked.sort((a,b)=>(salePrice(b)??-1)-(salePrice(a)??-1));
   else if(sort==="name")otherRanked.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-  currentRecommendationItems=mixProductsAcrossCategories(otherRanked);
+  currentRecommendationItems=[];
  }
+ currentRecommendationItems=[];
  document.getElementById("productCount").textContent=hasQuery?items.length+" نتيجة":items.length+" منتج في القسم";
  if(items.length){
   grid.innerHTML="";
@@ -617,18 +609,8 @@ function renderProducts(){
  }
 }
 
-if(productLoadSentinel&&"IntersectionObserver" in window){
- productLoadObserver=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting))appendNextProductBatch();
- },{root:null,rootMargin:"480px 0px",threshold:0});
- productLoadObserver.observe(productLoadSentinel);
-}else if(productLoadSentinel){
- window.addEventListener("scroll",()=>{
-  if(productLoadSentinel.hidden)return;
-  const bounds=productLoadSentinel.getBoundingClientRect();
-  if(bounds.top<window.innerHeight+480)appendNextProductBatch();
- },{passive:true});
-}
+// Explicit pagination avoids endlessly repeating products and keeps catalogue rows predictable.
+
 const searchInput=document.getElementById("productSearch"),searchPanel=document.getElementById("searchSuggestions"),searchWrap=document.querySelector(".smart-search-wrap");
 function resetCatalogueSearch(){
  const headerInput=document.getElementById("headerProductSearch"),headerPanel=document.getElementById("headerSearchSuggestions");
