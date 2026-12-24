@@ -604,11 +604,11 @@ function renderProducts(){
   grid.innerHTML="";
   appendNextProductBatch();
  }else if(activeFilter==="service-network"&&!hasQuery){
-  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات شبكات وواي فاي مسجلة في الكتالوج حاليًا.</b><span>ننفذ تصميم الشبكة وتغطية Wi-Fi وMesh وتأسيس الكابلات حسب مساحة المكان.</span><a href="#contact">اطلب الخدمة ←</a></div>';
+  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات شبكات وواي فاي مسجلة في الكتالوج حاليًا.</b><span>ننفذ تصميم الشبكة وتغطية Wi-Fi وMesh وتأسيس الكابلات حسب مساحة المكان.</span><a href="https://wa.me/201011050361?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%B4%D8%A8%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%Aي%20%D9%81%D8%A7%D9%8A%20%D9%88%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20Mesh" target="_blank" rel="noopener noreferrer">اطلب الخدمة عبر واتساب ←</a></div>';
   currentRecommendationItems=[];
   updateProductLoadSentinel();
  }else if(activeFilter==="service-audio"&&!hasQuery){
-  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>هنعرض لك منتجات متنوعة من باقي أقسام الفتح بالأسفل، ويمكنك طلب تنفيذ نظام الصوت مباشرة.</span><a href="#contact">اطلب الخدمة ←</a></div>';
+  grid.innerHTML='<div class="no-results category-empty-state"><b>لا توجد منتجات صوتية مضافة للكتالوج حاليًا.</b><span>هنعرض لك منتجات متنوعة من باقي أقسام الفتح بالأسفل، ويمكنك طلب تنفيذ نظام الصوت مباشرة.</span><a href="https://wa.me/201011050361?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%B4%D8%A8%D9%83%D8%A7%D8%AA%20%D9%88%D8%A7%D9%Aي%20%D9%81%D8%A7%D9%8A%20%D9%88%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20Mesh" target="_blank" rel="noopener noreferrer">اطلب الخدمة عبر واتساب ←</a></div>';
   appendNextProductBatch();
  }else{
   grid.innerHTML='<div class="no-results">لا توجد منتجات مطابقة. جرّب جزءًا من اسم المنتج أو الموديل، أو اختار أحد الأقسام.</div>';
