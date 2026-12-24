@@ -3,8 +3,11 @@ name: AlFathSmart Windows EXE Build
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
+    paths:
+      - "desktop-app/AlFathSmart-source-v2.7.2.zip"
+      - "desktop-app/AlFathSmart/**"
 
 permissions:
   contents: write
