@@ -49,27 +49,32 @@
   <link rel="stylesheet" href="assets/category-label-visibility.css?v=1">
   <link rel="stylesheet" href="assets/category-filter-states.css?v=1">
 <style id="cashier-deals-side-layout">
-.cashier-deals-showcase{direction:rtl;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;max-width:1440px;margin:14px auto 18px;padding:0 16px;box-sizing:border-box}
+.cashier-deals-showcase{direction:rtl;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;width:min(100% - 24px,980px);margin:8px auto 14px;padding:0;box-sizing:border-box}
 .cashier-deals-showcase>*{min-width:0}
 .cashier-deals-showcase #cashier-program{margin:0!important;padding:0!important;max-width:none!important}
-.cashier-deals-showcase #cashier-program>div{height:100%;box-sizing:border-box;padding:18px!important;grid-template-columns:1fr!important;gap:12px!important}
-.cashier-deals-showcase #cashier-program h2{font-size:clamp(18px,1.7vw,24px)!important}
-.cashier-deals-showcase #cashier-program p{font-size:12px!important}
-.cashier-deals-showcase #cashier-program>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.cashier-deals-showcase #cashier-program>div>div:last-child>div{padding:9px!important}
-.cashier-deals-showcase .market-featured-deals{margin:0!important;padding:12px!important;border-radius:18px;background:#f7f9fc}
-.cashier-deals-showcase .market-deals-heading{margin-bottom:8px;align-items:center}
-.cashier-deals-showcase .market-deals-heading h2{font-size:17px}
-.cashier-deals-showcase .market-deals-heading p{font-size:8px}
-.cashier-deals-showcase .market-deals-heading>a{font-size:8px;padding:6px 8px;white-space:nowrap}
-.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
-.cashier-deals-showcase .market-deals-grid .product-card{height:176px!important;min-height:176px!important;max-height:176px!important}
-.cashier-deals-showcase .market-deals-grid .product-image-area{height:82px!important;min-height:82px!important;max-height:82px!important}
-.cashier-deals-showcase .market-deals-grid .product-info{padding:5px!important}
-.cashier-deals-showcase .market-deals-grid .product-info h3{font-size:8px!important}
-.cashier-deals-showcase .market-deals-grid .product-actions button{min-height:24px!important;font-size:6.5px!important}
-@media(max-width:850px){.cashier-deals-showcase{grid-template-columns:1fr;gap:10px}.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:560px){.cashier-deals-showcase{padding:0 9px;margin:9px auto 12px}.cashier-deals-showcase #cashier-program>div{padding:13px!important}.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cashier-deals-showcase .market-deals-grid .product-card{height:164px!important;min-height:164px!important;max-height:164px!important}.cashier-deals-showcase .market-deals-grid .product-image-area{height:74px!important;min-height:74px!important;max-height:74px!important}}
+.cashier-deals-showcase #cashier-program>div{height:100%;box-sizing:border-box;padding:9px!important;grid-template-columns:1fr!important;gap:5px!important;border-radius:12px!important}
+.cashier-deals-showcase #cashier-program h2{font-size:clamp(11px,1.1vw,15px)!important;line-height:1.35!important;margin:0 0 3px!important}
+.cashier-deals-showcase #cashier-program p{font-size:9px!important;line-height:1.45!important;margin:0 0 5px!important}
+.cashier-deals-showcase #cashier-program>div>div:first-child>span{font-size:8px!important;padding:3px 7px!important;margin-bottom:4px!important}
+.cashier-deals-showcase #cashier-program a{font-size:8px!important;padding:5px 7px!important;border-radius:7px!important}
+.cashier-deals-showcase #cashier-program>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.cashier-deals-showcase #cashier-program>div>div:last-child>div{padding:5px!important;border-radius:7px!important}
+.cashier-deals-showcase #cashier-program>div>div:last-child>div>div:first-child{font-size:9px!important}
+.cashier-deals-showcase #cashier-program>div>div:last-child>div>div:last-child{font-size:7px!important;line-height:1.3!important}
+.cashier-deals-showcase .market-featured-deals{margin:0!important;padding:7px!important;border-radius:12px;background:#f7f9fc}
+.cashier-deals-showcase .market-deals-heading{margin-bottom:5px;align-items:center;gap:4px}
+.cashier-deals-showcase .market-deals-heading h2{font-size:12px;margin:0}
+.cashier-deals-showcase .market-deals-heading p{font-size:7px;margin:2px 0 0}
+.cashier-deals-showcase .market-deals-heading>a{font-size:7px;padding:4px 5px;white-space:nowrap}
+.cashier-deals-showcase .market-deals-kicker{font-size:6px}
+.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+.cashier-deals-showcase .market-deals-grid .product-card{height:112px!important;min-height:112px!important;max-height:112px!important}
+.cashier-deals-showcase .market-deals-grid .product-image-area{height:52px!important;min-height:52px!important;max-height:52px!important}
+.cashier-deals-showcase .market-deals-grid .product-info{padding:3px!important}
+.cashier-deals-showcase .market-deals-grid .product-info h3{font-size:7px!important;line-height:1.2!important}
+.cashier-deals-showcase .market-deals-grid .product-actions button{min-height:17px!important;font-size:6px!important;padding:2px 4px!important}
+@media(max-width:650px){.cashier-deals-showcase{grid-template-columns:1fr;width:calc(100% - 18px);gap:7px;margin:7px auto 10px}.cashier-deals-showcase #cashier-program>div{padding:8px!important}.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cashier-deals-showcase .market-deals-grid .product-card{height:104px!important;min-height:104px!important;max-height:104px!important}.cashier-deals-showcase .market-deals-grid .product-image-area{height:46px!important;min-height:46px!important;max-height:46px!important}}
+@media(max-width:420px){.cashier-deals-showcase .market-deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -87,6 +92,32 @@
   </nav>
   <a class="header-cta" href="https://wa.me/201011050361" target="_blank" rel="noopener">اطلب عبر واتساب <span class="header-cta-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.84 11.84 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.28-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.18-1.24-6.17-3.5-8.41Zm-8.44 18.33h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.5 1.7.63.71.22 1.36.19 1.87.11.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span></a>
 </header>
+
+
+
+
+<nav class="market-category-nav" aria-label="تصفح سريع للأقسام"><a href="#products" data-market-filter="all">كل المنتجات</a><a href="#products" data-market-filter="service-smart-home">المنزل الذكي</a><a href="#products" data-market-filter="service-surveillance">الكاميرات والتسجيل</a><a href="#products" data-market-filter="service-access">الأقفال والتحكم في الدخول</a><a href="#products" data-market-filter="service-intercom">الإنتركم</a><a href="#products" data-market-filter="service-network">الشبكات والواي فاي</a><a href="#products" data-market-filter="service-audio">أنظمة الصوت</a><a href="alfathsmart.html" class="market-nav-feature">برنامج الكاشير</a><a href="#services" class="market-nav-feature">خدمات التركيب والدعم</a></nav>
+
+<main id="mainContent">
+
+
+<section class="market-home" id="home" aria-label="متجر الفتح للأنظمة الذكية">
+<div class="market-home-grid">
+
+<div class="market-home-main">
+<section class="market-hero-banner" aria-label="حلول الفتح الذكية">
+<img class="market-hero-image" src="assets/al-fateh-store-hero.webp" alt="فيلا ذكية مع قفل ذكي وكاميرا مراقبة وتطبيق للتحكم" width="2172" height="724" fetchpriority="high">
+<div class="market-hero-shade" aria-hidden="true"></div>
+<div class="market-hero-copy">
+<span class="market-hero-kicker">AL-FATEH SMART SYSTEMS · منذ 2019</span>
+<h1>الفتح للأنظمة الذكية</h1><h2>حلول ذكية لحياة أسهل</h2>
+<p>أمان وراحة وتحكم أذكى — اختار النظام المناسب لبيتك أو منشأتك من مجموعة منتجات الفتح.</p>
+<div class="market-hero-points"><span>✓ أمان أكثر</span><span>✓ راحة أكبر</span><span>✓ تحكم أذكى</span></div>
+<a class="market-banner-cta" href="#products">اكتشف منتجاتنا الآن <b>←</b></a>
+</div>
+<div class="market-hero-discount">خصم 10% على معظم الأصناف</div>
+</section>
+</div></div></section>
 <section class="cashier-deals-showcase" aria-label="برنامج الكاشير وأفضل العروض">
 <section id="cashier-program" dir="rtl" style="max-width:1200px;margin:28px auto;padding:0 16px;font-family:'Segoe UI',Tahoma,Arial,sans-serif;">
   <div style="background:linear-gradient(135deg,#064e3b 0%,#047857 55%,#1d4ed8 100%);border-radius:24px;padding:28px 24px;color:#ffffff;box-shadow:0 18px 40px -18px rgba(4,120,87,0.45);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;">
@@ -135,30 +166,6 @@
 <div class="products-grid market-deals-grid" id="featuredDealsGrid" aria-label="منتجات عليها خصم"></div></section>
 </section>
 
-
-
-<nav class="market-category-nav" aria-label="تصفح سريع للأقسام"><a href="#products" data-market-filter="all">كل المنتجات</a><a href="#products" data-market-filter="service-smart-home">المنزل الذكي</a><a href="#products" data-market-filter="service-surveillance">الكاميرات والتسجيل</a><a href="#products" data-market-filter="service-access">الأقفال والتحكم في الدخول</a><a href="#products" data-market-filter="service-intercom">الإنتركم</a><a href="#products" data-market-filter="service-network">الشبكات والواي فاي</a><a href="#products" data-market-filter="service-audio">أنظمة الصوت</a><a href="alfathsmart.html" class="market-nav-feature">برنامج الكاشير</a><a href="#services" class="market-nav-feature">خدمات التركيب والدعم</a></nav>
-
-<main id="mainContent">
-
-
-<section class="market-home" id="home" aria-label="متجر الفتح للأنظمة الذكية">
-<div class="market-home-grid">
-
-<div class="market-home-main">
-<section class="market-hero-banner" aria-label="حلول الفتح الذكية">
-<img class="market-hero-image" src="assets/al-fateh-store-hero.webp" alt="فيلا ذكية مع قفل ذكي وكاميرا مراقبة وتطبيق للتحكم" width="2172" height="724" fetchpriority="high">
-<div class="market-hero-shade" aria-hidden="true"></div>
-<div class="market-hero-copy">
-<span class="market-hero-kicker">AL-FATEH SMART SYSTEMS · منذ 2019</span>
-<h1>الفتح للأنظمة الذكية</h1><h2>حلول ذكية لحياة أسهل</h2>
-<p>أمان وراحة وتحكم أذكى — اختار النظام المناسب لبيتك أو منشأتك من مجموعة منتجات الفتح.</p>
-<div class="market-hero-points"><span>✓ أمان أكثر</span><span>✓ راحة أكبر</span><span>✓ تحكم أذكى</span></div>
-<a class="market-banner-cta" href="#products">اكتشف منتجاتنا الآن <b>←</b></a>
-</div>
-<div class="market-hero-discount">خصم 10% على معظم الأصناف</div>
-</section>
-</div></div></section>
 
 
 
