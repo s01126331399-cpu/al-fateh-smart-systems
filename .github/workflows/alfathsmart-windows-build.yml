@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: alfathsmart-windows-\${{ github.ref }}
+  group: alfathsmart-windows-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -26,8 +26,8 @@ jobs:
         shell: pwsh
         working-directory: desktop-app/AlFathSmart
     env:
-      ALFATH_PUBLIC_KEY_BASE64: \${{ vars.ALFATH_PUBLIC_KEY_BASE64 }}
-      ALFATH_UPDATE_MANIFEST_URL: \${{ vars.ALFATH_UPDATE_MANIFEST_URL }}
+      ALFATH_PUBLIC_KEY_BASE64: ${{ vars.ALFATH_PUBLIC_KEY_BASE64 }}
+      ALFATH_UPDATE_MANIFEST_URL: ${{ vars.ALFATH_UPDATE_MANIFEST_URL }}
 
     steps:
       - name: Checkout source
@@ -80,7 +80,7 @@ jobs:
 
       - name: Configure signing public key and update endpoint
         run: |
-          $isTagBuild = "\${{ github.ref }}".StartsWith("refs/tags/")
+          $isTagBuild = "${{ github.ref }}".StartsWith("refs/tags/")
           $publicKey = "$env:ALFATH_PUBLIC_KEY_BASE64".Trim()
           $manifestUrl = "$env:ALFATH_UPDATE_MANIFEST_URL".Trim()
 
@@ -175,7 +175,7 @@ jobs:
       - name: Upload Windows build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AlFathSmart-Windows-\${{ github.sha }}
+          name: AlFathSmart-Windows-${{ github.sha }}
           path: desktop-app/AlFathSmart/dist/AlFathSmart-Windows/*
           if-no-files-found: error
           retention-days: 30
