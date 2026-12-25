@@ -873,14 +873,14 @@
         </div>
 
         <div class="afc-cta-row">
-          <!-- رابط التنزيل المباشر من إصدار الشركة العام؛ يعمل بعد نشر أول إصدار رسمي. -->
+          <!-- رابط مستودع مصدر البرنامج على GitHub؛ المستودع خاص ويتطلب صلاحية وصول. -->
           <a
-            id="afcDownloadBtn"
-            href="https://github.com/safety15mayhospital-pixel/al-fateh-smart-systems/releases/latest/download/AlFathSmart-Setup.exe"
+            href="https://github.com/safety15mayhospital-pixel/alfathsmart-desktop"
+            target="_blank"
+            rel="noopener noreferrer"
             class="afc-btn afc-btn-primary"
-            download
           >
-            ⬇ تحميل برنامج الفتح سمارت للويندوز (EXE)
+            ↗ فتح مستودع البرنامج على GitHub
           </a>
 
           <a
@@ -898,7 +898,7 @@
         </div>
 
         <p class="afc-note">
-          <strong>تحميل Windows:</strong> صفحة البرنامج تقرأ أحدث إصدار منشور من GitHub تلقائيًا. لن يظهر الإصدار كمتاح إلا عند وجود ملف التثبيت ضمن إصدار رسمي.
+          <strong>مستودع البرنامج:</strong> يفتح مستودع AlFathSmart على GitHub. المستودع خاص حاليًا، لذلك يلزم تسجيل الدخول بحساب لديه صلاحية وصول؛ الرابط لا ينزّل ملف EXE.
         </p>
         <p id="afcReleaseLiveStatus" role="status" aria-live="polite" class="afc-note">جارٍ التحقق من حالة الإصدار المنشور...</p>
         <a id="afcChecksumDownload" hidden href="#" target="_blank" rel="noopener" class="afc-note">تنزيل SHA256SUMS.txt للتحقق من الملف</a>
@@ -1308,59 +1308,12 @@
 </script>
 <!-- END: نهاية قسم برنامج الكاشير -->
 
-<!-- Live release metadata: automatically follows the latest stable public release. -->
+<!-- Repository link is intentionally shown instead of an EXE download button. -->
 <script>
-(async function () {
-  const api = "https://api.github.com/repos/safety15mayhospital-pixel/al-fateh-smart-systems/releases/latest";
-  const $ = (id) => document.getElementById(id);
-  const status = $("afcReleaseLiveStatus");
-  const download = $("afcDownloadBtn");
-  const versionBadge = $("afcReleaseVersion");
-  const installerStatus = $("afcInstallerStatus");
-  const updatesStatus = $("afcUpdatesStatus");
-  const checksumLink = $("afcChecksumDownload");
-  if (!status || !download) return;
-  try {
-    const response = await fetch(api, {
-      headers: { "Accept": "application/vnd.github+json" },
-      cache: "no-store"
-    });
-    if (response.status === 404) {
-      status.textContent = "لم يُنشر مثبت Windows رسمي حتى الآن. سيُحدّث الموقع بيانات الإصدار وزر التحميل تلقائيًا بعد نشر أول إصدار ناجح.";
-      if (installerStatus) installerStatus.textContent = "لا يوجد إصدار رسمي منشور حاليًا";
-      if (updatesStatus) updatesStatus.textContent = "ملف التحديث الموقّع سيُنشر مع الإصدار";
-      download.href = "https://wa.me/201011050361?text=" + encodeURIComponent("مرحبًا، أريد الاستفسار عن موعد إتاحة برنامج الفتح سمارت ERP.");
-      download.target = "_blank";
-      download.textContent = "طلب النسخة عبر واتساب";
-      return;
-    }
-    if (!response.ok) throw new Error("GitHub API " + response.status);
-    const release = await response.json();
-    const assets = Array.isArray(release.assets) ? release.assets : [];
-    const exe = assets.find(a => a.name === "AlFathSmart-Setup.exe");
-    const sums = assets.find(a => a.name === "SHA256SUMS.txt");
-    const signedManifest = assets.find(a => a.name === "AlFathSmart-update.json");
-    const version = String(release.tag_name || "").replace(/^alfathsmart-/, "");
-    if (versionBadge) versionBadge.textContent = version || release.tag_name || "إصدار منشور";
-    if (exe && exe.browser_download_url) {
-      download.href = exe.browser_download_url;
-      download.removeAttribute("download");
-      if (installerStatus) installerStatus.textContent = "متاح للتحميل — " + (exe.size / (1024 * 1024 * 1024)).toFixed(2) + " GB";
-      download.textContent = "⬇ تحميل برنامج الفتح سمارت — " + (version || "أحدث إصدار");
-    } else {
-      if (installerStatus) installerStatus.textContent = "الإصدار منشور لكن ملف EXE غير موجود";
-      download.href = "https://wa.me/201011050361?text=" + encodeURIComponent("مرحبًا، أريد الاستفسار عن ملف تثبيت الفتح سمارت ERP.");
-      download.target = "_blank";
-      download.textContent = "استفسر عن ملف التثبيت";
-    }
-    if (sums && checksumLink) {
-      checksumLink.href = sums.browser_download_url;
-      checksumLink.hidden = false;
-    }
-    if (updatesStatus) updatesStatus.textContent = signedManifest ? "ملف تحديث موقّع Ed25519 منشور" : "ملف التحديث الموقّع غير مرفق";
-    status.textContent = "آخر إصدار GitHub: " + (version || release.tag_name) + (release.published_at ? " — تاريخ النشر: " + new Date(release.published_at).toLocaleDateString("ar-EG") : "") + ".";
-  } catch (error) {
-    status.textContent = "تعذر جلب بيانات الإصدار من GitHub الآن. رابط التحميل الرسمي سيظل متاحًا عند نشر الإصدار.";
+(function () {
+  const status = document.getElementById("afcReleaseLiveStatus");
+  if (status) {
+    status.textContent = "رابط مستودع البرنامج متاح على GitHub. المستودع خاص ويتطلب صلاحية وصول.";
   }
 })();
 </script>
