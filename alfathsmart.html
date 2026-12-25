@@ -1329,6 +1329,9 @@
       status.textContent = "لم يُنشر مثبت Windows رسمي حتى الآن. سيُحدّث الموقع بيانات الإصدار وزر التحميل تلقائيًا بعد نشر أول إصدار ناجح.";
       if (installerStatus) installerStatus.textContent = "لا يوجد إصدار رسمي منشور حاليًا";
       if (updatesStatus) updatesStatus.textContent = "ملف التحديث الموقّع سيُنشر مع الإصدار";
+      download.href = "https://wa.me/201011050361?text=" + encodeURIComponent("مرحبًا، أريد الاستفسار عن موعد إتاحة برنامج الفتح سمارت ERP.");
+      download.target = "_blank";
+      download.textContent = "طلب النسخة عبر واتساب";
       return;
     }
     if (!response.ok) throw new Error("GitHub API " + response.status);
@@ -1346,6 +1349,9 @@
       download.textContent = "⬇ تحميل برنامج الفتح سمارت — " + (version || "أحدث إصدار");
     } else {
       if (installerStatus) installerStatus.textContent = "الإصدار منشور لكن ملف EXE غير موجود";
+      download.href = "https://wa.me/201011050361?text=" + encodeURIComponent("مرحبًا، أريد الاستفسار عن ملف تثبيت الفتح سمارت ERP.");
+      download.target = "_blank";
+      download.textContent = "استفسر عن ملف التثبيت";
     }
     if (sums && checksumLink) {
       checksumLink.href = sums.browser_download_url;
