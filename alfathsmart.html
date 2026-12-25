@@ -319,7 +319,22 @@
   /* ==============================================================
      REAL-LOOK INTERACTIVE DESKTOP APP PREVIEW (مطابق لتصميم البرنامج)
      ============================================================== */
+  /* حافظ على معاينة البرنامج بتصميم سطح المكتب نفسه، وصغّرها بالكامل على الشاشات الصغيرة دون إعادة ترتيب عناصرها. */
+  .afc-preview-viewport {
+    width: 100%;
+    overflow: hidden;
+    direction: rtl;
+  }
+  .afc-preview-canvas {
+    width: 1200px;
+    max-width: none;
+    transform-origin: top right;
+    will-change: transform;
+  }
+
   .afc-window {
+    width: 1200px;
+    max-width: none;
     background: #FFFFFF;
     border: 1px solid #A7F3D0;
     border-radius: 22px;
@@ -838,11 +853,7 @@
 
   @media (max-width: 960px) {
     .afc-hero { grid-template-columns: 1fr; padding: 24px; }
-    .afc-win-body { grid-template-columns: 1fr; }
-    .afc-mock-sidebar { border-left: none; border-bottom: 1px solid #D1FAE5; }
-    .afc-m-kpis { grid-template-columns: repeat(2, 1fr); }
-    .afc-m-grid-2, .afc-pos-grid { grid-template-columns: 1fr; }
-    .afc-pos-items { grid-template-columns: repeat(2, 1fr); }
+    /* لا نغيّر تخطيط المعاينة؛ يتم تصغير نافذة البرنامج كاملة كما هي. */
   }
 </style>
 
@@ -935,7 +946,9 @@
       <span class="afc-badge afc-badge-blue">معاينة تفاعلية · 5 شاشات</span>
     </div>
 
-    <div class="afc-window">
+    <div class="afc-preview-viewport" id="afc-preview-viewport">
+      <div class="afc-preview-canvas" id="afc-preview-canvas">
+       <div class="afc-window">
       <div class="afc-win-bar">
         <div class="afc-win-title">
           <div class="afc-win-dots">
@@ -1145,6 +1158,8 @@
 
         </div>
       </div>
+       </div>
+      </div>
     </div>
 
     <!-- 3. Supported Business Types -->
@@ -1259,6 +1274,22 @@
   (function () {
     const section = document.getElementById('cashier');
     if (!section) return;
+
+    // تصغير معاينة سطح المكتب بالكامل على الموبايل مع الحفاظ على نفس الأبعاد والتخطيط.
+    const previewViewport = section.querySelector('#afc-preview-viewport');
+    const previewCanvas = section.querySelector('#afc-preview-canvas');
+    const resizePreview = () => {
+      if (!previewViewport || !previewCanvas) return;
+      const scale = Math.min(1, previewViewport.clientWidth / 1200);
+      previewCanvas.style.transform = 'scale(' + scale + ')';
+      previewViewport.style.height = (previewCanvas.offsetHeight * scale) + 'px';
+    };
+    resizePreview();
+    if (window.ResizeObserver && previewViewport) {
+      new ResizeObserver(resizePreview).observe(previewViewport);
+    } else {
+      window.addEventListener('resize', resizePreview);
+    }
 
     // تبديل شاشات المعاينة التفاعلية للبرنامج
     const screenBtns = section.querySelectorAll('[data-screen]');
