@@ -57,6 +57,16 @@
   
   
 
+  <!-- OneSignal Web Push -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "0c550779-6f87-477e-815f-cd574c1e7b09"
+    });
+  });
+</script>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
