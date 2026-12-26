@@ -1,7 +1,127 @@
-:root{
- --af-navy:#092b62;--af-deep:#061a3b;--af-cyan:#26b6cf;--af-surface:#f5f8fc;
- --af-white:#fff;--af-ink:#132b49;--af-muted:#63758c;--af-line:#dfe8f1;
- --af-radius:16px;--af-shadow:0 12px 32px rgba(6,26,59,.08);
- --brand-primary:var(--af-navy);--brand-deep:var(--af-deep);--brand-accent:var(--af-cyan);
- --mf-navy:var(--af-navy);--mf-blue:#174b86;--mf-cyan:var(--af-cyan);--mf-ink:var(--af-ink);--mf-muted:var(--af-muted);--mf-line:var(--af-line);--mf-soft:var(--af-surface)
+/* لوحة الألوان الموحّدة وتحسينات الموبايل — Al-Fateh Smart Systems */
+:root {
+  --af-navy: #0B1F3A;
+  --af-deep: #061A3B;
+  --af-cyan: #0EA5E9;
+  --af-cta: #F59E0B;
+  --af-cta-ink: #0B1F3A;
+  --af-success: #10B981;
+
+  --af-surface: #F8FAFC;
+  --af-white: #FFFFFF;
+  --af-ink: #0F172A;
+  --af-muted: #475569;
+  --af-line: #E2E8F0;
+
+  --af-radius: 16px;
+  --af-shadow: 0 12px 32px rgba(6, 26, 59, 0.08);
+  --af-font: 'Cairo', system-ui, -apple-system, sans-serif;
+
+  /* توافق كامل مع متغيرات style.css */
+  --brand-primary: var(--af-navy);
+  --brand-deep: var(--af-deep);
+  --brand-accent: var(--af-cyan);
+  --mf-navy: var(--af-navy);
+  --mf-blue: #174B86;
+  --mf-cyan: var(--af-cyan);
+  --mf-ink: var(--af-ink);
+  --mf-muted: var(--af-muted);
+  --mf-line: var(--af-line);
+  --mf-soft: var(--af-surface);
+}
+
+html, body {
+  overflow-x: clip;
+  font-family: var(--af-font);
+}
+
+/* شعار HTML حاد بدون مربعات عربية */
+.af-brand-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.af-brand-inline img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: block;
+}
+.af-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.af-brand-text strong {
+  color: #FFFFFF;
+  font-family: var(--af-font);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.af-brand-text small {
+  color: #9EDCE7;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* تمييز رابط برنامج الكاشير داخل القائمة الرئيسية */
+#mainNav a.nav-cashier-cta {
+  background: var(--af-cta);
+  color: var(--af-cta-ink) !important;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#mainNav a.nav-cashier-cta:hover {
+  background: #FBBF24;
+}
+
+/* تحسين أبعاد صور المنتجات ومنع الفراغ */
+.product-card img,
+.market-product-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* تقليص زر مساعد الفتح الذكي على الموبايل لمنع تداخله مع البطاقات */
+@media (max-width: 768px) {
+  .af-brand-text strong {
+    font-size: 0.9rem;
+  }
+  .af-brand-text small {
+    font-size: 0.58rem;
+  }
+  .af-brand-inline img {
+    width: 34px;
+    height: 34px;
+  }
+  #alfatehSmartGuide {
+    bottom: 14px !important;
+    left: 14px !important;
+  }
+  .asg-launch {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .asg-launch > span:nth-child(2),
+  .asg-launch-arrow {
+    display: none !important;
+  }
+  .asg-pulse {
+    width: 40px !important;
+    height: 40px !important;
+    box-shadow: none !important;
+  }
+  .site-footer {
+    padding-bottom: 92px !important;
+  }
 }

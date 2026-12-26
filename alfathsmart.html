@@ -15,13 +15,27 @@
   <title>برنامج الفتح سمارت | برنامج كاشير لكل المجالات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="apple-touch-icon" href="assets/al-fateh-official-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "YOUR_ONESIGNAL_APP_ID",
+        serviceWorkerPath: "al-fateh-smart-systems/push/onesignal/OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/al-fateh-smart-systems/push/onesignal/" }
+      });
+    });
+  </script>
   <style>
     body {
       margin: 0;
       padding: 0;
-      background: #ECFDF5;
-      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #F8FAFC;
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
       color: #0F172A;
       direction: rtl;
     }
@@ -31,7 +45,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px clamp(16px, 4vw, 42px);
-      background: #082b70;
+      background: #0B1F3A;
       color: #fff;
       font-size: 14px;
     }
@@ -52,16 +66,6 @@
       .afc-site-return { align-items: flex-start; flex-direction: column; }
     }
   </style>
-  <!-- OneSignal Web Push -->
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "0c550779-6f87-477e-815f-cd574c1e7b09"
-    });
-  });
-</script>
 </head>
 <body>
 <div class="afc-site-return">
@@ -74,27 +78,27 @@
 <!-- START: انسخ من هنا إلى موقعك -->
 <style>
   #cashier {
-    --afc-bg-mint: #ECFDF5;
-    --afc-bg-soft: #F0FDF9;
+    --afc-bg-mint: #F8FAFC;
+    --afc-bg-soft: #F1F5F9;
     --afc-card: #FFFFFF;
-    --afc-primary: #3B82F6;
-    --afc-primary-dark: #2563EB;
-    --afc-emerald: #059669;
+    --afc-primary: #0EA5E9;
+    --afc-primary-dark: #0284C7;
+    --afc-emerald: #10B981;
     --afc-emerald-soft: #D1FAE5;
-    --afc-amber: #D97706;
+    --afc-amber: #F59E0B;
     --afc-amber-soft: #FEF3C7;
     --afc-rose: #E11D48;
     --afc-rose-soft: #FFE4E6;
     --afc-ink: #0F172A;
-    --afc-muted: #64748B;
-    --afc-border: #D1FAE5;
-    --afc-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(5, 150, 105, 0.10);
+    --afc-muted: #475569;
+    --afc-border: #E2E8F0;
+    --afc-shadow: 0 12px 32px rgba(6, 26, 59, 0.08);
 
     background: radial-gradient(circle at top right, #D1FAE5 0%, #ECFDF5 45%, #EFF6FF 100%);
     color: var(--afc-ink);
     padding: 68px 20px;
     direction: rtl;
-    font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
     line-height: 1.7;
     box-sizing: border-box;
   }
@@ -870,69 +874,6 @@
 <section id="cashier" aria-label="برنامج الكاشير الفتح سمارت">
   <div class="afc-container">
 
-    <!-- مميزات البرنامج في بداية الصفحة -->
-    <section aria-labelledby="afc-main-features" style="margin:0 0 30px;">
-      <div style="text-align:center;margin-bottom:18px;">
-        <span class="afc-badge afc-badge-mint">AlFathSmart ERP</span>
-        <h2 id="afc-main-features" style="margin:10px 0 6px;font-size:clamp(1.55rem,3vw,2.1rem);font-weight:800;color:#0F172A;">مميزات برنامج الفتح سمارت</h2>
-        <p style="margin:0;color:#64748B;font-size:1rem;">إدارة مبيعاتك ومخزونك وحساباتك من مكان واحد، مع أقسام تناسب أنشطة تجارية متعددة.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">01</span><h3 class="afc-mod-title">كاشير ومبيعات سريع</h3></div><p class="afc-mod-desc">إنشاء فواتير البيع النقدية والآجلة، مع دعم أكثر من طريقة للدفع.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">02</span><h3 class="afc-mod-title">إدارة المخازن والأصناف</h3></div><p class="afc-mod-desc">متابعة أرصدة الأصناف، الجرد، والتحويل بين المخازن والفروع.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">03</span><h3 class="afc-mod-title">المشتريات والموردون</h3></div><p class="afc-mod-desc">تسجيل المشتريات ومتابعة أرصدة الموردين والمدفوعات.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">04</span><h3 class="afc-mod-title">العملاء والحسابات</h3></div><p class="afc-mod-desc">كشوف حسابات ومتابعة المديونيات والتحصيلات والأقساط.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">05</span><h3 class="afc-mod-title">الخزنة والمصروفات</h3></div><p class="afc-mod-desc">متابعة النقدية والوارد والمنصرف والمصروفات والحسابات البنكية.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">06</span><h3 class="afc-mod-title">تقارير المبيعات والأرباح</h3></div><p class="afc-mod-desc">عرض ملخصات وتقارير لمتابعة المبيعات والمشتريات والمصروفات والأرباح.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">07</span><h3 class="afc-mod-title">الإنتاج والتركيبات</h3></div><p class="afc-mod-desc">تجميع المنتجات من الخامات والمكونات، بما يناسب الورش والمطاعم والعطور.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">08</span><h3 class="afc-mod-title">السيريال والضمان</h3></div><p class="afc-mod-desc">تسجيل الأرقام التسلسلية ومتابعة ضمان الأجهزة والمنتجات.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">09</span><h3 class="afc-mod-title">صلاحيات وسجل الحركات</h3></div><p class="afc-mod-desc">تنظيم أدوار المستخدمين ومراجعة سجل العمليات حسب إعدادات البرنامج.</p></article>
-        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">10</span><h3 class="afc-mod-title">النسخ الاحتياطي والحماية</h3></div><p class="afc-mod-desc">يتضمن التصميم آليات لحماية البيانات والنسخ الاحتياطي المشفّر، وما زالت بعض خصائص الحماية قيد الاختبار والاعتماد.</p></article>
-      </div>
-      <p style="margin:12px 2px 0;color:#64748B;font-size:.84rem;">ملاحظة: بعض خصائص التشفير والتفعيل والتحديثات ما زالت قيد الاختبار والاعتماد قبل التوزيع التجاري.</p>
-    </section>
-
-    <!-- متطلبات تشغيل البرنامج ومواصفات الكمبيوتر -->
-    <section aria-labelledby="afc-system-requirements" style="margin:0 0 30px;">
-      <div style="text-align:center;margin-bottom:18px;">
-        <span class="afc-badge afc-badge-blue">قبل التثبيت</span>
-        <h2 id="afc-system-requirements" style="margin:10px 0 6px;font-size:clamp(1.45rem,3vw,2rem);font-weight:800;color:#0F172A;">مواصفات الكمبيوتر ومتطلبات التشغيل</h2>
-        <p style="margin:0;color:#64748B;">مواصفات عملية مقترحة لتشغيل البرنامج بصورة مريحة، وليست نتيجة اختبار أداء نهائي على كل الأجهزة.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
-        <article class="afc-mod-card">
-          <h3 class="afc-mod-title" style="margin-bottom:12px;">الحد الأدنى المقترح</h3>
-          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
-            <li>Windows 10 أو Windows 11 بنظام 64-bit.</li>
-            <li>معالج ثنائي النواة بسرعة 2 GHz أو أعلى.</li>
-            <li>ذاكرة RAM لا تقل عن 8 GB.</li>
-            <li>مساحة فارغة لا تقل عن 1 GB للتثبيت وملفات التشغيل.</li>
-            <li>شاشة بدقة 1366 × 768 أو أعلى.</li>
-          </ul>
-        </article>
-        <article class="afc-mod-card">
-          <h3 class="afc-mod-title" style="margin-bottom:12px;">المواصفات الموصى بها</h3>
-          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
-            <li>Windows 11 أو Windows 10 محدث.</li>
-            <li>معالج Intel Core i3 أو AMD Ryzen 3 أو ما يعادلهما والأحدث.</li>
-            <li>ذاكرة RAM بسعة 8 GB أو أكثر.</li>
-            <li>قرص SSD مع مساحة فارغة 5 GB أو أكثر.</li>
-            <li>شاشة Full HD بدقة 1920 × 1080 لراحة أكبر.</li>
-          </ul>
-        </article>
-        <article class="afc-mod-card">
-          <h3 class="afc-mod-title" style="margin-bottom:12px;">الأجهزة والاتصال</h3>
-          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
-            <li>اتصال إنترنت عند تنزيل البرنامج أو تنفيذ إجراءات التفعيل والتحديث المتاحة.</li>
-            <li>الطابعة الحرارية أو العادية اختيارية حسب طريقة العمل.</li>
-            <li>قارئ الباركود اختياري إذا كان نشاطك يستخدم الباركود.</li>
-            <li>يُفضّل وجود وحدة تخزين خارجية لحفظ النسخ الاحتياطية.</li>
-          </ul>
-        </article>
-      </div>
-      <p style="margin:12px 2px 0;color:#64748B;font-size:.84rem;">تنبيه: التشغيل المحلي دون إنترنت لا يعني أن التفعيل أو تنزيل التحديثات يعملان دون اتصال. لا تعتمد على تشغيل عدة أجهزة عبر الشبكة المحلية (LAN) حاليًا؛ مزامنة LAN غير جاهزة للاستخدام الإنتاجي.</p>
-    </section>
-
     <!-- 1. Hero & Availability Card -->
     <div class="afc-hero">
       <div>
@@ -1010,6 +951,54 @@
       </aside>
     </div>
 
+
+    <!-- بطاقة إشعار جاهزية رابط التنزيل والتجربة المجانية 24 ساعة -->
+    <div id="afc-notify-card" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 12px 32px rgba(6,26,59,0.06);text-align:center;">
+      <span style="display:inline-block;background:#FEF3C7;color:#92400E;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px;margin-bottom:10px;">
+        تنبيه فوري · تجربة 24 ساعة مجانًا
+      </span>
+      <h3 style="margin:4px 0 8px;font-size:1.3rem;font-weight:800;color:#0B1F3A;">
+        عايز تجرّب «الفتح سمارت» أول ما رابط التنزيل يجهز؟
+      </h3>
+      <p style="margin:0 auto 16px;max-width:580px;color:#475569;font-size:.96rem;line-height:1.7;">
+        اضغط الزر بالأسفل ليصلك <strong>إشعار واحد فقط</strong> على موبايلك فور تشغيل رابط التحميل المباشر للتجربة المجانية 24 ساعة — بدون بريد إلكتروني أو تسجيل.
+      </p>
+      <button id="btnNotifyPush" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;background:#F59E0B;color:#0B1F3A;font-family:'Cairo',sans-serif;font-weight:800;font-size:1rem;border:none;border-radius:12px;cursor:pointer;box-shadow:0 6px 18px rgba(245,158,11,0.28);">
+        🔔 نبّهني فور جاهزية رابط التنزيل
+      </button>
+      <p id="pushStatusText" role="status" aria-live="polite" style="margin:10px 0 0;font-size:.88rem;color:#475569;"></p>
+      <p id="iosPushHint" style="display:none;margin:14px auto 0;max-width:560px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:.88rem;color:#0F172A;line-height:1.6;">
+        📱 <strong>لمستخدمي آيفون (Safari):</strong> اضغط أيقونة المشاركة ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>، وبعدها افتح الموقع من الأيقونة لتفعيل الإشعار.
+        <br />أو <a href="https://wa.me/201011050361?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D9%81%D8%AA%D8%AD%20%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%2024%20%D8%B3%D8%A7%D8%B9%D8%A9" target="_blank" rel="noopener" style="color:#0EA5E9;font-weight:800;text-decoration:underline;">اضغط هنا ليصلك الرابط مباشرة عبر واتساب</a>.
+      </p>
+    </div>
+
+    <!-- مقارنة سريعة: قبل وبعد الفتح سمارت -->
+    <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:20px;margin:20px 0 28px;overflow-x:auto;">
+      <h3 style="margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#0B1F3A;text-align:center;">ليه أصحاب المحلات يفضلون «الفتح سمارت»؟</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:.94rem;min-width:300px;">
+        <thead>
+          <tr style="background:#F8FAFC;border-bottom:2px solid #E2E8F0;">
+            <th style="padding:10px 12px;text-align:right;color:#475569;font-weight:700;">قبل البرنامج</th>
+            <th style="padding:10px 12px;text-align:right;color:#047857;font-weight:800;">بعد «الفتح سمارت»</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px 12px;color:#475569;">دفاتر وتقفيل خزنة يأخذ وقتًا ومجهودًا يوميًا</td>
+            <td style="padding:10px 12px;color:#0F172A;font-weight:700;">✓ تقرير مبيعات وأرباح وصافي خزنة في ثانية</td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:10px 12px;color:#475569;">انقطاع الإنترنت يعطّل البيع والعملاء</td>
+            <td style="padding:10px 12px;color:#0F172A;font-weight:700;">✓ بيع وطباعة فواتير أوفلاين بدون أي توقف</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px;color:#475569;">نواقص المخزن تظهر بعد نفاد الصنف</td>
+            <td style="padding:10px 12px;color:#0F172A;font-weight:700;">✓ تنبيه فوري بالنواقص وجرد سهل لكل نشاط</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <!-- 2. Interactive Real-Look App Showcase (مطابق لتصميم البرنامج الحقيقي) -->
     <div id="afc-preview" class="afc-sec-head">
       <div>
@@ -1251,6 +1240,28 @@
       <div class="afc-biz-card"><span class="afc-biz-ico">🏭</span><span>مصنع صغير / ورشة</span></div>
     </div>
 
+    <!-- مميزات البرنامج في بداية الصفحة -->
+    <section aria-labelledby="afc-main-features" style="margin:0 0 30px;">
+      <div style="text-align:center;margin-bottom:18px;">
+        <span class="afc-badge afc-badge-mint">AlFathSmart ERP</span>
+        <h2 id="afc-main-features" style="margin:10px 0 6px;font-size:clamp(1.55rem,3vw,2.1rem);font-weight:800;color:#0F172A;">مميزات برنامج الفتح سمارت</h2>
+        <p style="margin:0;color:#64748B;font-size:1rem;">إدارة مبيعاتك ومخزونك وحساباتك من مكان واحد، مع أقسام تناسب أنشطة تجارية متعددة.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">01</span><h3 class="afc-mod-title">كاشير ومبيعات سريع</h3></div><p class="afc-mod-desc">إنشاء فواتير البيع النقدية والآجلة، مع دعم أكثر من طريقة للدفع.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">02</span><h3 class="afc-mod-title">إدارة المخازن والأصناف</h3></div><p class="afc-mod-desc">متابعة أرصدة الأصناف، الجرد، والتحويل بين المخازن والفروع.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">03</span><h3 class="afc-mod-title">المشتريات والموردون</h3></div><p class="afc-mod-desc">تسجيل المشتريات ومتابعة أرصدة الموردين والمدفوعات.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">04</span><h3 class="afc-mod-title">العملاء والحسابات</h3></div><p class="afc-mod-desc">كشوف حسابات ومتابعة المديونيات والتحصيلات والأقساط.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">05</span><h3 class="afc-mod-title">الخزنة والمصروفات</h3></div><p class="afc-mod-desc">متابعة النقدية والوارد والمنصرف والمصروفات والحسابات البنكية.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">06</span><h3 class="afc-mod-title">تقارير المبيعات والأرباح</h3></div><p class="afc-mod-desc">عرض ملخصات وتقارير لمتابعة المبيعات والمشتريات والمصروفات والأرباح.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">07</span><h3 class="afc-mod-title">الإنتاج والتركيبات</h3></div><p class="afc-mod-desc">تجميع المنتجات من الخامات والمكونات، بما يناسب الورش والمطاعم والعطور.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">08</span><h3 class="afc-mod-title">السيريال والضمان</h3></div><p class="afc-mod-desc">تسجيل الأرقام التسلسلية ومتابعة ضمان الأجهزة والمنتجات.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">09</span><h3 class="afc-mod-title">صلاحيات وسجل الحركات</h3></div><p class="afc-mod-desc">تنظيم أدوار المستخدمين ومراجعة سجل العمليات حسب إعدادات البرنامج.</p></article>
+        <article class="afc-mod-card"><div class="afc-mod-top"><span class="afc-mod-num">10</span><h3 class="afc-mod-title">النسخ الاحتياطي والحماية</h3></div><p class="afc-mod-desc">يتضمن التصميم آليات لحماية البيانات والنسخ الاحتياطي المشفّر، وما زالت بعض خصائص الحماية قيد الاختبار والاعتماد.</p></article>
+      </div>
+      <p style="margin:12px 2px 0;color:#64748B;font-size:.84rem;">ملاحظة: بعض خصائص التشفير والتفعيل والتحديثات ما زالت قيد الاختبار والاعتماد قبل التوزيع التجاري.</p>
+    </section>
+
     <!-- 4. The 14 Modules -->
     <div class="afc-sec-head">
       <div>
@@ -1299,6 +1310,47 @@
         onload="try { const f=this; const d=f.contentDocument; const fit=()=>{f.style.height=Math.max(1200,d.documentElement.scrollHeight,d.body.scrollHeight)+'px';}; fit(); if(window.ResizeObserver){new ResizeObserver(fit).observe(d.body);} else {f.contentWindow.addEventListener('resize',fit);} } catch(e) {}"
       ></iframe>
     </div>
+
+    <!-- متطلبات تشغيل البرنامج ومواصفات الكمبيوتر -->
+    <section aria-labelledby="afc-system-requirements" style="margin:0 0 30px;">
+      <div style="text-align:center;margin-bottom:18px;">
+        <span class="afc-badge afc-badge-blue">قبل التثبيت</span>
+        <h2 id="afc-system-requirements" style="margin:10px 0 6px;font-size:clamp(1.45rem,3vw,2rem);font-weight:800;color:#0F172A;">مواصفات الكمبيوتر ومتطلبات التشغيل</h2>
+        <p style="margin:0;color:#64748B;">مواصفات عملية مقترحة لتشغيل البرنامج بصورة مريحة، وليست نتيجة اختبار أداء نهائي على كل الأجهزة.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+        <article class="afc-mod-card">
+          <h3 class="afc-mod-title" style="margin-bottom:12px;">الحد الأدنى المقترح</h3>
+          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
+            <li>Windows 10 أو Windows 11 بنظام 64-bit.</li>
+            <li>معالج ثنائي النواة بسرعة 2 GHz أو أعلى.</li>
+            <li>ذاكرة RAM لا تقل عن 8 GB.</li>
+            <li>مساحة فارغة لا تقل عن 1 GB للتثبيت وملفات التشغيل.</li>
+            <li>شاشة بدقة 1366 × 768 أو أعلى.</li>
+          </ul>
+        </article>
+        <article class="afc-mod-card">
+          <h3 class="afc-mod-title" style="margin-bottom:12px;">المواصفات الموصى بها</h3>
+          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
+            <li>Windows 11 أو Windows 10 محدث.</li>
+            <li>معالج Intel Core i3 أو AMD Ryzen 3 أو ما يعادلهما والأحدث.</li>
+            <li>ذاكرة RAM بسعة 8 GB أو أكثر.</li>
+            <li>قرص SSD مع مساحة فارغة 5 GB أو أكثر.</li>
+            <li>شاشة Full HD بدقة 1920 × 1080 لراحة أكبر.</li>
+          </ul>
+        </article>
+        <article class="afc-mod-card">
+          <h3 class="afc-mod-title" style="margin-bottom:12px;">الأجهزة والاتصال</h3>
+          <ul style="margin:0;padding-right:19px;color:#334155;font-size:.9rem;line-height:2;">
+            <li>اتصال إنترنت عند تنزيل البرنامج أو تنفيذ إجراءات التفعيل والتحديث المتاحة.</li>
+            <li>الطابعة الحرارية أو العادية اختيارية حسب طريقة العمل.</li>
+            <li>قارئ الباركود اختياري إذا كان نشاطك يستخدم الباركود.</li>
+            <li>يُفضّل وجود وحدة تخزين خارجية لحفظ النسخ الاحتياطية.</li>
+          </ul>
+        </article>
+      </div>
+      <p style="margin:12px 2px 0;color:#64748B;font-size:.84rem;">تنبيه: التشغيل المحلي دون إنترنت لا يعني أن التفعيل أو تنزيل التحديثات يعملان دون اتصال. لا تعتمد على تشغيل عدة أجهزة عبر الشبكة المحلية (LAN) حاليًا؛ مزامنة LAN غير جاهزة للاستخدام الإنتاجي.</p>
+    </section>
 
     <!-- 6. FAQ -->
     <div class="afc-sec-head">
@@ -1418,6 +1470,43 @@
   if (status) {
     status.textContent = "ملفات المشروع المصدرية متاحة للتنزيل بصيغة ZIP.";
   }
+})();
+</script>
+
+
+<script>
+(function () {
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var btn = document.getElementById('btnNotifyPush');
+  var status = document.getElementById('pushStatusText');
+  var iosHint = document.getElementById('iosPushHint');
+  if (!btn) return;
+  if (isIOS && !isStandalone && iosHint) iosHint.style.display = 'block';
+  btn.addEventListener('click', function () {
+    if (isIOS && !isStandalone) {
+      status.textContent = 'اتبع الخطوتين بالأسفل لتفعيل الإشعار على آيفون، أو اطلب الرابط عبر واتساب.';
+      return;
+    }
+    if (!window.OneSignalDeferred) {
+      status.textContent = 'تعذر تحميل خدمة الإشعارات حاليًا — يمكنك طلب الرابط عبر واتساب.';
+      return;
+    }
+    window.OneSignalDeferred.push(async function (OneSignal) {
+      try {
+        await OneSignal.Notifications.requestPermission();
+        if (OneSignal.Notifications.permission) {
+          status.textContent = '✅ تم تفعيل الإشعار بنجاح! سنبلغك فور جاهزية رابط التنزيل.';
+          btn.textContent = 'تم تفعيل التنبيه بنجاح';
+          btn.disabled = true;
+          btn.style.background = '#10B981';
+          btn.style.color = '#FFFFFF';
+        }
+      } catch (e) {
+        status.textContent = 'لم يتم تفعيل الإشعار في هذا المتصفح — يمكنك استلام الرابط عبر واتساب.';
+      }
+    });
+  });
 })();
 </script>
 

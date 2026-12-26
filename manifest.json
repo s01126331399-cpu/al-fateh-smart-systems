@@ -1,0 +1,20 @@
+{
+  "name": "الفتح سمارت — برنامج كاشير",
+  "short_name": "الفتح سمارت",
+  "description": "برنامج كاشير وحسابات ذكي يعمل بدون إنترنت لكل الأنشطة التجارية مع تجربة مجانية 24 ساعة.",
+  "start_url": "/al-fateh-smart-systems/alfathsmart.html",
+  "scope": "/al-fateh-smart-systems/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "assets/al-fateh-official-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
